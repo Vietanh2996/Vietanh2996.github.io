@@ -2,7 +2,9 @@
    Figma L019S5a1cfWPNCtASIazaY: figjam.pill.left 3794:49893 (hover 3794:71635), Right Sidebar 3794:49860.
    Same look/classes as css/pages/thumb.css (.pl-*, .sidebar-right, .sr-*), but home's thumb.css is not loaded here.
    Scale: home uses --chrome-scale = min(viewport / 1920, .9); here the same, floored at .75 so it stays readable on phones. */
-.case-nav { --s: clamp(.75, tan(atan2(100vw, 1920px)), .9); }
+/* --s is set inline by js/base/case-nav.js (WebKit on iOS can't do the tan(atan2()) trick). CSS below is only the fallback before / without JS. */
+.case-nav { --s: .75; }
+@supports (scale: tan(atan2(100vw, 1920px))) { .case-nav { --s: clamp(.75, tan(atan2(100vw, 1920px)), .9); } }
 .pill-left, .sidebar-right {
   position: fixed; z-index: 50; scale: var(--s); pointer-events: none; box-sizing: border-box;
   top: calc(12px * var(--s)); display: flex; align-items: center;

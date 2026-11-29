@@ -1,3 +1,16 @@
+/* Chrome scale --s = clamp(.75, viewport / 1920, .9), same as the CSS fallback in css/base/case-nav.css.
+   Done in JS because WebKit on iOS (Safari, Brave) drops tan(atan2(100vw, 1920px)). */
+(function () {
+  'use strict';
+  var navs = document.querySelectorAll('.case-nav');
+  if (!navs.length) return;
+  function fit() {
+    var s = Math.min(.9, Math.max(.75, window.innerWidth / 1920)).toFixed(5);
+    for (var i = 0; i < navs.length; i++) navs[i].style.setProperty('--s', s);
+  }
+  fit();
+  window.addEventListener('resize', fit);})();
+
 /* Case top bar: hover / keyboard focus on "Work" slides the label to "Back to home" (js/base/pill-swap.js). */
 (function () {
   'use strict';
