@@ -29,6 +29,25 @@
       if (contain) { document.documentElement.style.setProperty('--stage-scale', s); /* for the fixed page canvas */ document.documentElement.style.setProperty('--chrome-scale', c); }
     }
   }
+  /* phones: css/base/mobile.css sizes a few sections with tan(atan2(100vw - g, w)) (= a plain ratio). Some iOS Safari versions drop that
+     value, the scale var goes invalid and the section renders at full 1920 stage size, off to the right (About looked empty). So the same
+     numbers are also written here as inline vars, which win over the stylesheet. Keep in step with mobile.css. */
+  var PHONE_VARS = [
+    ['.stage-section.about', '--about-scale', function (vw) { return (vw - 32) / 900; }],
+    ['.stage-section.experience', '--k', function (vw) { return (vw - 32) / 860; }],
+    ['.stage-section.marquee', '--stage-scale', function (vw) { return vw / 820; }],
+    ['.stage-section.work', '--stage-scale', function (vw) { return Math.min(.64, (vw - 64) / 315); }]
+  ];
+  function phoneVars() {
+    var on = MOBILE.mq.matches, vw = window.innerWidth;
+    PHONE_VARS.forEach(function (d) {
+      var el = document.querySelector(d[0]);
+      if (!el) return;
+      if (on) el.style.setProperty(d[1], d[2](vw).toFixed(5)); else el.style.removeProperty(d[1]);
+    });
+  }
+  var fitBase = fitAll;
+  fitAll = function () { fitBase(); phoneVars(); };
   FIT.refit = fitAll;
   fitAll();
   window.addEventListener('resize', fitAll);

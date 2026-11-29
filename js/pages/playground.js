@@ -94,7 +94,7 @@
        middle of the screen over the blurred page: the tall full pages side by side on top, the screen windows below at almost full width
        (narrowed only when the stack would not fit the screen height). */
     function phone(self, m, cx, cy) {
-      var cr = canvas.getBoundingClientRect(), s = cr.width / SW || 1, G = 10 / s, TOP = 70 / s;
+      var cr = canvas.getBoundingClientRect(), s = cr.width / SW || 1, G = 10 / s, TOP = 70 / s, CG = 18 / s;   // ~18 screen px between windows
       var vx1 = -cr.left / s + G, vx2 = (window.innerWidth - cr.left) / s - G;
       var vy1 = (TOP - cr.top) / s, vy2 = (window.innerHeight - 16 - cr.top) / s;
       var talls = [], wides = [];
