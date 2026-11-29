@@ -25,6 +25,7 @@
 <script src="../js/base/case-nav.js" defer></script>
 <script src="../js/base/case-sprite.js" defer></script>
 <script src="../js/pages/case-compare.js" defer></script>
+<script src="../js/pages/case-oneu-zoom.js" defer></script>
 <script src="../js/base/case-marquee.js" defer></script>
 </head>
 <body class="case">
@@ -86,8 +87,12 @@
   </section>
 
   <section class="case-s" id="s02">
-    <figure class="case-fig case-fig--card case-fig--hero">
-      <img src="../assets/work/oneu/s02-hero.webp" alt="VinID app and OneU app side by side with app icons" width="1419" height="829">
+    <figure class="case-fig case-fig--card case-fig--hero oneu-s02__fig">
+      <picture>
+        <source media="(max-width: 767px)" srcset="../assets/work/oneu/s02-hero-phone.webp" width="780" height="920">
+        <img src="../assets/work/oneu/s02-hero.webp" alt="VinID app and OneU app side by side with app icons" width="1419" height="829">
+      </picture>
+      <span class="oneu-arrow oneu-s02__arrow" aria-hidden="true"></span>
     </figure>
   </section>
 
@@ -195,9 +200,14 @@
 
   <section class="case-s oneu-s07" id="s07">
     <figure class="case-fig case-fig--bleed oneu-s07__fig">
-      <img src="../assets/work/oneu/s07-icons-banners.webp" alt="Before and after icon table with banner grid" width="1922" height="1323">
+      <picture class="oneu-s07__pic">
+        <source media="(max-width: 767px)" srcset="../assets/work/oneu/s07-icons-phone.webp" width="900" height="1240">
+        <img src="../assets/work/oneu/s07-icons-banners.webp" alt="Before and after icon table with banner grid" width="1922" height="1323">
+      </picture>
       <p class="oneu-s07__label oneu-s07__label--before" data-i18n="oneu.s07.1">Before</p>
       <p class="oneu-s07__label oneu-s07__label--after" data-i18n="oneu.s07.2">And after</p>
+      <span class="oneu-arrow oneu-s07__arrow" aria-hidden="true"></span>
+      <img class="oneu-s07__illus" src="../assets/work/oneu/s07-illus-phone.webp" alt="In-app banner illustrations" width="900" height="1188" loading="lazy">
     </figure>
     <p class="oneu-s07__caption" data-i18n="oneu.s07.3">Illustration: Connected app &amp; in-app Banner by Oneu’s artist</p>
   </section>
@@ -237,7 +247,10 @@
 
   <section class="case-s case-s--tight oneu-s10" id="s10">
   <figure class="case-fig case-fig--bleed oneu-s10__fig">
-    <img class="fade-y" style="--fade: 20.86%" src="../assets/work/oneu/s10-design-system-grid.webp" alt="OneU Design System component grid" width="1920" height="2162">
+    <picture class="oneu-s10__pic">
+      <source media="(max-width: 767px)" srcset="../assets/work/oneu/s10-design-system-grid-phone.webp" width="860" height="2160">
+      <img class="fade-y" style="--fade: 20.86%" src="../assets/work/oneu/s10-design-system-grid.webp" alt="OneU Design System component grid" width="1920" height="2162">
+    </picture>
     <figcaption class="oneu-s10__cap" data-i18n="oneu.s10.1">This is just 10% of the total OneU Design System.</figcaption>
   </figure>
 </section>
@@ -249,9 +262,13 @@
     <p class="case-p t-b3" data-i18n="oneu.s11.3">This small detail helped make the experience feel more <strong>personal</strong>.</p>
   </div>
   <figure class="case-fig case-fig--bleed oneu-s11__fig">
-    <img class="fade-bottom" style="--fade: 45.66%" src="../assets/work/oneu/s11-personalized-dynamic.webp" alt="Personalized and dynamic OneU screens" width="1920" height="830">
+    <picture class="oneu-s11__pic">
+      <source media="(max-width: 767px)" srcset="../assets/work/oneu/s11-personalized-dynamic-phone.webp" width="914" height="887">
+      <img class="fade-bottom" style="--fade: 45.66%" src="../assets/work/oneu/s11-personalized-dynamic.webp" alt="Personalized and dynamic OneU screens" width="1920" height="830">
+    </picture>
     <span class="oneu-s11__cap oneu-s11__cap--tcb" data-i18n="oneu.s11.4">Techcombank Homepage</span>
     <span class="oneu-s11__cap oneu-s11__cap--oneu" data-i18n="oneu.s11.5">OneU Homepage</span>
+    <span class="oneu-arrow oneu-s11__arrow" aria-hidden="true"></span>
   </figure>
 </section>
 
@@ -262,7 +279,10 @@
     </div>
     <figure class="case-fig case-fig--bleed oneu-s12__fig">
       <div class="oneu-s12__stage">
-        <img class="oneu-s12__base" src="../assets/work/oneu/s12-base.webp" alt="OneU membership tiers" width="1920" height="1118">
+        <picture class="oneu-s12__pic">
+          <source media="(max-width: 767px)" srcset="../assets/work/oneu/s12-base-phone.webp" width="1630" height="1688">
+          <img class="oneu-s12__base" src="../assets/work/oneu/s12-base.webp" alt="OneU membership tiers" width="1920" height="1118">
+        </picture>
         <div class="case-sprite oneu-s12__phone" style="--frames:5; --dur:4s" role="img" aria-label="OneU home screen cycling through the membership tiers">
           <div class="case-sprite__strip" style="background-image:url(../assets/work/oneu/s04-phone-strip.webp)"></div>
         </div>
@@ -275,11 +295,7 @@
           </div>
           <img class="oneu-s12__hdr" src="../assets/work/oneu/s12-tier-header.webp" alt="" width="375" height="88">
         </div>
-        <div class="oneu-s12__arrow" aria-hidden="true">
-          <svg viewBox="0 0 19.2531 33.6334" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3.26483 3.26483L14.554 14.554C15.346 15.346 15.742 15.742 15.8904 16.1987C16.0209 16.6004 16.0209 17.0331 15.8904 17.4347C15.742 17.8914 15.346 18.2874 14.554 19.0795L3.26483 30.3686" stroke="#b3b3b3" stroke-width="6.52966" stroke-linecap="round"/>
-          </svg>
-        </div>
+        <span class="oneu-arrow oneu-s12__arrow" aria-hidden="true"></span>
       </div>
     </figure>
   </section>
@@ -346,5 +362,18 @@
     </div>
   </section>
 </main>
+<script>/* s08 phone carousel: middle phone centred on load and whenever the phone layout kicks in (e.g. window narrowed);
+   mouse can drag it too (touch swipes natively). Snap is off while dragging, back on at release so it settles on a phone. */
+(function(){
+  var r=document.querySelector('.oneu-s08__row'), mq=matchMedia('(max-width: 767px)');
+  if(!r) return;
+  function centre(){ if(mq.matches) r.scrollLeft=(r.scrollWidth-r.clientWidth)/2; }
+  centre(); addEventListener('load', centre); mq.addEventListener('change', centre);
+  var x0=null, s0=0;
+  r.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse'||!mq.matches) return; x0=e.clientX; s0=r.scrollLeft; r.classList.add('is-dragging'); e.preventDefault(); });
+  addEventListener('pointermove', function(e){ if(x0!==null) r.scrollLeft=s0-(e.clientX-x0); });
+  addEventListener('pointerup', function(){ if(x0===null) return; x0=null; r.classList.remove('is-dragging'); });
+})();
+</script>
 </body>
 </html>

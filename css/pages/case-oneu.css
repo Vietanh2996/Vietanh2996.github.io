@@ -53,6 +53,9 @@
 .oneu-s07__label { position: absolute; top: 25.7%; transform: translateX(-50%); margin: 0; white-space: nowrap; font-family: "Caveat", cursive; font-weight: 700; font-style: italic; font-size: max(10px, 1.667cqw); line-height: 1; color: var(--object-secondary); }  /* Figma 32/28 on a 1920 canvas */
 .oneu-s07__label--before { left: 25.1%; }
 .oneu-s07__label--after { left: 73.85%; }
+.oneu-s07__pic { display: block; }
+.oneu-s07__illus { display: none; }   /* phone only: banners split out of the icon image */
+.oneu-s07__arrow { left: 50.338%; top: 13.851%; width: max(10px, calc(22 * var(--case-u))); }   /* centre of the chevron erased from s07-icons-banners.webp (x1935 y366.5 of 3844x2646) */
 .oneu-s07__caption { margin-top: calc(24 * var(--case-u)); text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-style: italic; font-size: max(20px, calc(32 * var(--case-u))); line-height: calc(28 / 32); color: var(--object-secondary); }
 
 
@@ -81,6 +84,7 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
 
 /* ---- s10 ---- */
 .oneu-s10__fig { position: relative; }
+.oneu-s10__pic { display: block; }
 .oneu-s10__cap {
   position: absolute; left: 0; right: 0; bottom: 3.1%; text-align: center; padding: 0 20px;
   font-family: var(--type-family-caveat); font-weight: 700; font-size: max(20px, calc(32 * var(--case-u))); line-height: 1; color: var(--object-secondary);
@@ -95,8 +99,14 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
 .oneu-s11__read strong { font-weight: 500; }
 .oneu-s11__fig { margin-top: calc(88 * var(--case-u)); position: relative; padding-bottom: calc(159 * var(--case-u)); }  /* image is cropped at Figma y830; captions sit at y894 of the 989 frame */
 .oneu-s11__fig { container-type: inline-size; }   /* caps below 1024 sit in cqw of the bleed figure */
+.oneu-s11__pic { display: block; }
+/* s02 hero: chevron erased from s02-hero.webp (2026-11-29); the hand arrow sits at its centre x1433 y866.5 of 2838x1658 */
+.oneu-s02__fig { position: relative; }
+.oneu-s02__fig picture { display: block; }
+.oneu-s02__arrow { left: 50.493%; top: 52.262%; width: max(10px, calc(22 * var(--case-u))); }
 .oneu-s11__cap--tcb { left: 14.7917%; }    /* Figma x284 of 1920: centre of phone 1 */
 .oneu-s11__cap--oneu { left: 63.75%; }     /* Figma x1224 of 1920: centre of phones 2-4 */
+.oneu-s11__arrow { left: 28.932%; top: 25.391cqw; width: max(10px, calc(22 * var(--case-u))); }   /* centre of the old Figma chevron x533 y455 45x65 */
 .oneu-s11__cap { position: absolute; top: calc(894 * var(--case-u)); transform: translateX(-50%); white-space: nowrap; font-family: "Caveat", cursive; font-weight: 700; font-size: max(10px, calc(32 * var(--case-u))); line-height: calc(28 / 32); color: var(--object-secondary); }
 
 
@@ -169,6 +179,7 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
    Header "Frame 1000002717": x1059 y260 375x88. Arrow "Frame 1000002716": x937 y488 45x65. */
 .oneu-s12__stage { position: relative; }
 .oneu-s12__base { display: block; width: 100%; height: auto; }
+.oneu-s12__pic { display: block; }
 
 /* Phone (Figma "Home OneU" x1478 y84.06 375x812; image incl. 8u bezel = x1470 y76.06 391x828): same 5-tier sprite as s04, laid exactly over the phone in s12-base.webp. % of the 1920x1118 canvas = Figma coords. */
 .oneu-s12__phone { position: absolute; left: 76.5625%; top: 6.8032%; width: 20.3646%; height: 74.0608%; mix-blend-mode: normal; }
@@ -193,16 +204,30 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
   100%        { opacity: 0; transform: translateY(0); }
 }
 
-/* Arrow: static grey #b3b3b3 chevron, no animation. */
-.oneu-s12__arrow { position: absolute; left: 48.802%; top: 43.649%; width: 2.34375%; aspect-ratio: 45 / 65; }
-.oneu-s12__arrow svg {
-  position: absolute; left: 44.84%; top: 24.29%; width: 42.78%; height: 51.74%; overflow: visible;
-}
+/* Arrow: hand-drawn arrow (.oneu-arrow, see end of the s12 block), centred on the old Figma chevron box x937 y488 45x65. */
+.oneu-s12__arrow { left: 49.974%; top: 46.556%; width: max(10px, calc(22 * var(--case-u))); }
 
 /* Reduced motion: hold the best-looking state, dropdown open. */
 @media (prefers-reduced-motion: reduce) {
   .oneu-s12__card { animation: none; opacity: 1; transform: translateY(calc(var(--k) * 113.6364%)); }
 }
+
+/* .oneu-arrow: same hand-drawn arrow as .link-hand::after (case.css), drawn between the phones of s11 + s12
+   (replaces the grey chevron that was baked into the images). Black/white by mode via --object-primary (user: no blue).
+   Loop (user, 2026-11-29): same feel as the .link-hand hover arrow (case.css): grows out from its left edge with
+   cubic-bezier(.2,.8,.2,1) while sliding in + fading in, holds, then shrinks a little and fades away; 2.2s. Positioned by its centre (left/top set per section). */
+.oneu-arrow { position: absolute; aspect-ratio: 18 / 14; translate: -50% -50%; background: var(--object-primary); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7.4c4.4-.3 9-.5 13.6-.3'/%3E%3Cpath d='M11 2.4c1.7 1.5 3.2 2.8 4.8 4.6-1.7 1.4-3.2 2.8-4.6 4.6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7.4c4.4-.3 9-.5 13.6-.3'/%3E%3Cpath d='M11 2.4c1.7 1.5 3.2 2.8 4.8 4.6-1.7 1.4-3.2 2.8-4.6 4.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  will-change: transform, opacity;   /* origin stays centred (s07 phone arrow is rotated 90deg); translateX(-75%) at scale 0 = "grows from the left edge" */
+  animation: oneu-arrow-nudge 2.2s infinite; }
+@keyframes oneu-arrow-nudge {
+  0%   { transform: translateX(-75%) scale(0); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  28%  { transform: none; opacity: 1; }
+  62%  { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  84%, 100% { transform: translateX(20%) scale(.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .oneu-arrow { animation: none; } }
 
 /* Off-screen: js/base/case-sprite.js adds .is-paused */
 .oneu-s12__stage.is-paused *, .oneu-s12__stage.is-paused { animation-play-state: paused; }
@@ -240,20 +265,28 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
   .oneu-s03 .case-row + .case-row { margin-top: 32px; }
   .oneu-s03__body > * + * { margin-top: 16px; }
 
-  /* s05: diagram becomes art on top + 2x2 grid of pillars */
+  /* s05: logo in the middle row, 2 pillars above + 2 below; each pillar sits on its own blurred colour light
+     (colours = the 4 blobs of s05-pillar.webp, which is hidden here). */
   .oneu-s05 { margin-bottom: 64px; }
   .oneu-s05__cols { margin-top: 32px; row-gap: 32px; }
   .oneu-s05__p { margin-top: 12px; max-width: none; }
-  .oneu-s05__diagram { margin-top: 40px; aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 16px; }
-  .oneu-s05__art { position: relative; left: auto; top: auto; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 1157 / 651; }
-  .oneu-s05__art img { position: static; translate: none; width: 100%; height: 100%; object-fit: contain; }
-  /* raster is "contain"ed (scaled 651/966, centred), so the logo % differ from desktop */
-  .oneu-s05__art .oneu-s05__logo { position: absolute; left: 40.677%; top: 39.489%; width: 18.758%; height: 26.207%; }
-  .oneu-s05__pillar { position: static; transform: none; width: auto; }
+  .oneu-s05__diagram { margin-top: 40px; aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 16px; }
+  .oneu-s05__art { position: relative; left: auto; top: auto; grid-column: 1 / -1; order: 3; width: 100%; height: auto; display: flex; justify-content: center; }
+  .oneu-s05__art img:not(.oneu-s05__logo) { display: none; }
+  .oneu-s05__art { isolation: isolate; }
+  .oneu-s05__art .oneu-s05__logo { position: static; translate: none; width: 128px; height: auto; }
+  /* glow behind the logo = centre of s05-pillar.webp (600x480 crop, logo 322 wide in it), scaled with the 128px logo */
+  .oneu-s05__art::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -50%;
+    width: calc(128px * 600 / 322); aspect-ratio: 600 / 480; background: url("../../assets/work/oneu/s05-glow.webp") center / contain no-repeat; pointer-events: none; }
+  .oneu-s05__pillar { position: relative; transform: none; width: auto; left: auto; top: auto; isolation: isolate; padding: 8px 0; }
+  .oneu-s05__pillar::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 120px; height: 120px; translate: -50% -50%;
+    border-radius: 50%; background: radial-gradient(closest-side, var(--blob), transparent); filter: blur(18px); opacity: .55; pointer-events: none; }
+  .oneu-s05__pillar--dynamic      { order: 1; --blob: rgb(235 0 141); }
+  .oneu-s05__pillar--benefit      { order: 2; --blob: rgb(230 10 50); }
+  .oneu-s05__pillar--trendy       { order: 4; --blob: rgb(1 188 61); }
+  .oneu-s05__pillar--personalized { order: 5; --blob: rgb(47 107 255); }
   .oneu-s05__name { font-size: 24px; letter-spacing: 0; }
   .oneu-s05__desc { font-size: 14px; line-height: 1.35; margin-top: 8px; }
-  .oneu-s05__pillar--dynamic { order: 1; } .oneu-s05__pillar--benefit { order: 2; }
-  .oneu-s05__pillar--trendy { order: 3; } .oneu-s05__pillar--personalized { order: 4; }
 
   /* s06 */
   .oneu-s06__inner { width: auto; margin-left: 0; }
@@ -313,19 +346,99 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
 
 /* ---------- phone only (≤767) ---------- */
 @media (max-width: 767px) {
-  /* s08: phones too narrow for 3 across → horizontal scroll */
-  .oneu-s08__row { overflow-x: auto; }
-  .oneu-s08__phone { flex: 0 0 62vw; margin-top: 0; }
-  /* s11: centred caps would run off the left edge → start-align on the phones (x95 / x645 of 2000), allow wrapping */
-  .oneu-s11__fig { padding-bottom: 48px; }
-  .oneu-s11__cap { font-size: 16px; transform: none; white-space: normal; max-width: 26%; }
-  .oneu-s11__cap--tcb { left: 4.75%; }
-  .oneu-s11__cap--oneu { left: 32.25%; max-width: none; }
+  /* Common gutter: every image sits inside --case-pad (no bleed), except the s08 carousel and the s13 marquee. */
+  .oneu-s04__fig, .oneu-s07__fig, .oneu-s10__fig, .oneu-s11__fig, .oneu-s12__fig { width: 100%; margin-left: 0; }
+  .oneu-s14 .case-compare { width: 100%; margin-left: 0; }
+  /* Number + title: number on its own line, title below (same as 01 / s06) */
+  .oneu-s11__head { display: flex; flex-direction: column; gap: 4px; font-size: var(--case-title-size); }
+  .oneu-head { flex-direction: column; gap: 4px; }
+  /* Image → Caveat caption gap: 16px everywhere */
+  .oneu-s07__caption { margin-top: 16px; }
+  /* s08: swipe carousel, full bleed. Side padding lets each phone snap to the centre; the middle one is centred on load (script at the end of oneu.html). */
+  .oneu-s08__row { width: 100vw; margin-left: calc(-1 * var(--case-pad)); padding: 0 19vw; box-sizing: border-box;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .oneu-s08__row::-webkit-scrollbar { display: none; }
+  .oneu-s08__phone { flex: 0 0 62vw; margin-top: 0; scroll-snap-align: center; }
+  /* same bottom fade as desktop, in % of the phone (desktop: solid to 420u, gone at 120u above the 828u phone's bottom) */
+  .oneu-s08__row.fade-bottom { -webkit-mask-image: linear-gradient(to bottom, #000 49.3%, transparent 85.5%); mask-image: linear-gradient(to bottom, #000 49.3%, transparent 85.5%); }
+  /* the faded bottom of the phones (19vw, from 85.5% of the 131.3vw phone) counts as gap → ~40px of real space below */
+  .oneu-s08 { margin-bottom: calc(40px - 19vw); }
+  .oneu-s08__row.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+  /* s10 is .case-s--tight (32px): too close to the "02" heading on phone → normal section gap */
+  .oneu-s10 { margin-bottom: var(--case-gap); }
+  /* s13 CTA: left aligned, "Take a look!" runs on after the text on the same baseline */
+  .oneu-s13__cta { display: block; width: auto; text-align: left; padding: 14px 22px 16px; }
+  .oneu-s13__cta-text { display: inline; text-align: left; line-height: 1.2; }
+  .oneu-s13__cta-note { display: inline-flex; margin-left: 4px; line-height: 1.2; }
+  /* Phone image = Figma "oneu-s11-phone" 4025:44493 (914x887, 2 phones 375x812 at x38 / x502, y38). All in cqw of the bleed figure. */
+  /* s10 phone image = Figma "oneu-s10-phone" 4032:46458 (860x2160): 8 cards of the desktop grid in a 2-column masonry. Short fade at both ends, caption below. */
+  .oneu-s10__fig img { --fade: 6% !important; }
+  .oneu-s10__cap { position: static; margin-top: 16px; font-size: 18px; }
+  /* s07 phone: two images in flow. s07-icons-phone.webp (900x1240, built by script from the 2x desktop image):
+     before + after grids 6x4, icons 92 @ pitch 152, before y12..560, after y680..1228, arrow gap centred y620.
+     s07-illus-phone.webp = banners (from Figma "oneu-s07-phone" 4031:45072). Labels: "Before" above, "And after" below. */
+  .oneu-s07__fig { display: flex; flex-direction: column; }
+  .oneu-s07__label { position: static; transform: none; font-size: 18px; text-align: center; }
+  .oneu-s07__label--before { order: 1; margin-bottom: 16px; }
+  .oneu-s07__pic { order: 2; }
+  .oneu-s07__label--after { order: 3; margin-top: 16px; }
+  .oneu-s07__illus { order: 4; display: block; width: 100%; height: auto; margin-top: 48px; }
+  .oneu-s07__arrow { display: block; left: 50%; top: calc(34px + 68.889cqw); width: 8px; rotate: 90deg; }   /* 18px label + 16px gap, then y620/900 */
+  /* s02 phone image = Figma "oneu-s02-phone" 4030:45072 (780x920): logos on top, phones 306x663 at x40 / x434, y200 */
+  .oneu-s02__fig { aspect-ratio: 780 / 920; }
+  .oneu-s02__arrow { display: block; left: 50%; top: 57.772%; width: 8px; }   /* gap between phones: x390 y531.5 */
+  .oneu-s11__fig { padding-bottom: 30px; }   /* 16px gap + 14px caption line */
+  .oneu-s11__fig img { -webkit-mask-image: none; mask-image: none; }   /* phones are shown whole, no fade */
+  .oneu-s11__cap { top: calc(97.046cqw + 16px); font-size: 16px; }    /* image height = 887/914 of the width, caption 16px below it */
+  .oneu-s11__cap--tcb { left: 24.672%; }      /* centre of phone 1: x225.5 of 914 */
+  .oneu-s11__cap--oneu { left: 75.438%; }     /* centre of phone 2: x689.5 of 914 */
+  .oneu-s11__arrow { left: 50.055%; top: 48.578cqw; width: 8px; }
+  /* s12 phone image = 2 columns, built by script from s12-base.webp (units = desktop 1920 canvas): canvas 815x844,
+     left: the 4 Techcombank tier cards 376x196 (top part only, faded bottom) stacked with a 20 gap; right: room for the
+     OneU phone 391x828 aspect, full height (398.6 wide at x416.4). No dropdown banner on phone. */
+  .oneu-s12__phone { left: 51.09%; top: 0; width: 48.91%; height: 100%; }
+  .oneu-s12__tiers { display: none; }
+  .oneu-s12__arrow { left: 48.61%; top: 50%; width: 8px; }   /* gap between the cards and the phone: x396.2 of 815 */
+  /* s13: smaller strip, ~2.5 cards on a 375 screen (card pitch 379 of the 214-high loop → 150px) */
+  .oneu-s13__banners { --cm-h: 85px; }
   /* s14 compare: taller box, images sized by height, centred, so the phone screens stay readable */
-  .case-compare__stage { aspect-ratio: auto; height: 118vw; }
+  .case-compare__stage { aspect-ratio: 100 / 118; height: auto; }
   .case-compare__img { width: auto; height: calc(var(--hr, 1) * 100%); }
-  .case-compare__labels { flex-direction: column; gap: 8px; }
-  /* s15 */
-  .oneu-s15__stats { flex-direction: column; gap: 32px; }
-  .oneu-stat { width: auto; }
+  .case-compare__bar { --s: .8px; }
+  .case-compare__labels { margin: 16px 0 0; gap: 12px; }
+  .case-compare__labels .case-p--strong { font-size: 16px; }
+  .case-compare__labels .case-p + .case-p { text-align: right; }
+  /* s15: 2-column grid, 2 stats on top, 1 below */
+  .oneu-s15__stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 16px; }
+  .oneu-stat { width: auto; min-width: 0; }
+  .oneu-stat__val { font-size: 44px; }
+  .oneu-stat__sym { font-size: 26px; }
 }
+
+/* ---------- zoom viewer (js/pages/case-oneu-zoom.js): phone, tap a big image → desktop version full screen, turned 90° ---------- */
+.oneu-zoom-btn { display: none; }
+@media (max-width: 767px) {
+  .oneu-zoomable { cursor: zoom-in; }
+  .oneu-zoomable { position: relative; }   /* s12 fig is static by default; the button anchors here */
+  .oneu-zoom-btn { display: block; position: absolute; z-index: 6; right: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgb(0 0 0 / .45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M6.5 13.5h-4v-4'/%3E%3C/svg%3E") center / 16px no-repeat;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}
+html.oneu-zoom-open, html.oneu-zoom-open body { overflow: hidden; }
+.oneu-zoom { position: fixed; inset: 0; z-index: 1000; background: var(--bg-canvas); }
+.oneu-zoom::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  border: 2px solid var(--object-secondary); border-top-color: transparent; animation: oneu-zoom-spin .8s linear infinite; }
+.oneu-zoom.is-loaded::before { display: none; }
+@keyframes oneu-zoom-spin { to { transform: rotate(1turn); } }
+.oneu-zoom__box { position: absolute; left: 50%; top: 50%; overflow: hidden; }
+.oneu-zoom iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: transparent; opacity: 0; transition: opacity .25s; }
+.oneu-zoom.is-loaded iframe { opacity: 1; }
+.oneu-zoom__close { position: absolute; z-index: 2; right: 12px; top: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(0 0 0 / .5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 2l10 10M12 2 2 12'/%3E%3C/svg%3E") center / 14px no-repeat; }
+/* inside the viewer's iframe (?zoom=<key>, 1440 wide): only the target figure, centred, fitted (--zs set by the script) */
+html.oneu-zoom-mode, html.oneu-zoom-mode body { overflow: hidden; height: 100%; }
+html.oneu-zoom-mode body * { visibility: hidden !important; }
+html.oneu-zoom-mode .is-zoom-target, html.oneu-zoom-mode .is-zoom-target * { visibility: visible !important; }
+html.oneu-zoom-mode .is-zoom-target { position: fixed !important; z-index: 10; left: 50% !important; top: 50% !important; width: 100vw !important; margin: 0 !important;
+  transform: translate(-50%, -50%) scale(var(--zs, 1)); }
+html.oneu-zoom-mode .is-zoom-target .case-compare__stage { touch-action: none; }

@@ -31,23 +31,45 @@
     z._co = co;
   });
 
+  /* layout reads, cached. On iPhone every getBoundingClientRect / offsetLeft / getComputedStyle after the scrub's transform writes forced
+     a style + layout pass of the whole page, several times a frame, so the JS only ran every 3-4 frames and the bar moved in jumps.
+     Zones, colours and scale don't change while scrolling; the cache is dropped on resize / theme change / page height change. */
+  var GC = null;
+  function gc() {
+    if (GC) return GC;
+    var cr = canvas.getBoundingClientRect(), fr = fit.getBoundingClientRect();   // base = CSS left inside .exp-fit, exact (offsetLeft rounds: ticks sat .4px off)
+    GC = { s: cr.width / W || 1, fw: fit.clientWidth, base: cr.left - fr.left - (parseFloat(canvas.style.translate) || 0),
+      grey: getComputedStyle(canvas).getPropertyValue('--tick-grey').trim() };
+    zones.forEach(function (z) { var cs = getComputedStyle(z); z._l = z.offsetLeft; z._w = z.offsetWidth; z._c = cs.getPropertyValue('--c').trim(); z._t = cs.getPropertyValue('--tint').trim(); });
+    return GC;
+  }
+  function regeo() { GC = null; }
+  function labelW(I) {                      // label width: re-read only for a moment after its text changed (the pill width eases)
+    if (I.lw == null || performance.now() < I.lwT) I.lw = I.label.offsetWidth;
+    return I.lw;
+  }
   function geom() {
-    var cr = canvas.getBoundingClientRect(), fr = fit.getBoundingClientRect(), s = cr.width / W, dpr = window.devicePixelRatio || 1;
+    var dpr = window.devicePixelRatio || 1, s, offX;
+    if (mobile()) { var g0 = gc(); s = g0.s; offX = panned ? panLeft : g0.base; }
+    else { var cr = canvas.getBoundingClientRect(), fr = fit.getBoundingClientRect(); s = cr.width / W; offX = cr.left - fr.left; }
     var cssW = W * s, cssH = (OFF + BAR_H + GROW.down) * s;
-    ticks.style.left = (cr.left - fr.left) + 'px'; ticks.style.top = (TOP * s) + 'px';
-    ticks.style.width = cssW + 'px'; ticks.style.height = cssH + 'px';
+    // moved with a transform, not left/top: on phones it follows the pan every scroll frame, and left would re-layout each time (iOS jank)
+    ticks.style.transform = 'translate3d(' + offX.toFixed(2) + 'px,' + (TOP * s).toFixed(2) + 'px,0)';
+    var sw = cssW.toFixed(2) + 'px', sh = cssH.toFixed(2) + 'px';
+    if (ticks.style.width !== sw) ticks.style.width = sw;
+    if (ticks.style.height !== sh) ticks.style.height = sh;
     var pw = Math.round(cssW * dpr), ph = Math.round(cssH * dpr);
     if (ticks.width !== pw || ticks.height !== ph) { ticks.width = pw; ticks.height = ph; }
     return s * dpr;
   }
-  function colours(z) { var cs = getComputedStyle(z); return { x0: z.offsetLeft, x1: z.offsetLeft + z.offsetWidth, c: cs.getPropertyValue('--c').trim(), tint: cs.getPropertyValue('--tint').trim() }; }
+  function colours(z) { gc(); return { x0: z._l, x1: z._l + z._w, c: z._c, tint: z._t }; }
   function bar(x, y, w, h) {                 // vertical line with round ends (falls back to square on old browsers)
     ctx.beginPath();
     if (ctx.roundRect) { ctx.roundRect(x, y, w, h, w / 2); ctx.fill(); } else ctx.fillRect(x, y, w, h);
   }
   function draw() {
     var k = geom(), tw = Math.max(1, Math.round(TICK_W * k));
-    var grey = getComputedStyle(canvas).getPropertyValue('--tick-grey').trim();
+    var grey = gc().grey;
     var on = cur && colours(cur), alt = dual && colours(side);
     ctx.clearRect(0, 0, ticks.width, ticks.height);
     var marked = {}, bot = {}; years.forEach(function (m) { marked[m.x] = 1; });
@@ -76,17 +98,24 @@
     });
   }
   function frame(now) {                     // lift ticks around the pointer, let the rest sink back; stop once everything is flat
+    if (needScrub) { needScrub = false; scrubCore(); }   // phones: the scroll scrub rides this frame (see scrubSoon)
     var dt = last ? Math.min(64, now - last) : 16; last = now;
-    var fall = Math.exp(-DECAY * dt), live = false;
+    var lag = mobile() ? scrubStep(dt) : 0;
+    var fall = Math.exp(-DECAY * dt), live = false, moved = 0, rigid = mobile();
     for (var i = 0; i < N; i++) {
       var target = px >= 0 ? Math.exp(-Math.pow(i * PITCH - px, 2) / (2 * RADIUS * RADIUS)) : 0;
       var l = lift[i] * fall;
-      if (target > l) l += (target - l) * Math.min(1, dt / 60);   // rise fast but not instantly
-      lift[i] = l < 0.002 ? 0 : l;
-      if (lift[i]) live = true;
+      if (rigid) l = target;                  // phones: the bump sits exactly on the mark (screen centre) and the ticks slide through it. The hover
+                                              // lag + fading trail made it trail behind and catch up as the scroll speed changed: the wave wobbled
+      else if (target > l) l += (target - l) * Math.min(1, dt / 60);   // rise fast but not instantly
+      l = l < 0.002 ? 0 : l;
+      moved = Math.max(moved, Math.abs(l - lift[i]));
+      lift[i] = l;
+      if (l) live = true;
     }
     draw();
-    if (live || px >= 0) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+    // phones keep px set (no pointer leave), so the loop used to run forever: there it stops once the wave has settled; the next scroll restarts it
+    if (mobile() ? moved > 0.001 || lag > 0 : live || px >= 0) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
   }
   function kick() { if (!raf && !reduced) { last = 0; raf = requestAnimationFrame(frame); } else if (reduced) draw(); }
 
@@ -121,7 +150,7 @@
   var bEl = A.el.cloneNode(true); A.el.after(bEl); var B = Ind(bEl);
   function indZone(I, z) {
     if (I.zone === z) return;
-    I.zone = z;
+    I.zone = z; I.lw = null; I.lwT = performance.now() + 450;
     if (!z) { I.el.classList.remove('is-on'); return; }
     I.el.dataset.z = z.dataset.z;
     I.title.textContent = z.dataset.title; I.dur.textContent = dur(z.dataset.dur);
@@ -136,7 +165,7 @@
     if (animate && (I.title.textContent !== nt || I.dur.textContent !== nd)) {   // role / duration changed inside the zone: replay the rise on the heading
       var h = I.title.parentElement; h.classList.remove('is-swap'); void h.offsetWidth; h.classList.add('is-swap');
     }
-    I.title.textContent = nt; I.dur.textContent = nd;
+    I.title.textContent = nt; I.dur.textContent = nd; I.lw = null; I.lwT = performance.now() + 450;
     var img = new Image(); img.src = LOGO_DIR + c.file + '.png'; img.alt = '';
     var oldImgs = [].slice.call(I.logos.children); I.logos.appendChild(img);
     if (animate) { img.classList.add('is-in'); oldImgs.forEach(function (o) { o.classList.add('is-out'); setTimeout(function () { o.remove(); }, 200); }); }
@@ -152,15 +181,16 @@
   }
   function indPlace(I, z, x) {
     indZone(I, z);
-    var f = (x - z.offsetLeft) / z.offsetWidth, ci = 0;
+    var f = (x - z._l) / z._w, ci = 0;
     z._co.forEach(function (c, i) { if (f >= c.from) ci = i; });           // company under the pointer
     if (ci !== I.ci) { I.ci = ci; indCo(I, z._co[ci], I.swap); I.swap = true; }
     I.el.style.translate = x.toFixed(1) + 'px 0';
-    var flip = x + 35 + I.label.offsetWidth > W;
+    var flip = x + 35 + labelW(I) > W;
     if (mobile()) {                          // phones: the canvas is cropped, so flip when the label would run past the screen edge
-      var s = canvas.getBoundingClientRect().width / W;
-      var cl = parseFloat(canvas.style.left) || 0, lw = I.label.offsetWidth, fw = fit.clientWidth;
-      flip = cl + (x + 35 + lw) * s > fw - 8;
+      var s = gc().s;
+      var cl = panLeft, lw = labelW(I), fw = gc().fw;
+      var was = I.el.classList.contains('is-flip');        // hysteresis: once flipped, it needs 32px of spare room to flip back, so a label
+      flip = cl + (x + 35 + lw) * s > fw - 8 - (was ? 32 : 0);   // right on the edge doesn't flick side to side every frame while scrolling
       var l0 = cl + (flip ? x - 35 - lw : x + 35) * s;                  // label's left edge on screen
       var dx = Math.max(8 - l0, Math.min(0, fw - 8 - (l0 + lw * s)));   // too wide for either side: slide it back inside the screen
       I.label.style.translate = dx ? (dx / s).toFixed(1) + 'px 0' : '';
@@ -168,7 +198,7 @@
     I.el.classList.toggle('is-flip', flip);
   }
 
-  function zoneAt(x) { for (var i = 0; i < main.length; i++) if (x < main[i].offsetLeft + main[i].offsetWidth) return main[i]; return main[main.length - 1]; }
+  function zoneAt(x) { for (var i = 0; i < main.length; i++) if (x < main[i]._l + main[i]._w) return main[i]; return main[main.length - 1]; }
   function move(e) {
     if (mobile()) return;
     var r = canvas.getBoundingClientRect(), s = r.width / W;
@@ -194,13 +224,13 @@
   });
   function setQuote(z, x) {
     if (!quote) return;
-    var f = Math.max(0, Math.min(.999, (x - z.offsetLeft) / z.offsetWidth)), gi = 0, a = 0, b = 1;
+    var f = Math.max(0, Math.min(.999, (x - z._l) / z._w)), gi = 0, a = 0, b = 1;
     if (z._q.length > 1) {
       z._co.forEach(function (c, k) { if (f >= c.from) gi = k; });
       a = z._co[gi].from; b = gi + 1 < z._co.length ? z._co[gi + 1].from : 1;
     }
     if (side && z !== side) {                 // past side.offsetLeft the side zone's lines take over, so squeeze this group's lines into the part still shown
-      var end = (side.offsetLeft - z.offsetLeft) / z.offsetWidth;
+      var end = (side._l - z._l) / z._w;
       if (end > a && end < b) b = end;
     }
     var q = z._q[gi], i = Math.min(q.length - 1, Math.floor((f - a) / (b - a) * q.length)), text = q[i];
@@ -218,37 +248,85 @@
       quote.appendChild(s); quote.appendChild(document.createTextNode(' '));
     });
   }
-  function place(x) {                         // stage x, clamped to the bar: left of it = zone 1, right of it = zone 3
-    x = Math.max(2, Math.min(W - 2, x)); lastX = x;
+  function place(x, noDraw) {                         // stage x, clamped to the bar: left of it = zone 1, right of it = zone 3
+    gc(); x = Math.max(2, Math.min(W - 2, x)); lastX = x;
     cur = zoneAt(x);
-    dual = !!side && x >= side.offsetLeft;
+    dual = !!side && x >= side._l;
     var xa = dual ? Math.min(x, W - 2 - GAP) : x;
     indPlace(A, cur, xa);
     if (dual) indPlace(B, side, xa + GAP); else indZone(B, null);
     setPhotos(dual ? +side.dataset.z : +cur.dataset.z);
     if (dual) setQuote(side, xa + GAP); else setQuote(cur, x);
     ax = dual ? xa + GAP / 2 : x;
-    draw();
+    if (!noDraw) draw();                      // scrub() passes noDraw: its kick() frame draws once this frame anyway
     return x;
   }
   /* phones (fit-stage mobile mode): no hover, so the page scroll scrubs along the bar (the section is tall, the bar block sticky) and the
      canvas pans so the active point stays centred; the quote follows the viewport centre. */
-  var mq = window.__mobileFit && window.__mobileFit.mq, photos = canvas.querySelector('.exp-photos');
+  var mq = window.__mobileFit && window.__mobileFit.mq, photos = canvas.querySelector('.exp-photos'), Q_LEFT = 1101;   // .exp-quote's CSS left (experience.css)
   function mobile() { return !!(mq && mq.matches); }
+  /* the pan only uses transforms (canvas / quote / photos), never left: on iPhone a left change on this big scaled block re-laid out and
+     repainted it on every scroll event, which made the scrub stutter. panLeft = the canvas' left edge on screen (px, inside .exp-fit),
+     photoX = how far .exp-photos is shifted (stage px). */
+  var panLeft = 0, photoX = 0, panned = false, scrubRaf = 0;
+  var MOVERS = [].slice.call(canvas.querySelectorAll('.exp-bar, .exp-years, .exp-ind'));
   function pan(x) {
-    var fw = fit.clientWidth, s = canvas.getBoundingClientRect().width / W, g = 16;
+    var g0 = gc(), fw = g0.fw, s = g0.s, g = 16;
+    var base = g0.base;              // CSS left (desktop centring), the translate is on top of it
+    var dpr = window.devicePixelRatio || 1;
     var left = Math.max(fw - W * s - g, Math.min(g, fw / 2 - x * s));
-    canvas.style.left = left.toFixed(1) + 'px';
-    if (quote) quote.parentElement.style.left = ((fw / 2 - left) / s).toFixed(1) + 'px';
-    if (photos) photos.style.left = ((g - left) / s).toFixed(1) + 'px';   // photos stay put on screen (phone layout in mobile.css)
+    left = Math.round(left * dpr) / dpr;        // whole device pixels: a fractional offset blurred the 1px ticks and made them shimmer while sliding
+    panLeft = left; panned = true;
+    /* the canvas itself stays put: only the parts that slide (zones, years, indicator) move. Moving the canvas and shifting the quote and
+       photos back by the same amount every frame left them a hair out of step on iOS, so the text and photos shook while the bar slid */
+    var d = 'translate3d(' + ((left - base) / s).toFixed(3) + 'px,0,0)';
+    MOVERS.forEach(function (m) { m.style.transform = d; });
+    if (quote) quote.parentElement.style.transform = 'translateX(' + ((fw / 2 - base) / s - Q_LEFT).toFixed(1) + 'px)';
+    photoX = (g - base) / s;
+    if (photos) photos.style.transform = 'translateX(' + photoX.toFixed(1) + 'px)';   // photos stay put on screen (phone layout in mobile.css)
   }
-  function scrub() {
-    if (!mobile()) { if (canvas.style.left) { canvas.style.left = ''; if (quote) quote.parentElement.style.left = ''; if (photos) photos.style.left = ''; draw(); } return; }
-    var r = section.getBoundingClientRect(), span = r.height - window.innerHeight;
-    var p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 0, x = 2 + p * (W - 4);
-    pan(x); px = place(x); kick();
+  /* stable viewport height (100svh in px). iOS grows / shrinks innerHeight while the toolbar slides during a scroll, which made the
+     scrub progress and the photo parallax jump back and forth (the screen "shook"); the CSS (section height, sticky top) is in svh too */
+  var svhProbe = document.createElement('div');
+  svhProbe.style.cssText = 'position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  section.appendChild(svhProbe);
+  var svhPx = 0;
+  function svh() { return svhPx || (svhPx = svhProbe.offsetHeight || window.innerHeight); }
+  window.addEventListener('resize', function () { svhPx = 0; GC = null; });
+  function scrubCore() {                      // phones: scroll position -> pan + active point (no draw; the caller draws once)
+    var r = section.getBoundingClientRect(), span = r.height - svh();   // read first thing in the frame, before any write: layout is still clean, no forced pass
+    var p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 0;
+    scrubTo = 2 + p * (W - 4);
+    if (scrubX < 0 || reduced) scrubX = scrubTo;
   }
-  window.addEventListener('scroll', scrub, { passive: true });
+  /* iOS hands the page scroll positions in bursts during a flick (several frames with no change, then a jump), so driving the pan straight
+     from scrollY made the ticks stall and leap. The pan eases toward the scroll target instead (time-based, ~70ms), which turns the bursts
+     into steady motion; frame() runs it and keeps going until it lands. */
+  var scrubTo = -1, scrubX = -1, SCRUB_TAU = 70;
+  function scrubStep(dt) {
+    if (scrubX < 0) return 0;
+    var d = scrubTo - scrubX;
+    scrubX = Math.abs(d) < .05 ? scrubTo : scrubX + d * (1 - Math.exp(-dt / SCRUB_TAU));
+    pan(scrubX); px = place(scrubX, true);
+    return Math.abs(scrubTo - scrubX);
+  }
+  function scrub() {                          // init / resize: sync
+    if (!mobile()) {
+      if (panned) { panned = false; panLeft = photoX = 0; MOVERS.forEach(function (m) { m.style.transform = ''; }); if (quote) quote.parentElement.style.transform = ''; if (photos) photos.style.transform = ''; draw(); }
+      return;
+    }
+    scrubCore(); scrubX = scrubTo; pan(scrubX); px = place(scrubX, true); draw(); kick();
+  }
+  /* scroll: one rAF loop does it all. The wave frame() runs the scrub first, then draws once, so the tick canvas moves in the same frame as
+     the pan (two separate rAFs drew twice a frame and could leave the ticks a frame behind) */
+  var needScrub = false;
+  function scrubSoon() {
+    if (!mobile()) return;
+    needScrub = true;
+    if (reduced) { if (!scrubRaf) scrubRaf = requestAnimationFrame(function () { scrubRaf = 0; needScrub = false; scrubCore(); scrubX = scrubTo; pan(scrubX); px = place(scrubX, true); draw(); }); }
+    else kick();
+  }
+  window.addEventListener('scroll', scrubSoon, { passive: true });
   window.addEventListener('resize', scrub);
   section.addEventListener('pointermove', move);
   section.addEventListener('pointerenter', move);
@@ -262,7 +340,7 @@
   var dMin = Math.min.apply(null, depth), dMax = Math.max.apply(null, depth);
   depth = depth.map(function (w) { return PAR.far + (PAR.near - PAR.far) * (w - dMin) / Math.max(1, dMax - dMin); });
   var parCur = null, parTo = 0, parRaf = 0, parLast = 0;
-  function parTarget() { var r = fit.getBoundingClientRect(); return (r.top + r.height / 2 - window.innerHeight / 2) / (canvas.getBoundingClientRect().width / W || 1); }
+  function parTarget() { var r = fit.getBoundingClientRect(); return (r.top + r.height / 2 - svh() / 2) / gc().s; }
   /* entrance: the first time the block scrolls into view, the photos fly out from the centre of the visible bar block to their spots,
      fast then slowing down (ease-out), slightly staggered. fly[i] = 0..1 progress; until it starts they are hidden. */
   var FLY = { dur: 1100, stagger: 45, from: .35 };   // ms, ms between photos, start scale
@@ -286,7 +364,7 @@
   }
   function launch() {
     var cr = canvas.getBoundingClientRect(), fr = fit.getBoundingClientRect(), s = cr.width / W || 1;
-    var pl = photos ? photos.offsetLeft : 0;    // phones: .exp-photos is shifted against the pan
+    var pl = photoX;                            // phones: .exp-photos is shifted against the pan
     flyC = [(fr.left + fr.width / 2 - cr.left) / s - pl, (fr.top + fr.height / 2 - cr.top) / s];   // centre of the visible block, in .exp-photos px
     flyT0 = performance.now(); var g = ++flyGen; requestAnimationFrame(function (n) { flyFrame(n, g); });
   }
@@ -317,7 +395,8 @@
   place(main[0].offsetWidth / 2);            // always one zone active: start on zone 1
   scrub();
   window.addEventListener('resize', draw);
-  if (window.ResizeObserver) new ResizeObserver(draw).observe(fit);
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.ResizeObserver) { new ResizeObserver(function () { regeo(); draw(); }).observe(fit); new ResizeObserver(regeo).observe(section); }
+  new MutationObserver(function () { regeo(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (document.fonts) document.fonts.ready.then(draw);
+
 })();

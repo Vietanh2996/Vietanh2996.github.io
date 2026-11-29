@@ -244,18 +244,31 @@
     // the other words in rows under the chip, each row centred on it
     var cx = m.x + m.w / 2, cy = m.y + m.h / 2;
     var rowTop = m.y + m.h + CHIP.below, rows = [], k;
-    for (k = 0; k < c.opts.length; k += CHIP.perRow) rows.push(c.opts.slice(k, k + CHIP.perRow));
     var bx1 = m.x, by1 = m.y, bx2 = m.x + m.w, by2 = m.y + m.h, idx = 1;
     // the stage is cropped by the window on narrow screens: keep the cluster rows inside what is actually visible (stage px)
     var sr = space.getBoundingClientRect(), ss = sr.width / SW || 1;
     var vx1 = Math.max(0, -sr.left / ss), vx2 = Math.min(SW, (document.documentElement.clientWidth - sr.left) / ss);
+    // phones: the other words come out at the zoomed chip's size too (CHIP.zoom), so all tags read the same size; desktop keeps them at 1
+    var z = avMq && avMq.matches ? CHIP.zoom : 1;
+    if (z === 1) for (k = 0; k < c.opts.length; k += CHIP.perRow) rows.push(c.opts.slice(k, k + CHIP.perRow));
+    else {                                    // bigger tags: up to perRow a row, but a tag that would not fit the visible width starts a new row
+      var maxW = vx2 - vx1 - 80, row = [], rw = 0;
+      c.opts.forEach(function (o) {
+        var w = o.chip.offsetWidth * z, nw = row.length ? rw + CHIP.gapX + w : w;
+        if (row.length && (row.length >= CHIP.perRow || nw > maxW)) { rows.push(row); row = []; nw = w; }
+        row.push(o); rw = nw;
+      });
+      if (row.length) rows.push(row);
+    }
     rows.forEach(function (row) {
-      var widths = row.map(function (o) { return o.chip.offsetWidth; });
+      var raw = row.map(function (o) { return o.chip.offsetWidth; }), widths = raw.map(function (w) { return w * z; });
       var rowW = widths.reduce(function (a, b) { return a + b; }, 0) + CHIP.gapX * (row.length - 1);
-      var left = SP.clamp(cx - rowW / 2, vx1 + 40, vx2 - 40 - rowW), h = row[0].chip.offsetHeight;
+      var left = SP.clamp(cx - rowW / 2, vx1 + 40, vx2 - 40 - rowW), h0 = row[0].chip.offsetHeight, h = h0 * z;
       row.forEach(function (o, j) {
-        o.layer.style.left = left + 'px'; o.layer.style.top = rowTop + 'px';
-        o.layer.style.width = widths[j] + 'px'; o.layer.style.height = h + 'px';
+        // layer keeps the chip's own size (the chip scales about its centre), placed so its centre sits in the scaled slot
+        o.layer.style.left = (left + (widths[j] - raw[j]) / 2) + 'px'; o.layer.style.top = (rowTop + (h - h0) / 2) + 'px';
+        o.layer.style.width = raw[j] + 'px'; o.layer.style.height = h0 + 'px';
+        o.chip.style.scale = z === 1 ? '' : String(z);
         var u = inst.units[idx++];
         u.dx = cx - (left + widths[j] / 2); u.dy = cy - (rowTop + h / 2);
         bx1 = Math.min(bx1, left); bx2 = Math.max(bx2, left + widths[j]); by2 = Math.max(by2, rowTop + h);

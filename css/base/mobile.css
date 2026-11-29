@@ -20,13 +20,34 @@
   .hero-img--street { left: 426px; top: calc(923px - var(--street-lift, 80px)); width: 552px; height: 368px; }   /* bottom left, bleeds off the edge */
   .hero-img--apps { left: 1093px; top: 982px; width: 357px; height: 357px; }                               /* bottom right, bleeds off the edge */
 
-  /* ---------- theme + language: bottom centre. The combo lives inside .sidebar-right (scaled by --s, so position: fixed can't escape it);
-     these offsets undo that box: right edge of the bar = 100vw - 10px, top = 22px ---------- */
-  .sidebar-right .pref-combo {
-    right: calc((50vw - 10px) / var(--s));
-    top: calc((100dvh - 16px - env(safe-area-inset-bottom, 0px) - 22px) / var(--s));
-    translate: 50% -100%;
+  /* ---------- theme + language: bottom centre. On phones fit-stage.js moves the combo out of .sidebar-right (its scale made it the
+     containing block, so position: fixed couldn't reach the screen bottom and the combo was placed by svh maths, which can't follow the
+     address bar sliding in / out). As a direct child of body it is a plain fixed box anchored to the bottom, so the browser keeps it
+     above the toolbar. Same scale and drop shadow as the chrome it came from. ---------- */
+  body > .pref-combo {
+    position: fixed; z-index: 3; left: 50%; right: auto; top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    translate: -50% 0; scale: var(--chrome-scale, .668); transform-origin: 50% 100%;
+    filter: var(--chrome-drop); transition: opacity 180ms ease-out, filter 180ms ease-out;
   }
+  body.is-spotlight > .pref-combo { opacity: .35; filter: var(--chrome-drop) blur(3px); transition: opacity 200ms ease-out, filter 200ms ease-out; }
+  /* dotted canvas: on the body itself, scrolling with the page, instead of the fixed full-screen layer. iOS Safari paints the strips
+     under the status bar and the floating address bar from fixed layers that touch the screen edge, using their plain colour, so the
+     dots stopped at the bars (looked cut off). A normal page background runs under both bars like any page (viewport-fit=cover). */
+  body::before { display: none; }
+  body { background: var(--canvas) var(--canvas-tile) 0 0 / calc(var(--canvas-tile-size) * var(--stage-scale, 1)) calc(var(--canvas-tile-size) * var(--stage-scale, 1)) repeat; }
+  /* iOS 26 Safari: it hit-tests ~4px in from the top / bottom edge (centre); a fixed / sticky box found there is taken as a fixed
+     header / footer and the bar under the clock / above the address bar turns solid, hiding the page (looked cut off).
+     Nothing fixed may cover those probe points (WebKit LocalFrameView::fixedContainerEdges; joe-bell/skills#6, 1ar.io, domfly):
+     - cursor layer: stops 12px short of both edges, overflow visible, cursors shifted back so coordinates stay viewport-based
+     - spotlight dim: display:none while closed (visibility / opacity 0 still counts), faded in with @starting-style */
+  .cursor-layer { inset: 12px 0; overflow: visible; }
+  .cursor-layer > .cursor { top: -12px; }
+  .dim-overlay { display: none; transition: opacity 180ms ease-out, visibility 0s linear 180ms, display 180ms allow-discrete; }
+  body.is-spotlight .dim-overlay { display: block; transition: opacity 200ms ease-out, visibility 0s, display 0s allow-discrete; }
+  @starting-style { body.is-spotlight .dim-overlay { opacity: 0; } }
+  /* status bar: with viewport-fit=cover the top chrome would sit under the clock / notch */
+  .pill-left, .sidebar-right { margin-top: env(safe-area-inset-top, 0px); }
 
   /* ---------- About: own scale (content ~900 stage px wide), the 2-chip row breaks into two lines ---------- */
   .stage-section.about {
@@ -44,7 +65,7 @@
   /* padding: the quote (306 stage px above the bar) and the photos hang outside the 300px bar block; keep them off About / Marquee */
   .stage-section.experience {
     --k: tan(atan2(100vw - 32px, 860px));   /* = the bar block's scale (data-mobile-w 860) */
-    display: block; height: 320svh; overflow-x: clip;
+    display: block; height: calc(6500px * var(--k));   /* scrub length in width units, not vh: no viewport-height maths at all (6500 ≈ 320svh on a 390x844 phone) */
     padding: calc(640px * var(--k)) 0 calc(720px * var(--k));   /* bottom: the photos under the bar reach ~960 */
   }
   /* photos: the canvas pans with the scroll, so experience.js shifts .exp-photos back (x 0 = left gutter on screen) and they stay put.
@@ -59,7 +80,10 @@
   .exp-ph:nth-child(6) { --mx: 310; --my: -610; }   /* 128x162 */
   .exp-ph:nth-child(7) { --mx: 430; --my: 800; }    /* 261x164 */
   .exp-ph:nth-child(8) { --mx: 735; --my: 880; }    /* 96x123 */
-  .exp-fit { position: sticky; top: calc(50svh - 130px * var(--stage-scale, 1)); }
+  /* own compositing layer, and the sideways clip moved from the section onto the sticky block itself: with overflow-x: clip on the
+     section, iOS WebKit re-placed the sticky block a hair off every frame while scrolling, so the whole bar block shook (found with
+     ?cut / ?fix tests on an iPhone, Brave). The clip is still needed, or the 2202px canvas widens the page. */
+  .exp-fit { position: sticky; top: calc(50svh - 130px * var(--stage-scale, 1)); will-change: transform; transform: translateZ(0); overflow-x: clip; }
 
   /* ---------- wandering cursors: the wander keyframes / rest spot run over --vw (set on #cursor-layer by thumb.js); shrink it by the
      name chip width (+ a few px) so the chip never runs off the right edge. --cur-pad is read by img-enter.js / cursor-guide.js too. ---------- */

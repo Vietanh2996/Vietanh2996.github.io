@@ -43,5 +43,16 @@
   height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; cursor: default;
   background: var(--bg-accent); color: var(--object-onbrand); white-space: nowrap;   /* t-ui3 */
 }
+/* phone: theme + language combo moves to the bottom centre, same as the home page (css/base/mobile.css). The combo lives inside
+   .sidebar-right (scale + filter, so position: fixed can't escape it); these offsets undo that box: bar right edge = 100vw - 12px*s, top = 12px*s.
+   Pill-left no longer has to leave room for the combo (only the 179px sidebar). */
+@media (max-width: 767px) {
+  .case-nav .sidebar-right .pref-combo {
+    right: calc((50vw - 12px * var(--s)) / var(--s));
+    top: calc((100dvh - 16px - env(safe-area-inset-bottom, 0px) - 12px * var(--s)) / var(--s));
+    translate: 50% -100%;
+  }
+  .pill-left { max-width: calc(100vw / var(--s) - 179px - 48px); }
+}
 /* room under the fixed bar for the first section */
 @media (max-width: 1023px) { .case .case-s--first { padding-top: 96px; } }   /* phone + tablet: bar ~57px tall at --s .75 */

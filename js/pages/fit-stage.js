@@ -2,6 +2,18 @@
    data-stage-w / data-stage-h; this sets --stage-scale on that element.
    data-fit="contain": whole stage fits inside the element (the element fills the viewport).
    default: scale to the parent's width, never above 1. */
+/* Touch screens: the browser toolbar sliding in / out while scrolling (iOS Safari / Brave) fires a resize every few frames with only the
+   height changed. Every page script relayouts on resize (stage scales, work grid, marquee, experience, playground...), and doing that
+   mid-scroll made the page stutter. This listener runs first (fit-stage.js loads before the other page scripts) and swallows those
+   height-only resizes; the layout uses svh, which doesn't change with the toolbar anyway. Width changes (rotation) still go through. */
+(function () {
+  if (!window.matchMedia('(pointer: coarse)').matches) return;
+  var w = window.innerWidth;
+  window.addEventListener('resize', function (e) {
+    var nw = window.innerWidth;
+    if (nw === w) e.stopImmediatePropagation(); else w = nw;
+  });
+})();
 (function () {
   'use strict';
   var fits = document.querySelectorAll('[data-stage-w]');
@@ -51,6 +63,15 @@
   FIT.refit = fitAll;
   fitAll();
   window.addEventListener('resize', fitAll);
+  /* phones: the theme / language combo leaves .sidebar-right for body, so it can be fixed to the real screen bottom (mobile.css) */
+  var combo = document.querySelector('.sidebar-right > .pref-combo'), comboHome = combo && combo.parentNode;
+  function placeCombo() {
+    if (!combo) return;
+    var want = MOBILE.mq.matches ? document.body : comboHome;
+    if (combo.parentNode !== want) want.appendChild(combo);
+  }
+  placeCombo();
+  if (MOBILE.mq.addEventListener) MOBILE.mq.addEventListener('change', placeCombo);
   if (MOBILE.mq.addEventListener) MOBILE.mq.addEventListener('change', fitAll);
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(fitAll);

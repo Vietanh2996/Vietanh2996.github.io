@@ -156,6 +156,7 @@
     --u: 0px;            /* text styles sit on their mobile floor */
     --b1-size: 16px;
     --b2-size: 14px;
+    --h1-size: 28px;     /* case title on phone (user, 2026-11-29); tablet/desktop keep the 34 floor. case.css only loads on case pages, so home is untouched */
     --case-w: 100%;
     --case-gap: 64px;
     --case-card-radius: 24px;
