@@ -36,16 +36,22 @@
      dots stopped at the bars (looked cut off). A normal page background runs under both bars like any page (viewport-fit=cover). */
   body::before { display: none; }
   body { background: var(--canvas) var(--canvas-tile) 0 0 / calc(var(--canvas-tile-size) * var(--stage-scale, 1)) calc(var(--canvas-tile-size) * var(--stage-scale, 1)) repeat; }
-  /* iOS 26 Safari: it hit-tests ~4px in from the top / bottom edge (centre); a fixed / sticky box found there is taken as a fixed
-     header / footer and the bar under the clock / above the address bar turns solid, hiding the page (looked cut off).
-     Nothing fixed may cover those probe points (WebKit LocalFrameView::fixedContainerEdges; joe-bell/skills#6, 1ar.io, domfly):
-     - cursor layer: stops 12px short of both edges, overflow visible, cursors shifted back so coordinates stay viewport-based
-     - spotlight dim: display:none while closed (visibility / opacity 0 still counts), faded in with @starting-style */
-  .cursor-layer { inset: 12px 0; overflow: visible; }
-  .cursor-layer > .cursor { top: -12px; }
+  /* iOS 26 Safari bar tint (WebKit LocalFrameView::fixedContainerEdges): Safari hit-tests the middle of the top / bottom edge of the
+     fixed-position rect, 4px in, ignoring pointer-events, and walks up from the hit to the first fixed / sticky box that is at least
+     90% of the viewport wide (narrower = skipped). That box becomes a "fixed header / footer": the bar under the clock / above the
+     address bar is painted solid in its sampled colour and hides the page, and a viewport-sized one keeps its old colour afterwards
+     (preferExistingColor), so it stayed cut after scrolling. Boxes narrower than 90% (the pills, the combo) never count.
+     - cursor layer: was a transparent fixed inset:0 box (= a viewport-sized candidate wherever the probe lands). Now a 0x0 fixed box
+       with the cursors overflowing it: same origin (viewport 0,0), never a candidate. JS reads the viewport size instead (layerW/H)
+     - spotlight dim: closed it is visibility:hidden + opacity 0, which Safari already skips (isVisibilityHiddenOrOpacityZero);
+       display:none while closed on top, faded in with @starting-style. Open, it is a dimming layer and tints the bars dark, as intended */
+  .cursor-layer { inset: 0 auto auto 0; width: 0; height: 0; overflow: visible; }
   .dim-overlay { display: none; transition: opacity 180ms ease-out, visibility 0s linear 180ms, display 180ms allow-discrete; }
   body.is-spotlight .dim-overlay { display: block; transition: opacity 200ms ease-out, visibility 0s, display 0s allow-discrete; }
   @starting-style { body.is-spotlight .dim-overlay { opacity: 0; } }
+  /* FigJam toast: only used by the intro, so it only renders then (too narrow to tint the bar anyway, see above) */
+  .toast { display: none; }
+  html.intro-on .toast { display: block; }
   /* status bar: with viewport-fit=cover the top chrome would sit under the clock / notch */
   .pill-left, .sidebar-right { margin-top: env(safe-area-inset-top, 0px); }
 

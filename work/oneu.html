@@ -25,7 +25,7 @@
 <script src="../js/base/case-nav.js" defer></script>
 <script src="../js/base/case-sprite.js" defer></script>
 <script src="../js/pages/case-compare.js" defer></script>
-<script src="../js/pages/case-oneu-zoom.js" defer></script>
+<script src="../js/base/case-zoom.js" defer></script>
 <script src="../js/base/case-marquee.js" defer></script>
 </head>
 <body class="case">
@@ -87,7 +87,7 @@
   </section>
 
   <section class="case-s" id="s02">
-    <figure class="case-fig case-fig--card case-fig--hero oneu-s02__fig">
+    <figure class="case-fig case-fig--card case-fig--hero oneu-s02__fig" data-zoom="s02">
       <picture>
         <source media="(max-width: 767px)" srcset="../assets/work/oneu/s02-hero-phone.webp" width="780" height="920">
         <img src="../assets/work/oneu/s02-hero.webp" alt="VinID app and OneU app side by side with app icons" width="1419" height="829">
@@ -131,7 +131,7 @@
 </section>
 
   <section class="case-s oneu-s04" id="s04">
-  <figure class="case-fig case-fig--bleed oneu-s04__fig">
+  <figure class="case-fig case-fig--bleed oneu-s04__fig" data-zoom="s04">
     <img class="oneu-s04__photo" src="../assets/work/oneu/s04-photo.webp" alt="Young woman in a red beanie carrying a skateboard on a Hanoi street" width="1921" height="1280">
     <div class="case-sprite oneu-s04__phone" style="--frames:5; --dur:4s" role="img" aria-label="OneU home screen cycling through the membership tiers">
       <div class="case-sprite__strip" style="background-image:url(../assets/work/oneu/s04-phone-strip.webp)"></div>
@@ -199,7 +199,7 @@
   </section>
 
   <section class="case-s oneu-s07" id="s07">
-    <figure class="case-fig case-fig--bleed oneu-s07__fig">
+    <figure class="case-fig case-fig--bleed oneu-s07__fig" data-zoom="s07">
       <picture class="oneu-s07__pic">
         <source media="(max-width: 767px)" srcset="../assets/work/oneu/s07-icons-phone.webp" width="900" height="1240">
         <img src="../assets/work/oneu/s07-icons-banners.webp" alt="Before and after icon table with banner grid" width="1922" height="1323">
@@ -246,7 +246,7 @@
 </section>
 
   <section class="case-s case-s--tight oneu-s10" id="s10">
-  <figure class="case-fig case-fig--bleed oneu-s10__fig">
+  <figure class="case-fig case-fig--bleed oneu-s10__fig" data-zoom="s10">
     <picture class="oneu-s10__pic">
       <source media="(max-width: 767px)" srcset="../assets/work/oneu/s10-design-system-grid-phone.webp" width="860" height="2160">
       <img class="fade-y" style="--fade: 20.86%" src="../assets/work/oneu/s10-design-system-grid.webp" alt="OneU Design System component grid" width="1920" height="2162">
@@ -261,7 +261,7 @@
     <p class="case-p t-b3" data-i18n="oneu.s11.2">To create a smooth connection between the banking app (Techcombank Mobile) and the lifestyle app (OneU), we synced the user’s membership level from Techcombank and showed it at the top of OneU’s home screen.</p>
     <p class="case-p t-b3" data-i18n="oneu.s11.3">This small detail helped make the experience feel more <strong>personal</strong>.</p>
   </div>
-  <figure class="case-fig case-fig--bleed oneu-s11__fig">
+  <figure class="case-fig case-fig--bleed oneu-s11__fig" data-zoom="s11">
     <picture class="oneu-s11__pic">
       <source media="(max-width: 767px)" srcset="../assets/work/oneu/s11-personalized-dynamic-phone.webp" width="914" height="887">
       <img class="fade-bottom" style="--fade: 45.66%" src="../assets/work/oneu/s11-personalized-dynamic.webp" alt="Personalized and dynamic OneU screens" width="1920" height="830">
@@ -277,7 +277,7 @@
       <p class="case-p t-b3" data-i18n="oneu.s12.1">Based on the key visuals (KV) of each Techcombank membership tier, we adapted and integrated them into the OneU homepage.</p>
       <p class="case-p t-b3" data-i18n="oneu.s12.2">But we didn’t stop there — the entire content and product experience within the app also changes <strong>dynamically</strong> according to the user’s tier, ensuring it aligns with their persona and needs.</p>
     </div>
-    <figure class="case-fig case-fig--bleed oneu-s12__fig">
+    <figure class="case-fig case-fig--bleed oneu-s12__fig" data-zoom="s12">
       <div class="oneu-s12__stage">
         <picture class="oneu-s12__pic">
           <source media="(max-width: 767px)" srcset="../assets/work/oneu/s12-base-phone.webp" width="1630" height="1688">
@@ -322,7 +322,7 @@
     <section class="case-s oneu-s14" id="s14">
     <div class="oneu-head"><span class="oneu-head__num">03</span><h2 class="oneu-head__title" data-i18n="oneu.s14.1">Benefit-led &amp; Trendy</h2></div>
     <p class="oneu-p24 oneu-s14__p1" data-i18n="oneu.s14.2">VinID was originally designed for a more mature audience — adults with families — so its visual style leaned towards safety, seriousness, and a somewhat outdated look and feel.</p>
-    <div class="case-compare" data-compare>
+    <div class="case-compare" data-compare data-zoom="s14" data-zoom-btn-only>
       <div class="case-compare__stage">
         <div class="case-compare__layer case-compare__layer--after">
           <img class="case-compare__img fade-y" style="--hr:1;--fade:28%" src="../assets/work/oneu/s14-after.webp" alt="Benefit screens after the redesign" width="2562" height="1607" draggable="false">

@@ -94,3 +94,53 @@
   }, { threshold: [0, 0.35] });
   io.observe(wrap);
 })();
+
+/* DEC s04 on phone (≤767): carousel. Middle phone centred on load and whenever the phone layout kicks in;
+   mouse can drag it too (touch swipes natively). Snap is off while dragging, back on at release. Same as OneU s08. */
+(function () {
+  var r = document.querySelector('.dec-phones'), mq = matchMedia('(max-width: 767px)');
+  if (!r) return;
+  function centre() { if (mq.matches) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; }
+  centre(); addEventListener('load', centre); mq.addEventListener('change', centre);
+  var x0 = null, s0 = 0;
+  r.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || !mq.matches) return; x0 = e.clientX; s0 = r.scrollLeft; r.classList.add('is-dragging'); e.preventDefault(); });
+  addEventListener('pointermove', function (e) { if (x0 !== null) r.scrollLeft = s0 - (e.clientX - x0); });
+  addEventListener('pointerup', function () { if (x0 === null) return; x0 = null; r.classList.remove('is-dragging'); });
+})();
+
+/* DEC s02 hero: the phone rises a little from below each time the card scrolls into view (CSS: .dec-hero.is-armed / .is-in).
+   Armed only once JS runs, so without JS the phone just sits in place. Re-arms when the card has fully left the screen. */
+(function () {
+  var f = document.querySelector('.dec-hero');
+  if (!f || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  f.classList.add('is-armed');
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.25) f.classList.add('is-in');
+      else if (!e.isIntersecting) f.classList.remove('is-in');
+    });
+  }, { threshold: [0, 0.25] }).observe(f);
+})();
+
+/* DEC s07 on phone (≤767): parallax. Each layer moves by (its distance from the screen centre) × its own factor,
+   so the cards drift past the phone at different speeds while scrolling. Phone barely moves; cards alternate sign. */
+(function () {
+  var box = document.querySelector('.dec-s07__float'), mq = matchMedia('(max-width: 767px)');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var F = { ph: 0.04, l1: -0.14, l2: 0.1, l3: -0.06, r1: 0.12, r2: -0.1, r3: 0.16 };
+  var els = Array.prototype.map.call(box.children, function (el) {
+    var k = el.classList.contains('dec-s07__ph') ? 'ph' : el.className.match(/--(\w\d)/)[1];
+    return [el, F[k] || 0];
+  });
+  var raf = 0;
+  function run() {
+    raf = 0;
+    if (!mq.matches) { els.forEach(function (e) { e[0].style.transform = ''; }); return; }
+    var r = box.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    var d = r.top + r.height / 2 - innerHeight / 2;
+    els.forEach(function (e) { e[0].style.transform = 'translate3d(0,' + (d * e[1]).toFixed(1) + 'px,0)'; });
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(run); }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); mq.addEventListener('change', req); run();
+})();

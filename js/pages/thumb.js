@@ -3,10 +3,12 @@
   'use strict';
   var layer = document.getElementById('cursor-layer');
   if (!layer) return;
+  function layerW() { return layer.clientWidth || document.documentElement.clientWidth; }   // phones: the layer is a 0x0 box (mobile.css, Safari 26 bar tint), so fall back to the viewport
+  function layerH() { return layer.clientHeight || window.innerHeight; }
 
   function sizeVars() {
-    layer.style.setProperty('--vw', layer.clientWidth + 'px');
-    layer.style.setProperty('--vh', layer.clientHeight + 'px');
+    layer.style.setProperty('--vw', layerW() + 'px');
+    layer.style.setProperty('--vh', layerH() + 'px');
   }
   sizeVars();
   window.addEventListener('resize', sizeVars);

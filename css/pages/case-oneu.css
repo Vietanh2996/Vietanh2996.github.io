@@ -415,30 +415,3 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
   .oneu-stat__sym { font-size: 26px; }
 }
 
-/* ---------- zoom viewer (js/pages/case-oneu-zoom.js): phone, tap a big image → desktop version full screen, turned 90° ---------- */
-.oneu-zoom-btn { display: none; }
-@media (max-width: 767px) {
-  .oneu-zoomable { cursor: zoom-in; }
-  .oneu-zoomable { position: relative; }   /* s12 fig is static by default; the button anchors here */
-  .oneu-zoom-btn { display: block; position: absolute; z-index: 6; right: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-    background: rgb(0 0 0 / .45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M6.5 13.5h-4v-4'/%3E%3C/svg%3E") center / 16px no-repeat;
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-}
-html.oneu-zoom-open, html.oneu-zoom-open body { overflow: hidden; }
-.oneu-zoom { position: fixed; inset: 0; z-index: 1000; background: var(--bg-canvas); }
-.oneu-zoom::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
-  border: 2px solid var(--object-secondary); border-top-color: transparent; animation: oneu-zoom-spin .8s linear infinite; }
-.oneu-zoom.is-loaded::before { display: none; }
-@keyframes oneu-zoom-spin { to { transform: rotate(1turn); } }
-.oneu-zoom__box { position: absolute; left: 50%; top: 50%; overflow: hidden; }
-.oneu-zoom iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: transparent; opacity: 0; transition: opacity .25s; }
-.oneu-zoom.is-loaded iframe { opacity: 1; }
-.oneu-zoom__close { position: absolute; z-index: 2; right: 12px; top: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  background: rgb(0 0 0 / .5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 2l10 10M12 2 2 12'/%3E%3C/svg%3E") center / 14px no-repeat; }
-/* inside the viewer's iframe (?zoom=<key>, 1440 wide): only the target figure, centred, fitted (--zs set by the script) */
-html.oneu-zoom-mode, html.oneu-zoom-mode body { overflow: hidden; height: 100%; }
-html.oneu-zoom-mode body * { visibility: hidden !important; }
-html.oneu-zoom-mode .is-zoom-target, html.oneu-zoom-mode .is-zoom-target * { visibility: visible !important; }
-html.oneu-zoom-mode .is-zoom-target { position: fixed !important; z-index: 10; left: 50% !important; top: 50% !important; width: 100vw !important; margin: 0 !important;
-  transform: translate(-50%, -50%) scale(var(--zs, 1)); }
-html.oneu-zoom-mode .is-zoom-target .case-compare__stage { touch-action: none; }

@@ -68,6 +68,7 @@ Kiểm tổng 29/11: 3 trang × 8 cỡ màn đều không tràn ngang (scrollWid
 - [ ] **Design – chờ chú (tablet 768–1023):** ảnh s07 phóng 230% quá tay; dãy 3 điện thoại thừa khoảng 64px nên phải cuộn; khối số liệu 1 cột, tablet đủ chỗ cho 3 cột; bảng ở 1023 chỉ thiếu chút xíu là vừa khỏi cuộn
 - [ ] **Có từ trước, hỏi chú:** desktop `.dec-panel` lề trái ít hơn lề phải khoảng 15–24px, cố ý không?
 - [ ] Tách khối ≤767 riêng sau khi chốt design tablet
+- [ ] Dọn asset không còn dùng sau khi làm hero mới: `assets/work/dec/s02-hero-bg.webp`, `s02-hero-fg.webp`, `anim-noise-strip*` (hỏi chú trước khi xoá)
 
 ### 3. Case OneU
 - [x] Đợt 2: caption s11 hết đẩy trang rộng 1311px; 5 khối `@media` gom thành 3 nấc; s05 tablet hết tràn; s14 theo `--case-pad`; vùng mờ s10/s11 chuyển sang %; `case-compare.js` chạm để nhảy (29/11)
@@ -77,6 +78,10 @@ Kiểm tổng 29/11: 3 trang × 8 cỡ màn đều không tràn ngang (scrollWid
 - [x] Đợt 1 responsive R1–R5: breakpoint ghi ở `tokens.css`, `case.css` tách tablet/phone + token `--case-pad`, `case-nav` hết đè nút theme ở phone, marquee tràn full màn (29/11)
 - [x] Dọn selector thừa `.help img` trong `theme.css` (29/11)
 - [ ] Phone 375: tên trang trên case-nav bị cắt còn "D…"
+- [x] `js/base/case-zoom.js`: chạm-để-zoom dùng chung cho DEC và OneU, CSS ở cuối `case.css` (29/11)
+- [x] OneU đã chuyển sang `case-zoom.js`, xoá file và CSS zoom cũ (29/11)
+- [x] DEC gắn `case-zoom.js` cho s06/s07/s09/s10. s06 chỉ nút góc mở được, để vuốt cuộn bảng không mở nhầm (29/11)
+- [ ] Về sau: carousel điện thoại trên phone (DEC s04 chép từ OneU s08) đang là 2 bản code giống nhau. Ổn định rồi thì gom thành `js/base/case-carousel.js`.
 - [ ] Sau khi các trang dọn xong: bỏ LEGACY aliases `--case-font-*`, `--case-title-size`… trong `case.css` (chờ nhóm 2/3 chuyển sang class t-*)
 
 ## Xong

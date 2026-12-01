@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="../assets/shared/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Darker+Grotesque:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/base/type.css?v=uxumtest2">
 <link rel="stylesheet" href="../css/base/tokens.css?v=1">
 <link rel="stylesheet" href="../css/base/case.css?v=lh1">
 <link rel="stylesheet" href="../css/base/case-nav.css">
 <link rel="stylesheet" href="../css/base/case-marquee.css?v=full1">
-<link rel="stylesheet" href="../css/pages/case-dec.css?v=lh2">
+<link rel="stylesheet" href="../css/pages/case-dec.css?v=r6">
 <link rel="stylesheet" href="../css/base/pref-combo.css">
 <link rel="stylesheet" href="../css/base/case-dark.css?v=dk3">
 <script src="../js/pages/case-dec-i18n.js?v=3" defer></script>
@@ -23,8 +23,9 @@
 <script src="../js/pages/theme.js" defer></script>
 <script src="../js/base/pill-swap.js" defer></script>
 <script src="../js/base/case-nav.js" defer></script>
+<script src="../js/base/case-zoom.js" defer></script>
 <script src="../js/base/case-marquee.js" defer></script>
-<script src="../js/pages/case-dec.js?v=3" defer></script>
+<script src="../js/pages/case-dec.js?v=6" defer></script>
 <script src="../js/base/case-sprite.js" defer></script>
 </head>
 <body class="case">
@@ -81,7 +82,15 @@
   </section>
 
   <section class="case-s" id="s02">
-    <figure class="case-fig dec-hero"><div class="dec-hero__stage"><img src="../assets/work/dec/s02-hero-bg.webp" width="1419" height="798" alt=""><div class="case-sprite dec-spr dec-noise" style="--frames:16; --dur:5s; left:0; top:0; width:100%; height:100%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-noise-strip.webp)"></div></div><img src="../assets/work/dec/s02-hero-fg.webp" width="1419" height="798" alt="DEC hero card: OneU home screen on a phone with the OneU wordmark"></div></figure>
+    <figure class="case-fig dec-hero"><div class="dec-hero__stage">
+      <div class="dec-hero__logo" aria-hidden="true"><img src="../assets/work/dec/s02-hero-logo.svg" alt="" width="2580" height="497"></div>
+      <span class="dec-hero__t dec-hero__t--top" aria-hidden="true">Dynamic Engagement Content</span>
+      <span class="dec-hero__t dec-hero__t--l dec-hero__t--mid" aria-hidden="true">OneU</span>
+      <span class="dec-hero__t dec-hero__t--r dec-hero__t--mid dec-hero__t--light" aria-hidden="true">2023 - 2024.</span>
+      <span class="dec-hero__t dec-hero__t--l dec-hero__t--bot dec-hero__t--tag" aria-hidden="true">Dynamic / Benefit-led</span>
+      <span class="dec-hero__t dec-hero__t--r dec-hero__t--bot dec-hero__t--tag" aria-hidden="true">Trendy / Personalized</span>
+      <img class="dec-hero__phone" src="../assets/work/dec/s02-hero-phone.webp" width="1600" height="2255" alt="DEC hero card: OneU home screen on a phone with the OneU wordmark">
+    </div></figure>
   </section>
 
   <section class="case-s" id="s03">
@@ -122,7 +131,7 @@
 
   <section class="case-s dec-s06" id="s06">
     <div class="dec-read" data-i18n="dec.s06.1"><p>Here’s how DEC helps reduce operational effort compared to traditional banner-based campaigns.</p><p>Let’s look at a common use case:<br><strong>Marketing needs to show different voucher collections on the homepage, based on campaign context and user groups.</strong></p></div>
-    <div class="dec-tablewrap"><table class="dec-table">
+    <div class="dec-s06__zoom" data-zoom="s06" data-zoom-btn-only><div class="dec-tablewrap"><table class="dec-table">
       <colgroup><col class="c0"><col><col><col></colgroup>
       <thead>
         <tr>
@@ -176,12 +185,14 @@
           <td data-i18n="dec.s06.35">Towards automation <b>&gt;75% in operational workload</b> at DEC Phase 2, AI-powered</td>
         </tr>
       </tbody>
-    </table></div>
+    </table></div></div>
   </section>
 
   <section class="case-s dec-s07" id="s07">
     <div class="dec-head"><span class="dec-head__num">02</span><h2 class="dec-head__title" data-i18n="dec.s07.1">How I built the UI of DEC?</h2></div>
-    <figure class="dec-s07__fig"><div class="dec-s07__box"><img src="../assets/work/dec/s07-build.webp" alt="OneU home screen surrounded by DEC widgets that fade out below" width="1920" height="989"><div class="case-sprite dec-spr" style="--frames:13; --dur:5s; left:26.354%; top:57.533%; width:7.604%; height:21.739%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-cup-strip.webp)"></div></div><div class="case-sprite dec-spr" style="--frames:13; --dur:5.28s; left:14.479%; top:35.794%; width:19.531%; height:21.638%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-hunt-strip.webp?v=w1)"></div></div><div class="case-sprite dec-spr" style="--frames:25; --dur:5s; left:77.917%; top:14.257%; width:7.604%; height:21.739%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-box-strip.webp)"></div></div><div class="case-sprite dec-spr" style="--frames:13; --dur:5.2s; left:52.031%; top:26.896%; width:7.760%; height:20.930%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div></div></figure>
+    <figure class="dec-s07__fig" data-zoom="s07"><div class="dec-s07__box"><picture><img loading="lazy" src="../assets/work/dec/s07-build.webp" alt="OneU home screen surrounded by DEC widgets that fade out below" width="1920" height="989"></picture><div class="case-sprite dec-spr dec-s07__s1" style="--frames:13; --dur:5s; left:26.354%; top:57.533%; width:7.604%; height:21.739%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-cup-strip.webp)"></div></div><div class="case-sprite dec-spr dec-s07__s2" style="--frames:13; --dur:5.28s; left:14.479%; top:35.794%; width:19.531%; height:21.638%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-hunt-strip.webp?v=w1)"></div></div><div class="case-sprite dec-spr dec-s07__s3" style="--frames:25; --dur:5s; left:77.917%; top:14.257%; width:7.604%; height:21.739%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-box-strip.webp)"></div></div><div class="case-sprite dec-spr dec-s07__s4" style="--frames:13; --dur:5.2s; left:52.031%; top:26.896%; width:7.760%; height:20.930%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div></div>
+      <div class="dec-s07__float" aria-hidden="true"><div class="dec-s07__ph"><img src="../assets/work/dec/s07-phone.webp" alt="" width="782" height="1656"><div class="case-sprite dec-spr" style="--frames:13; --dur:5.2s; left:59.847%; top:23.309%; width:38.107%; height:25%"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div></div><div class="dec-s07__card dec-s07__card--l1"><img src="../assets/work/dec/s07-card-l1.webp" alt="" width="480" height="269"></div><div class="dec-s07__card dec-s07__card--l2"><div class="case-sprite dec-spr" style="--frames:13; --dur:5.28s; left:0; top:0; width:100%; height:100%"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-hunt-strip.webp?v=w1)"></div></div></div><div class="dec-s07__card dec-s07__card--l3"><img src="../assets/work/dec/s07-card-l3.webp" alt="" width="480" height="278"><div class="case-sprite dec-spr" style="--frames:13; --dur:5s; left:60.8%; top:0.461%; width:38.933%; height:99.078%"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-cup-strip.webp)"></div></div></div><div class="dec-s07__card dec-s07__card--r1"><img src="../assets/work/dec/s07-card-r1.webp" alt="" width="480" height="278"><div class="case-sprite dec-spr" style="--frames:25; --dur:5s; left:60.267%; top:0.46%; width:38.933%; height:98.851%"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-box-strip.webp)"></div></div></div><div class="dec-s07__card dec-s07__card--r2"><img src="../assets/work/dec/s07-card-r2.webp" alt="" width="480" height="269"></div><div class="dec-s07__card dec-s07__card--r3"><img src="../assets/work/dec/s07-card-r3.webp" alt="" width="480" height="250"></div></div>
+    </figure>
   </section>
 
   <section class="case-s dec-s08" id="s08">
@@ -214,9 +225,9 @@
   </section>
 
   <section class="case-s dec-s09" id="s09">
-    <div class="dec-diagram" style="margin-top:0"><div class="dec-diagram__scroll"><div class="dec-diagram__box"><img src="../assets/work/dec/s09-diagram.webp" alt="Component structure diagram: Pattern, Background, Dynamic Image, Voucher Image Collection, Brand list, Indicator and Currency feed the Dynamic Engagement Content widget" width="1920" height="1708"><div class="case-sprite dec-spr" style="--frames:13; --dur:5s; left:29.167%; top:6.792%; width:6.771%; height:11.183%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-cup-strip.webp)"></div></div><div class="case-sprite dec-spr" style="--frames:13; --dur:5.2s; left:36.302%; top:7.143%; width:6.875%; height:10.773%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div><div class="case-sprite dec-spr" style="--frames:25; --dur:5s; left:43.646%; top:6.792%; width:6.771%; height:11.183%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-box-strip.webp)"></div></div><div class="case-sprite dec-spr" style="--frames:13; --dur:5.2s; left:69.219%; top:23.302%; width:6.875%; height:10.773%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div><div class="case-sprite dec-spr" style="--frames:13; --dur:5.28s; left:76.458%; top:22.892%; width:17.344%; height:11.124%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-hunt-strip-alpha.webp?v=a2)"></div></div></div></div><p class="dec-diagram__label" data-i18n="dec.s09.1">Components Structure</p></div>
+    <div class="dec-diagram" style="margin-top:0"><div class="dec-diagram__scroll"><div class="dec-diagram__box" data-zoom="s09"><picture><source media="(max-width: 767px)" srcset="../assets/work/dec/s09-diagram-phone.webp" width="860" height="1595"><img src="../assets/work/dec/s09-diagram.webp" alt="Component structure diagram: Pattern, Background, Dynamic Image, Voucher Image Collection, Brand list, Indicator and Currency feed the Dynamic Engagement Content widget" width="1920" height="1708"></picture><div class="case-sprite dec-spr dec-s09__s1" style="--frames:13; --dur:5s; left:29.167%; top:6.792%; width:6.771%; height:11.183%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-cup-strip.webp)"></div></div><div class="case-sprite dec-spr dec-s09__s2" style="--frames:13; --dur:5.2s; left:36.302%; top:7.143%; width:6.875%; height:10.773%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div><div class="case-sprite dec-spr dec-s09__s3" style="--frames:25; --dur:5s; left:43.646%; top:6.792%; width:6.771%; height:11.183%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-box-strip.webp)"></div></div><div class="case-sprite dec-spr dec-s09__s4" style="--frames:13; --dur:5.2s; left:69.219%; top:23.302%; width:6.875%; height:10.773%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-food-strip.webp)"></div></div><div class="case-sprite dec-spr dec-s09__s5" style="--frames:13; --dur:5.28s; left:76.458%; top:22.892%; width:17.344%; height:11.124%" aria-hidden="true"><div class="case-sprite__strip" style="background-image:url(../assets/work/dec/anim-hunt-strip-alpha.webp?v=a2)"></div></div></div></div><p class="dec-diagram__label" data-i18n="dec.s09.1">Components Structure</p></div>
     <div class="dec-read dec-s10__p" data-i18n="dec.s09.2"><p>From this component structure, Product Designers can easily customize everything using a well-organized and logical component settings panel in Figma</p></div>
-    <figure class="dec-panel"><img src="../assets/work/dec/s10-panel.webp" alt="Three DEC widgets next to the Figma component settings panels used to customise them" width="1347" height="743"></figure>
+    <figure class="dec-panel" data-zoom="s10"><picture><source media="(max-width: 767px)" srcset="../assets/work/dec/s10-panel-phone.webp" width="500" height="1213"><img src="../assets/work/dec/s10-panel.webp" alt="Three DEC widgets next to the Figma component settings panels used to customise them" width="1347" height="743"></picture></figure>
   </section>
 
   <section class="case-s dec-s10" id="s10">

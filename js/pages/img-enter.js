@@ -39,6 +39,8 @@
 
   var scene = document.querySelector('section.thumb');
   var layer = document.getElementById('cursor-layer');
+  function layerW() { return layer.clientWidth || document.documentElement.clientWidth; }   // phones: the layer is a 0x0 box (mobile.css, Safari 26 bar tint), so fall back to the viewport
+  function layerH() { return layer.clientHeight || window.innerHeight; }
   if (!scene || !layer) return;
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,8 +84,8 @@
   function grabTip(it, g, x, y, rot) { return tipAt(it, g, x, y, rot, it.d.gx, it.d.gy); }
   function restTip(cursor) {     // where the CSS wander loop rests (mirrors .cursor--pink/yellow --rx/--ry, scroll top)
     var cs = getComputedStyle(cursor), S = parseFloat(getComputedStyle(root).getPropertyValue('--stage-scale')) || 1;
-    var pad = parseFloat(cs.getPropertyValue('--cur-pad')) || 0, vw = layer.clientWidth - pad;   // phones: mobile.css shrinks --vw by the chip and clamps --rx
-    return { x: Math.min(vw / 2 + (parseFloat(cs.getPropertyValue('--tx')) - 960) * S, pad ? vw - 6.3 : Infinity), y: layer.clientHeight / 2 + (parseFloat(cs.getPropertyValue('--ty')) - 540) * S };
+    var pad = parseFloat(cs.getPropertyValue('--cur-pad')) || 0, vw = layerW() - pad;   // phones: mobile.css shrinks --vw by the chip and clamps --rx
+    return { x: Math.min(vw / 2 + (parseFloat(cs.getPropertyValue('--tx')) - 960) * S, pad ? vw - 6.3 : Infinity), y: layerH() / 2 + (parseFloat(cs.getPropertyValue('--ty')) - 540) * S };
   }
   function putCursor(c, x, y, rot) {
     c.style.translate = (x - HX).toFixed(2) + 'px ' + (y - HY).toFixed(2) + 'px';
@@ -92,7 +94,7 @@
 
   /* ---------- per-image drag state ---------- */
   function prep(it) {            // start offset (local px): just past the viewport edge, with a vertical offset, so the image enters from off-screen
-    var g = geo(it), vw = layer.clientWidth;
+    var g = geo(it), vw = layerW();
     it.s0 = it.d.resize ? CFG.shrink : 1;                 // drag-in scale (street: smaller); sc = spring state, ts = its target
     it.sc = it.ts = it.s0; it.vs = 0; it.lbl = '';
     it.ly = it.d.resize ? CFG.lift : 0; it.lifted = false;   // ly = rest y the spring holds (street: lifted 40px after the first drop, 0 after the lift)

@@ -328,6 +328,34 @@
   }
   window.addEventListener('scroll', scrubSoon, { passive: true });
   window.addEventListener('resize', scrub);
+
+  /* phones, iOS 26 Safari: it hit-tests ~4px in from the top / bottom screen edge and takes a fixed OR sticky box found there as a pinned
+     header / footer: the bar under the clock / above the address bar turns solid and hides the page, and Safari keeps that pick after the
+     box has gone (WebKit LocalFrameView::fixedContainerEdges; joe-bell/skills#6, domfly, 1ar.io). .exp-fit is sticky and slides across both
+     edges as the block scrolls in and out, so it is sticky only while it sits 160px+ inside the screen (more than the status bar / toolbar strip; it is pinned mid-screen there);
+     everywhere else it is a plain relative box at the same spot (before the pin: its flow spot; after: the bottom of the section), no jump */
+  var PIN_M = 160, pinT = null, pinFt = 0, pinMode = '';
+  function pinCheck() {
+    if (!mobile()) { if (pinMode) { fit.style.position = fit.style.top = ''; pinMode = ''; pinT = null; } return; }
+    if (pinT === null) {                       // sticky top (px) from the CSS, and the flow spot (offsetTop of a sticky box includes its stick)
+      fit.style.position = fit.style.top = ''; pinT = parseFloat(getComputedStyle(fit).top) || 0;
+      fit.style.position = 'static'; pinFt = fit.offsetTop; fit.style.position = ''; pinMode = 'sticky';
+    }
+    var r = section.getBoundingClientRect(), ft = pinFt, fh = fit.offsetHeight, H = window.innerHeight;
+    var end = r.height - (parseFloat(getComputedStyle(section).paddingBottom) || 0) - fh;   // sticky stops at the content box bottom
+    var yStatic = r.top + ft, y = Math.min(Math.max(yStatic, pinT), r.top + end);
+    var m = Math.min(PIN_M, pinT - 8, H - pinT - fh - 8);   // never so big that the pinned spot itself falls outside it
+    var mode = y >= m && y + fh <= H - m ? 'sticky' : yStatic >= pinT ? 'before' : 'after';
+    if (mode === pinMode) return;
+    pinMode = mode;
+    if (mode === 'sticky') { fit.style.position = fit.style.top = ''; return; }
+    fit.style.position = 'relative';
+    fit.style.top = mode === 'before' ? '0px' : (end - ft) + 'px';
+  }
+  window.addEventListener('scroll', pinCheck, { passive: true });
+  window.addEventListener('resize', function () { if (window.innerWidth !== pinW) { pinW = window.innerWidth; pinT = null; } pinCheck(); });
+  var pinW = window.innerWidth;
+  pinCheck();
   section.addEventListener('pointermove', move);
   section.addEventListener('pointerenter', move);
   section.addEventListener('pointerleave', function () { px = -1; kick(); });   // keep the last zone + indicators, only the wave settles

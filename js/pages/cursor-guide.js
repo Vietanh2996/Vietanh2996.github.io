@@ -16,6 +16,8 @@
   var HX = 5.7, HY = 5.8;                   // arrow tip inside the 56px cursor box (thumb.js / img-enter.js)
   var root = document.documentElement;
   var layer = document.getElementById('cursor-layer');
+  function layerW() { return layer.clientWidth || document.documentElement.clientWidth; }   // phones: the layer is a 0x0 box (mobile.css, Safari 26 bar tint), so fall back to the viewport
+  function layerH() { return layer.clientHeight || window.innerHeight; }
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var busy = false;
 
@@ -34,8 +36,8 @@
   }
   function restTip(c) {                      // where the wander loop starts/rests (mirrors --rx/--ry in thumb.css, scroll top)
     var cs = getComputedStyle(c), S = parseFloat(getComputedStyle(root).getPropertyValue('--stage-scale')) || 1;
-    var pad = parseFloat(cs.getPropertyValue('--cur-pad')) || 0, vw = layer.clientWidth - pad;   // phones: mobile.css shrinks --vw by the chip and clamps --rx
-    return { x: Math.min(vw / 2 + (parseFloat(cs.getPropertyValue('--tx')) - 960) * S, pad ? vw - 6.3 : Infinity), y: layer.clientHeight / 2 + (parseFloat(cs.getPropertyValue('--ty')) - 540) * S };
+    var pad = parseFloat(cs.getPropertyValue('--cur-pad')) || 0, vw = layerW() - pad;   // phones: mobile.css shrinks --vw by the chip and clamps --rx
+    return { x: Math.min(vw / 2 + (parseFloat(cs.getPropertyValue('--tx')) - 960) * S, pad ? vw - 6.3 : Infinity), y: layerH() / 2 + (parseFloat(cs.getPropertyValue('--ty')) - 540) * S };
   }
   function fly(c, from, toFn, ms) {          // toFn re-read every frame so a moving target (resize, chrome scale) is still hit
     return new Promise(function (done) {
@@ -79,7 +81,7 @@
         chip.textContent = ''; chip.classList.add('is-chat');
         msg = document.createElement('span'); msg.className = 'cg-msg'; chip.appendChild(msg);
         msg.textContent = o.text; chip.style.visibility = 'hidden';       // measure the full hint: would it run off the right / bottom edge?
-        var W = layer.clientWidth, H = layer.clientHeight, k = c.getBoundingClientRect().width / 56 || 1, r;
+        var W = layerW(), H = layerH(), k = c.getBoundingClientRect().width / 56 || 1, r;
         chip.classList.toggle('is-flip', chip.getBoundingClientRect().right > W - 12);
         chip.classList.toggle('is-up', chip.getBoundingClientRect().bottom > H - 12);   // e.g. the theme / language combo at the bottom on phones
         r = chip.getBoundingClientRect();                                  // still too wide (narrow phone): slide it back inside the screen

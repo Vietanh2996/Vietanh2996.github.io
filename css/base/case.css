@@ -211,3 +211,32 @@
 .fade-top    { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - var(--fade, 30%)), transparent); mask-image: linear-gradient(to top, #000 calc(100% - var(--fade, 30%)), transparent); }
 .fade-x      { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade, 10%), #000 calc(100% - var(--fade, 10%)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade, 10%), #000 calc(100% - var(--fade, 10%)), transparent); }
 .fade-y      { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade, 10%), #000 calc(100% - var(--fade, 10%)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--fade, 10%), #000 calc(100% - var(--fade, 10%)), transparent); }
+
+/* ===== Zoom viewer (js/base/case-zoom.js): phone, tap a [data-zoom] figure → desktop version (or data-zoom-src image) full screen, turned 90° ===== */
+.case-zoom-btn { display: none; }
+@media (max-width: 767px) {
+  .case-zoomable { position: relative; }   /* the corner button anchors here (.case-zoom-wrap = wrapper the script adds around a sideways scroller) */
+  .case-zoomable:not([data-zoom-btn-only]) { cursor: zoom-in; }
+  .case-zoom-btn { display: block; position: absolute; z-index: 6; right: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgb(0 0 0 / .45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M6.5 13.5h-4v-4'/%3E%3C/svg%3E") center / 16px no-repeat;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}
+html.case-zoom-open, html.case-zoom-open body { overflow: hidden; }
+.case-zoom { position: fixed; inset: 0; z-index: 1000; background: var(--bg-canvas); }
+.case-zoom::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  border: 2px solid var(--object-secondary); border-top-color: transparent; animation: case-zoom-spin .8s linear infinite; }
+.case-zoom.is-loaded::before { display: none; }
+@keyframes case-zoom-spin { to { transform: rotate(1turn); } }
+.case-zoom__box { position: absolute; left: 50%; top: 50%; overflow: hidden; }
+.case-zoom iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: transparent; opacity: 0; transition: opacity .25s; }
+.case-zoom__box > img { position: absolute; inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); max-width: none; object-fit: contain; opacity: 0; transition: opacity .25s; }
+.case-zoom.is-loaded iframe, .case-zoom.is-loaded .case-zoom__box > img { opacity: 1; }
+.case-zoom__close { position: absolute; z-index: 2; right: 12px; top: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(0 0 0 / .5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 2l10 10M12 2 2 12'/%3E%3C/svg%3E") center / 14px no-repeat; }
+/* inside the viewer's iframe (?zoom=<key>, 1440 wide): only the target, centred, fitted (--zs set by the script) */
+html.case-zoom-mode, html.case-zoom-mode body { overflow: hidden; height: 100%; }
+html.case-zoom-mode body * { visibility: hidden !important; }
+html.case-zoom-mode .is-zoom-target, html.case-zoom-mode .is-zoom-target * { visibility: visible !important; }
+html.case-zoom-mode .is-zoom-target { position: fixed !important; z-index: 10; left: 50% !important; top: 50% !important; width: 100vw !important; margin: 0 !important;
+  transform: translate(-50%, -50%) scale(var(--zs, 1)); }
+html.case-zoom-mode .is-zoom-target .case-compare__stage { touch-action: none; }
