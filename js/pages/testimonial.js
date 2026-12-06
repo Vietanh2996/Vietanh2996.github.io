@@ -1,0 +1,117 @@
+/* Testimonial deck (css/pages/testimonial.css): the cards sit on one spot, --pos = place in the deck (0 = top).
+   Swipe or drag the top card sideways past a threshold: it is thrown off that side and goes to the back (= next card).
+   Vertical swipes still scroll the page (touch-action: pan-y on the cards). Arrow keys on the focused panel: next / previous.
+   While dragging, --prog on .tm-slides (0..1 = how far the top card is pulled away) brings the next card up (see the CSS).
+   First time the deck is in view: the top card nudges twice (.is-hint) to show it can be swiped. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.testimonial');
+  if (!root) return;
+  var fit = root.querySelector('.tm-fit');
+  var deck = root.querySelector('.tm-slides');
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.tm-slide'));
+  var n = slides.length, top = 0;
+
+  function place() {
+    slides.forEach(function (el, k) {
+      var pos = (k - top + n) % n;
+      el.style.setProperty('--pos', pos);
+      el.classList.toggle('is-active', pos === 0);
+      if (pos === 1 && !el.classList.contains('is-next') && !root.querySelector('.tm-slides.is-init')) {
+        el.classList.add('is-arrive');
+        clearTimeout(el._arriveT);
+        el._arriveT = setTimeout(function () { el.classList.remove('is-arrive'); }, 1200);
+      }
+      el.classList.toggle('is-next', pos === 1);
+      el.classList.toggle('is-back', pos > 1);
+      el.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      el.inert = pos !== 0;
+    });
+  }
+  function go(d) { top = (top + d + n) % n; place(); }
+
+  var panel = root.querySelector('.tm-panel');
+  panel.addEventListener('keydown', function (e) {
+    if (n < 2) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+  });
+
+  /* drag / swipe. Pointer px are screen px, the card lives inside the zoomed panel, so divide by the stage scale. */
+  var drag = null;
+  function scale() { return parseFloat(getComputedStyle(fit).getPropertyValue('--stage-scale')) || 1; }
+  function setDx(el, dx) {
+    el.style.setProperty('--dx', dx + 'px');
+    el.style.setProperty('--rot', (dx * .012) + 'deg');
+  }
+  root.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest('.tm-slide.is-active');
+    if (!el || n < 2 || e.button > 0 || e.target.closest('a, button')) return;
+    el.classList.remove('is-hint');
+    drag = { el: el, x: e.clientX, y: e.clientY, id: e.pointerId, s: scale(), dx: 0, on: false };
+  });
+  root.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var mx = e.clientX - drag.x, my = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(mx) < 6) return;
+      if (Math.abs(my) > Math.abs(mx)) { drag = null; return; }   // vertical: leave it to the page scroll
+      drag.on = true; drag.el.classList.add('is-drag'); deck.classList.add('is-dragging');
+      try { drag.el.setPointerCapture(drag.id); } catch (err) {}
+    }
+    drag.dx = mx / drag.s;
+    setDx(drag.el, drag.dx);
+    deck.style.setProperty('--prog', Math.min(1, Math.abs(drag.dx) / (drag.el.offsetWidth * .5)).toFixed(3));
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (!d.on) return;
+    d.el.classList.remove('is-drag');
+    var w = d.el.offsetWidth;
+    if (Math.abs(d.dx) > Math.min(160, w * .2)) {
+      // throw it off its side, then it slides into the back of the deck
+      setDx(d.el, Math.sign(d.dx) * w * 1.1);
+      d.el.classList.add('is-throw');
+      setTimeout(function () { d.el.classList.remove('is-throw'); d.el.style.removeProperty('--dx'); d.el.style.removeProperty('--rot'); }, 320);
+      // the pulled-up card becomes the top one. --prog drops to 0 without easing (.is-snap), so the new next card does not
+      // flash in at full: it slides down from behind the top card into its peek spot on its own (CSS .is-next transition)
+      deck.classList.add('is-snap');
+      deck.classList.remove('is-dragging');
+      deck.style.setProperty('--prog', 0);
+      go(1);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { deck.classList.remove('is-snap'); }); });
+    } else {
+      deck.classList.remove('is-dragging');
+      deck.style.setProperty('--prog', 0);   // eases back with the card
+      d.el.style.removeProperty('--dx'); d.el.style.removeProperty('--rot');
+    }
+  }
+  root.addEventListener('pointerup', end);
+  root.addEventListener('pointercancel', end);
+  // a drag that moved is not a click (in case a link goes inside a card)
+  root.addEventListener('click', function (e) { if (e.target.closest('.tm-slide.is-drag')) e.preventDefault(); }, true);
+
+  /* swipe hint: each time the deck comes (back) into view, the top card does a soft double nudge.
+     Leaving the section re-arms it, so coming back reminds again. */
+  if (n > 1 && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var armed = true, hintT = 0;
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      if (!e.isIntersecting) { armed = true; clearTimeout(hintT); return; }
+      if (!armed || e.intersectionRatio < .6) return;
+      armed = false;
+      hintT = setTimeout(function () {
+        if (drag) return;
+        var el = slides[top];
+        el.classList.remove('is-hint'); void el.offsetWidth;
+        el.classList.add('is-hint');
+        el.addEventListener('animationend', function () { el.classList.remove('is-hint'); }, { once: true });
+      }, 500);
+    }, { threshold: [0, .6] }).observe(deck);
+  }
+
+  deck.classList.add('is-init');
+  place();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { deck.classList.remove('is-init'); }); });
+})();

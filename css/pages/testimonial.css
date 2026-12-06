@@ -1,0 +1,96 @@
+/* Testimonial: a deck of cards + a strip of company logos under it (Figma VA - Portfolio: card "Testimonial card" 4075:18773,
+   logos 4066:18752…18768). Card = 1215 stage px wide, height from its content: round photo + name / title, quote under them,
+   meta column on the right. Logo strip stays 1420 (the Throwbacks grid width). Stage px scaled by --stage-scale
+   (fit-stage.js on .tm-fit, zoom on the panel + logo strip). Cards: <article class="tm-slide"> in .tm-slides, all in one grid cell;
+   js/pages/testimonial.js gives each its place in the deck (--pos: 0 = top, 1 = next, peeking under it, faded; 2+ = hidden).
+   Swipe / drag the top card sideways to move through the deck (arrow keys too). While dragging, --prog (0..1, set by the JS on
+   .tm-slides) brings the next card up to full: it rises into place, gets opaque and its content fades in, so it shows through
+   gradually. After a swipe the new next card slides down from behind the top one, slowly. Each time the deck comes into view
+   the top card does a soft double nudge (.is-hint) to say "you can swipe this".
+   Colour = alias tokens; text = .t-* classes in the HTML (css/base/tokens.css): quote / values .t-b1, name .t-t4-ux (Uxum 17),
+   title .t-b2. The mono label has no text style yet (built from --font-mono + --ui3-size). Radii have no tokens yet.
+   Figma's shadow-100 (0.5px hairline + 1/3 drop) has no token: --shadow-chrome-ui (the drop only) stands in. */
+@property --prog { syntax: "<number>"; inherits: true; initial-value: 0; }
+.stage-section.testimonial { position: relative; margin: 0; }
+.tm-fit { padding: calc(80px * var(--stage-scale, 1)) 0; }
+.tm-panel { --tm-peek: 24px; zoom: var(--stage-scale, 1); position: relative; width: 1215px; margin: 0 auto;
+  color: var(--object-primary); }
+.tm-panel * { box-sizing: border-box; }
+.tm-slides { --prog: 0; display: grid; padding-bottom: var(--tm-peek); transition: --prog .45s cubic-bezier(.2, .8, .2, 1); }
+.tm-slides.is-dragging, .tm-slides.is-snap { transition: none; }
+
+/* one card. --pos 0 = top, 1 = next (peeks under it), 2+ = hidden at the back */
+.tm-slide {
+  --pos: 0; --p: min(var(--pos), 1);
+  grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 300px; column-gap: 20px;
+  padding: 8px; border-radius: 40px; background: var(--bg-layer-1);
+  box-shadow: var(--shadow-chrome-ui);   /* very light, no border / hairline; follows the theme */
+  z-index: calc(10 - var(--pos)); transform-origin: 50% 100%;
+  translate: var(--dx, 0px) calc(var(--p) * var(--tm-peek)); rotate: var(--rot, 0deg); scale: calc(1 - var(--p) * .04);
+  transition: translate .45s cubic-bezier(.2, .8, .2, 1), scale .45s cubic-bezier(.2, .8, .2, 1), rotate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease-out;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.tm-slide.is-back { --p: 0; opacity: 0; pointer-events: none; }   /* 3rd card on: waits hidden right behind the top card */
+.tm-slide.is-active { cursor: grab; }
+.tm-slide.is-throw { z-index: 11; }   /* thrown off: stays above the deck until it is off to the side, then tucks in at the back */
+.tm-slide.is-drag { cursor: grabbing; transition: none; }
+/* the next card: faded edge under the top one; --prog lifts it to full while the top card is dragged away */
+.tm-slide.is-next {
+  opacity: calc(.4 + .6 * var(--prog));
+  translate: 0 calc((1 - var(--prog)) * var(--tm-peek)); scale: calc(1 - (1 - var(--prog)) * .04);
+  transition: none;   /* follows --prog directly (that one eases) */
+}
+/* just became the next card (JS .is-arrive, ~1.2s): slide down out from under the top card, slowly, once the top card has settled */
+.tm-slide.is-next.is-arrive { transition: translate .8s .2s cubic-bezier(.25, .8, .25, 1), scale .8s .2s cubic-bezier(.25, .8, .25, 1), opacity .8s .2s ease-out; }
+.tm-slide > * { transition: opacity .3s ease-out; }
+.tm-slide:not(.is-active) > * { opacity: 0; }
+.tm-slide.is-next > * { opacity: var(--prog); transition: none; }
+.tm-slides.is-dragging .tm-slide.is-next, .tm-slides.is-dragging .tm-slide.is-next > * { transition: none; }
+.tm-slides.is-init .tm-slide, .tm-slides.is-init .tm-slide > * { transition: none; }   /* first placement: no fade from the default state */
+/* swipe hint: a soft, slow double nudge of the top card (lift a little, tilt, settle; twice) */
+.tm-slide.is-hint { animation: tm-hint 2.6s ease-in-out both; }
+@keyframes tm-hint {
+  0%, 52%, 100% { transform: none; }
+  16%, 40% { transform: translate(-14px, -6px) rotate(-1deg); }
+  28% { transform: translate(-2px, -1px) rotate(-.15deg); }
+}
+.tm-slide img { -webkit-user-drag: none; pointer-events: none; }
+
+/* left: round photo + name / title, then the quote */
+.tm-body { min-width: 0; padding: 40px; }
+.tm-head { display: flex; align-items: center; gap: 24px; }
+.tm-photo { flex: none; width: 120px; height: 120px; overflow: hidden; border-radius: 50%;
+  border: 6px solid var(--bg-layer-1); background: var(--bg-tint); box-shadow: var(--shadow-chrome-ui); }
+.tm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.tm-author { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }   /* name .t-t4-ux, title .t-b2 */
+.tm-title { color: var(--object-secondary); }
+.tm-quote { margin: 24px 0 0; max-width: 799px; }                                  /* .t-b1 */
+
+/* right: relationship / company / worked together, stacked at the bottom */
+.tm-meta { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; margin: 0; padding: 40px 0; }
+.tm-meta div { display: flex; flex-direction: column; gap: 6px; }
+.tm-meta dt { font: 500 var(--ui3-size)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--object-tertiary); }   /* no mono label style yet */
+.tm-meta dd { margin: 0; }                                                       /* .t-b1 */
+
+/* logo strip: one colour (mask-image inline on each <li> + currentColor, follows the theme), sizes balanced by visual weight (not same height),
+   no frames. Two copies of the group run left forever; edges fade out. Hover pauses. */
+.tm-logos {
+  zoom: var(--stage-scale, 1); width: 1420px; margin: 72px auto 0; overflow: hidden; overflow: clip;
+  color: var(--object-secondary);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 120px, #000 calc(100% - 120px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 120px, #000 calc(100% - 120px), transparent);
+}
+.tm-logo-track { display: flex; width: max-content; animation: tm-logos 36s linear infinite; }
+.tm-logos:hover .tm-logo-track { animation-play-state: paused; }
+.tm-logo-group { display: flex; flex: none; align-items: center; height: 96px; margin: 0; padding: 0; list-style: none; }
+.tm-logo {
+  flex: none; width: var(--w); height: var(--h); margin-right: 120px; background: currentColor;
+  -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;   /* the image itself is set inline on each logo */
+}
+@keyframes tm-logos { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tm-slide { transition: opacity .2s ease-out; }
+  .tm-slide.is-hint { animation: none; }
+  .tm-logo-track { animation: none; }
+}
