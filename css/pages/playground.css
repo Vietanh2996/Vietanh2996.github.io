@@ -17,7 +17,7 @@
 
 .pg-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 120px; }   /* was 64: more air above the tilted grid */
 .pg-title { margin: 0; font: var(--type-heading-title-xxl-font); letter-spacing: var(--type-heading-title-xxl-ls);
-  font-family: "Uxum", var(--type-family-cal); font-weight: 400; }   /* TEST: Uxum Regular (face declared in marquee.css); revert = drop this line */
+  font-size: calc(64px / var(--stage-scale, 1)); line-height: calc(72px / var(--stage-scale, 1)); }   /* Cal Sans, same on-screen size as the Engineering lead line (.eng-title): the canvas is scaled by --stage-scale, so divide it back out */
 .pg-note { margin: 6px 0 0; font: var(--type-body-l-font); color: var(--text-muted); }
 .pg-sub { margin: 4px 0 0; font: var(--type-note-handwritten-font); color: var(--text-muted); white-space: nowrap; }
 
@@ -66,13 +66,17 @@
 .pg-aside { margin-left: 6px; white-space: nowrap; font-size: 24px; font-weight: 400; display: inline-block; rotate: -3deg; color: #0d5eff; }   /* playful note: KTO is the one recent project in the archive */
 html[data-theme="dark"] .pg-aside { color: #6b9dff; }   /* same hand-note blue as the case pages, lifted for the dark canvas */
 
-/* spotlight satellites: the best scenes, each a small light browser window (positions set by js/pages/playground.js) */
+/* spotlight satellites: the best scenes, each a small glass browser window (positions set by js/pages/playground.js) */
 .pg-comp { z-index: 3; pointer-events: none; }
 .pg-sat {
   position: absolute; margin: 0; width: 460px; padding: 8px; border-radius: 12px; visibility: hidden;
-  background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .28), 0 0 0 1px rgba(0, 0, 0, .06);
+  /* glass, same recipe as the cover window (.pg-win): see-through white over a blurred copy of the page + a thin bright edge */
+  background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
   transform-origin: 50% 50%; will-change: transform, opacity;
 }
+html[data-theme="dark"] .pg-sat { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .3); }   /* dark: fainter than the cover window */
 .pg-sat .pg-dots { margin: 0 0 7px 2px; width: 34px; height: 4px; }
 .pg-sat--tall { width: 300px; }   /* full page, scrolling top to bottom */
 .pg-sat--tall .pg-shot { aspect-ratio: auto; height: 540px; }

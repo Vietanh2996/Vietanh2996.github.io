@@ -2,7 +2,10 @@
    Swipe or drag the top card sideways past a threshold: it is thrown off that side and goes to the back (= next card).
    Vertical swipes still scroll the page (touch-action: pan-y on the cards). Arrow keys on the focused panel: next / previous.
    While dragging, --prog on .tm-slides (0..1 = how far the top card is pulled away) brings the next card up (see the CSS).
-   First time the deck is in view: the top card nudges twice (.is-hint) to show it can be swiped. */
+   Each time the deck comes into view: the top card nudges twice (.is-hint) to show it can be swiped.
+   Progress: one .tm-seg button per card under the deck (.tm-segs); click = go to that card. Autoplay: the current segment
+   fills in 8s (CSS), its animationend = next card. .is-auto / .is-run on the panel (run = on screen). No autoplay with reduced motion.
+   Name / company links: a cursor chat with their data-chat text follows the mouse while hovering them. */
 (function () {
   'use strict';
   var root = document.querySelector('.testimonial');
@@ -26,6 +29,11 @@
       el.classList.toggle('is-back', pos > 1);
       el.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
       el.inert = pos !== 0;
+    });
+    if (typeof segs !== 'undefined') segs.forEach(function (b, k) {
+      b.classList.toggle('is-done', k < top);
+      b.classList.toggle('is-on', k === top);
+      b.setAttribute('aria-current', k === top ? 'true' : 'false');
     });
   }
   function go(d) { top = (top + d + n) % n; place(); }
@@ -109,6 +117,57 @@
         el.addEventListener('animationend', function () { el.classList.remove('is-hint'); }, { once: true });
       }, 500);
     }, { threshold: [0, .6] }).observe(deck);
+  }
+
+  /* cursor chat: hovering a link with data-chat (name -> LinkedIn, company -> site) shows that text in a chat bubble on the
+     visitor's cursor, following it. Mouse only; hidden while dragging. */
+  var layer = document.getElementById('cursor-layer');
+  if (layer && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var chat = document.createElement('div');
+    chat.className = 'cursor tm-chat'; chat.setAttribute('aria-hidden', 'true');
+    chat.innerHTML = '<span class="cursor-chip is-chat"></span>';
+    layer.appendChild(chat);
+    var chip = chat.firstChild, chatOn = null;
+    function moveChat(e) { chat.style.translate = (e.clientX - 5.7) + 'px ' + (e.clientY - 5.8) + 'px'; }
+    root.addEventListener('pointerover', function (e) {
+      var a = e.target.closest('[data-chat]');
+      if (!a || a === chatOn || drag) return;
+      chatOn = a; chip.textContent = a.dataset.chat; moveChat(e); chat.classList.add('is-on');
+    });
+    root.addEventListener('pointerout', function (e) {
+      if (!chatOn || chatOn.contains(e.relatedTarget)) return;
+      chatOn = null; chat.classList.remove('is-on');
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (!chatOn) return;
+      if (drag && drag.on) { chatOn = null; chat.classList.remove('is-on'); return; }
+      moveChat(e);
+    });
+  }
+
+  /* progress segments + autoplay */
+  var segs = [];
+  if (n > 1) {
+    var segWrap = document.createElement('div');
+    segWrap.className = 'tm-segs';
+    slides.forEach(function (el, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tm-seg'; b.setAttribute('aria-label', 'Testimonial ' + (k + 1) + ' of ' + n);
+      b.innerHTML = '<i></i>';
+      b.addEventListener('click', function () { top = k; place(); });
+      segWrap.appendChild(b); segs.push(b);
+    });
+    deck.after(segWrap);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.classList.add('is-auto');
+      segWrap.addEventListener('animationend', function (e) {
+        if (e.animationName !== 'tm-seg' || drag || !e.target.closest('.tm-seg.is-on')) return;
+        go(1);
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { panel.classList.toggle('is-run', es[0].intersectionRatio >= .5); }, { threshold: [0, .5] }).observe(deck);
+      } else panel.classList.add('is-run');
+    }
   }
 
   deck.classList.add('is-init');

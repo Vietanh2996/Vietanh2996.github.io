@@ -74,7 +74,7 @@
   --type-body-l-font: 400 18px/24px var(--type-family-bdo);
   --type-body-l-ls: -0.02em;
   /* Body/M */
-  --type-body-m-font: 400 16px/20px var(--type-family-bdo);
+  --type-body-m-font: 400 16px/24px var(--type-family-bdo);
   --type-body-m-ls: 0;
   /* Note/Handwritten */
   --type-note-handwritten-font: 700 32px/37px var(--type-family-caveat);
@@ -130,7 +130,7 @@
   --type-body-xl-font: 400 20px/28px var(--type-family-bdo);
   --type-body-xl-ls: -0.02em;
   /* Body/S */
-  --type-body-s-font: 400 14px/18px var(--type-family-bdo);
+  --type-body-s-font: 400 14px/20px var(--type-family-bdo);
   --type-body-s-ls: 0;
   /* Body/XS */
   --type-body-xs-font: 400 12px/16px var(--type-family-bdo);

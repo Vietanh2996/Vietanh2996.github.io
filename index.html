@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VietAnh - an AI Product Design &lt;/Engineer&gt;</title>
+<title>VietAnh - AI Product Design &lt;/Engineer&gt;</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/shared/favicon.png">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")</script>
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)})()</script>
@@ -15,18 +15,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cal+Sans&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base/tokens.css?v=1">
-<link rel="stylesheet" href="css/base/type.css?v=uxumtest2">
+<link rel="stylesheet" href="css/base/type.css?v=lh24">
 <link rel="stylesheet" href="css/pages/spotlight.css">
-<link rel="stylesheet" href="css/pages/thumb.css?v=3">
+<link rel="stylesheet" href="css/pages/thumb.css?v=5">
 <link rel="stylesheet" href="css/pages/about.css?v=3">
 <link rel="stylesheet" href="css/pages/work.css">
+<link rel="stylesheet" href="css/pages/engineer.css?v=15">
 <link rel="stylesheet" href="css/pages/marquee.css">
 <link rel="stylesheet" href="css/pages/experience.css?v=5">
-<link rel="stylesheet" href="css/pages/playground.css?v=2">
-<link rel="stylesheet" href="css/pages/testimonial.css?v=11">
+<link rel="stylesheet" href="css/pages/playground.css?v=6">
+<link rel="stylesheet" href="css/pages/testimonial.css?v=28">
 <link rel="stylesheet" href="css/base/theme.css?v=3">
 <link rel="stylesheet" href="css/base/pref-combo.css">
-<link rel="stylesheet" href="css/base/mobile.css?v=8">
+<link rel="stylesheet" href="css/base/mobile.css?v=30">
 </head>
 <body>
 <div class="dim-overlay" aria-hidden="true"></div>
@@ -225,14 +226,14 @@
   </div>
 </section>
 
-<section class="stage-section marquee" data-section-name="Work" aria-label="Think first, design after">
+<section class="stage-section marquee" data-section-name="Design" aria-label="Think first, design after">
   <div class="m-viewport" aria-hidden="true"><div class="m-scale"><div class="m-track">
     <div class="m-group"><span class="m-item"><span class="m-text">Think first, design after</span><span class="m-star">*</span></span><span class="m-item" aria-hidden="true"><span class="m-text">Think first, design after</span><span class="m-star">*</span></span></div>
     <div class="m-group" aria-hidden="true"><span class="m-item"><span class="m-text">Think first, design after</span><span class="m-star">*</span></span><span class="m-item" aria-hidden="true"><span class="m-text">Think first, design after</span><span class="m-star">*</span></span></div>
   </div></div></div>
 </section>
 
-<section class="stage-section work" data-section-name="Work" id="work">
+<section class="stage-section work" data-section-name="Design" id="work">
   <div class="about-fit work-fit">
     <div class="a-canvas work-stage" id="work-stage">
       <a class="work-card" id="work-card" role="link" tabindex="0" data-href="work/oneu.html" style="left:585px;top:53px" aria-label="OneU: The New Journey, from VinID to OneU"></a>
@@ -240,6 +241,61 @@
     </div>
     <div class="a-canvas work-sp" id="work-sp"></div>
   </div>
+</section>
+
+<section class="stage-section eng" data-section-name="Engineering" id="engineering" aria-label="Engineering work">
+  <div class="eng-bridge">
+    <div class="eng-brain" aria-hidden="true"><img src="assets/home/sticker/brain.svg?v=3" alt="" width="168" height="177" loading="lazy" decoding="async" draggable="false"></div>
+    <p class="eng-half"><span class="is-r">Right brain · Design</span><span class="is-l">Left brain · Engineering</span></p>
+    <h2 class="eng-title">Designed it. Now I build it.</h2>
+    <p class="eng-sub">Same brain, the other half.</p>
+  </div>
+  <div class="eng-grid">
+    <article class="eng-card eng-card--open">
+      <div class="eng-media" aria-hidden="true"><span class="eng-stamp">Coming soon</span></div>
+      <p class="eng-kicker">01 · Platform</p>
+      <h3 class="eng-name">Vapo</h3>
+      <p data-i18n="eng.a.desc" class="eng-desc">AI platform for product teams. PO, BA, PM, designers and devs work with AI agents on one platform, from research to code.</p>
+      <button data-i18n="eng.a.open" class="eng-open" type="button" aria-haspopup="dialog" aria-controls="vapo-dialog">Read the overview</button>
+    </article>
+    <article class="eng-card">
+      <div class="eng-media" aria-hidden="true"><span class="eng-stamp">Coming soon</span></div>
+      <p class="eng-kicker">02 · Vibecode</p>
+      <h3 class="eng-name">Vibecoded tools</h3>
+      <p data-i18n="eng.b.desc" class="eng-desc">A handful of fun little tools I built for myself to get more done and make everyday work easier.</p>
+    </article>
+  </div>
+
+  <!-- Vapo overview (opened from the card, js/pages/engineer.js). Internal product: overview only, the full case study waits. -->
+  <dialog class="eng-dialog" id="vapo-dialog" aria-labelledby="vapo-title">
+    <button class="eng-dialog-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <p class="eng-kicker">01 · Platform</p>
+    <h2 class="eng-dialog-title" id="vapo-title">Vapo</h2>
+    <p data-i18n="vapo.lead" class="eng-dialog-lead">An AI-native platform for the whole product team. PO, BA, PM, designers and devs go through the full product flow together with AI agents, from research to measurement, in one place.</p>
+
+    <h3 data-i18n="vapo.h1" class="eng-dialog-h">The problem</h3>
+    <p data-i18n="vapo.problem">Knowledge, process and information break apart between tools and between roles. Figma, Confluence, Jira and the rest stay separate, even after each one gets its own AI.</p>
+
+    <h3 data-i18n="vapo.h2" class="eng-dialog-h">Six steps, one platform</h3>
+    <ol class="eng-steps">
+      <li><b>Research</b><span data-i18n="vapo.s1">Product research, design research on real apps, user research.</span></li>
+      <li><b>Idea</b><span data-i18n="vapo.s2">Quick concepts to walk through a flow and test an idea.</span></li>
+      <li><b>Docs</b><span data-i18n="vapo.s3">PRDs and monthly plans; SRS written on Confluence syncs in automatically.</span></li>
+      <li><b>Design</b><span data-i18n="vapo.s4">Prototypes and dev handoff flows; building and growing the design system; checking screens against the docs.</span></li>
+      <li><b>Code</b><span data-i18n="vapo.s5">Devs inspect handoffs, check their build against them and commit design-system code.</span></li>
+      <li><b>Measure</b><span data-i18n="vapo.s6">Results after launch. Next on the roadmap.</span></li>
+    </ol>
+
+    <h3 data-i18n="vapo.h3" class="eng-dialog-h">What makes it different</h3>
+    <ul class="eng-points">
+      <li data-i18n="vapo.p1">The team’s knowledge lives in one place: docs, decisions, design system, designs and product flows.</li>
+      <li data-i18n="vapo.p2">Best practices are written down as processes that people and AI both follow, and they keep improving as the team does.</li>
+      <li data-i18n="vapo.p3">Prototypes are frontend-ready, built from real design-system code and flows from the project docs.</li>
+      <li data-i18n="vapo.p4">Docs, design and code stay in sync, so a handoff only needs a quick review and a commit.</li>
+    </ul>
+
+    <p class="eng-dialog-note"><b>Coming soon</b><span data-i18n="vapo.note">Vapo is an internal product, so screens and numbers stay confidential for now. The full case study is on its way.</span></p>
+  </dialog>
 </section>
 
 <section class="stage-section playground" data-section-name="Playground" aria-label="Throwbacks">
@@ -256,7 +312,7 @@
               <div class="pg-screen"><img class="pg-scene" src="assets/home/playground/kto/win.jpg" alt="Korea Travel Festa 2025 homepage" loading="lazy"></div>
             </div>
           </div>
-          <div class="pg-text"><h3 class="pg-name">Korea Travel Festa 2025</h3><p class="pg-kind">Since 2025 <span class="pg-aside">(except this one, quite new)</span></p></div>
+          <div class="pg-text"><h3 class="pg-name">Korea Travel Festa 2025</h3><p data-i18n="pg.kto" class="pg-kind">Since 2025 <span class="pg-aside">(except this one, quite new)</span></p></div>
         </article>
         <article class="pg-card pg-card--alchemist" tabindex="0" data-scenes="tall:alchemist/full.jpg;tall:alchemist/bs.jpg;alchemist/n1.jpg|alchemist/n2.jpg|alchemist/n3.jpg|alchemist/n4.jpg;alchemist/b1.jpg|alchemist/b2.jpg|alchemist/b3.jpg|alchemist/b4.jpg" aria-label="The Alchemist Group &amp; The Blacksheep Cocktail Theatre, 2021">
           <div class="pg-media">
@@ -267,7 +323,7 @@
               <div class="pg-screen"><img class="pg-scene" src="assets/home/playground/alchemist/win.jpg" alt="The Alchemist Group homepage" loading="lazy"></div>
             </div>
           </div>
-          <div class="pg-text"><h3 class="pg-name">The Alchemist Group &amp; The Blacksheep Cocktail Theatre</h3><p class="pg-kind">Since 2021</p></div>
+          <div class="pg-text"><h3 class="pg-name">The Alchemist Group &amp; The Blacksheep Cocktail Theatre</h3><p data-i18n="pg.2021" class="pg-kind">Since 2021</p></div>
         </article>
         <article class="pg-card pg-card--vuuv" tabindex="0" data-scenes="tall:vuuv/full.jpg;vuuv/d1.jpg|vuuv/d2.jpg|vuuv/d3.jpg|vuuv/d4.jpg|vuuv/d5.jpg|vuuv/d6.jpg;vuuv/h2.jpg|vuuv/h3.jpg|vuuv/h4.jpg|vuuv/h5.jpg|vuuv/p1.jpg|vuuv/p2.jpg|vuuv/p3.jpg" aria-label="VUUV Architecture &amp; Interior Design, 2020">
           <div class="pg-media">
@@ -278,7 +334,7 @@
               <div class="pg-screen"><img class="pg-scene" src="assets/home/playground/vuuv/h1.jpg" alt="VUUV homepage: Jasmine house" loading="lazy"></div>
             </div>
           </div>
-          <div class="pg-text"><h3 class="pg-name">VUUV Architecture &amp; Interior Design</h3><p class="pg-kind">Since 2020</p></div>
+          <div class="pg-text"><h3 class="pg-name">VUUV Architecture &amp; Interior Design</h3><p data-i18n="pg.2020" class="pg-kind">Since 2020</p></div>
         </article>
         <article class="pg-card pg-card--motor" tabindex="0" data-scenes="motor/s1.jpg|motor/s2.jpg;motor/shot.jpg" aria-label="Blacksheep Motor, 2020">
           <div class="pg-media">
@@ -289,7 +345,7 @@
               <div class="pg-screen"><img class="pg-scene" src="assets/home/playground/motor/win.jpg" alt="Blacksheep Motor homepage" loading="lazy"></div>
             </div>
           </div>
-          <div class="pg-text"><h3 class="pg-name">Blacksheep Motor</h3><p class="pg-kind">Since 2020</p></div>
+          <div class="pg-text"><h3 class="pg-name">Blacksheep Motor</h3><p data-i18n="pg.2020" class="pg-kind">Since 2020</p></div>
         </article>
         <article class="pg-card pg-card--senlicious" tabindex="0" data-scenes="tall:senlicious/full.jpg;tall:senlicious/menu.jpg;senlicious/h1.jpg|senlicious/h2.jpg|senlicious/h4.jpg|senlicious/h6.jpg;senlicious/m1.jpg|senlicious/m2.jpg" aria-label="Senlicious, 2020">
           <div class="pg-media">
@@ -300,7 +356,7 @@
               <div class="pg-screen"><img class="pg-scene" src="assets/home/playground/senlicious/win.jpg" alt="Senlicious menu page" loading="lazy"></div>
             </div>
           </div>
-          <div class="pg-text"><h3 class="pg-name">Senlicious</h3><p class="pg-kind">Since 2020</p></div>
+          <div class="pg-text"><h3 class="pg-name">Senlicious</h3><p data-i18n="pg.2020" class="pg-kind">Since 2020</p></div>
         </article>
         <article class="pg-card pg-card--clickon" tabindex="0" data-scenes="tall:clickon/full.jpg;tall:clickon/design.jpg;clickon/t1.jpg|clickon/t3.jpg;clickon/g1.jpg|clickon/g2.jpg|clickon/g3.jpg" aria-label="ClickOn Digital, 2020">
           <div class="pg-media">
@@ -311,7 +367,7 @@
               <div class="pg-screen"><img class="pg-scene" src="assets/home/playground/clickon/win.jpg" alt="ClickOn Digital homepage" loading="lazy"></div>
             </div>
           </div>
-          <div class="pg-text"><h3 class="pg-name">ClickOn Digital</h3><p class="pg-kind">Since 2020</p></div>
+          <div class="pg-text"><h3 class="pg-name">ClickOn Digital</h3><p data-i18n="pg.2020" class="pg-kind">Since 2020</p></div>
         </article>
       </div>
     </div>
@@ -322,46 +378,75 @@
   <div class="tm-fit" data-stage-w="1920" data-mobile-w="720">
     <div class="tm-panel" aria-roledescription="carousel" tabindex="0">
       <div class="tm-slides">
+      <!-- LinkedIn hrefs are placeholders until chú sends the real profiles. Quotes 2–5 = demo text from _plan/testimonial-templates.md; photos = square crops with the eyes on one line (same height, same eye distance) -->
       <article class="tm-slide">
         <div class="tm-body">
           <div class="tm-head">
-            <div class="tm-photo"><img src="assets/home/testimonial/nang-nguyen.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="tm-author"><span class="tm-name t-h5-ux">Nang Nguyen</span><span class="tm-title t-b2">Head of Design · One Mount Group</span></p>
+            <div class="tm-photo"><img src="assets/home/testimonial/nang-nguyen-sq.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="tm-author"><a class="tm-name t-h5-ux" href="https://www.linkedin.com/in/nangnguyen88/" target="_blank" rel="noopener" data-chat="Meet Nang on LinkedIn">Nang <span class="tm-nw">Nguyen<svg class="tm-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><span class="tm-title t-b2">Head of Design · One Mount Group</span></p>
           </div>
-          <blockquote class="tm-quote t-b1">Viet Anh took messy, half-formed problems and turned them into clear flows the whole team could rally around. He sat with engineers, pushed back when scope hurt users, and shipped work that moved our numbers. I would work with him again in a heartbeat.</blockquote>
+          <blockquote data-i18n="tm.q1" class="tm-quote t-b1">Viet Anh took messy, half-formed problems and turned them into clear flows the whole team could rally around. He sat with engineers, pushed back when scope hurt users, and shipped work that moved our numbers. I would work with him again in a heartbeat.</blockquote>
         </div>
         <dl class="tm-meta">
-          <div><dt class="t-label-mono">Relationship</dt><dd class="t-b1">Direct manager</dd></div>
-          <div><dt class="t-label-mono">Company</dt><dd class="t-b1">One Mount Group</dd></div>
-          <div><dt class="t-label-mono">Worked together</dt><dd class="t-b1">2022 → 2025 · 3 yrs</dd></div>
+          <div><dt data-i18n="tm.rel" class="t-label-mono">Relationship</dt><dd data-i18n="tm.r.manager" class="t-b1">Direct manager</dd></div>
+          <div><dt data-i18n="tm.co" class="t-label-mono">Company</dt><dd class="t-b1"><a class="tm-co" href="https://onemount.com" target="_blank" rel="noopener" data-chat="Visit onemount.com">One Mount Group</a></dd></div>
+          <div><dt data-i18n="tm.time" class="t-label-mono">Worked together</dt><dd data-i18n="tm.t.3y" class="t-b1">2022 → 2025 · 3 yrs</dd></div>
         </dl>
       </article>
       <article class="tm-slide">
         <div class="tm-body">
           <div class="tm-head">
-            <div class="tm-photo"></div>
-            <p class="tm-author"><span class="tm-name t-h5-ux">Name Surname</span><span class="tm-title t-b2">Role</span></p>
+            <div class="tm-photo"><img src="assets/home/testimonial/huyen-blair.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="tm-author"><a class="tm-name t-h5-ux" href="https://www.linkedin.com/in/blair2092/" target="_blank" rel="noopener" data-chat="Meet Huyen on LinkedIn">Ngoc Huyen <span class="tm-nw">“Blair”<svg class="tm-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><span class="tm-title t-b2">AI Squad Lead · One Mount Group</span></p>
           </div>
-          <blockquote class="tm-quote t-b1">Placeholder quote number two, a few lines of what this person said about working together.</blockquote>
+          <blockquote data-i18n="tm.q2" class="tm-quote t-b1">Viet Anh sees the whole system before he draws a screen. At One Mount, he set up the design system for the OneU revamp, and the team stopped guessing and started building.</blockquote>
         </div>
         <dl class="tm-meta">
-          <div><dt class="t-label-mono">Relationship</dt><dd class="t-b1">Teammate</dd></div>
-          <div><dt class="t-label-mono">Company</dt><dd class="t-b1">Company</dd></div>
-          <div><dt class="t-label-mono">Worked together</dt><dd class="t-b1">2020 → 2022 · 2 yrs</dd></div>
+          <div><dt data-i18n="tm.rel" class="t-label-mono">Relationship</dt><dd data-i18n="tm.r.lead" class="t-b1">Team lead</dd></div>
+          <div><dt data-i18n="tm.co" class="t-label-mono">Company</dt><dd class="t-b1"><a class="tm-co" href="https://onemount.com" target="_blank" rel="noopener" data-chat="Visit onemount.com">One Mount Group</a></dd></div>
+          <div><dt data-i18n="tm.time" class="t-label-mono">Worked together</dt><dd data-i18n="tm.t.3y" class="t-b1">2022 → 2025 · 3 yrs</dd></div>
         </dl>
       </article>
       <article class="tm-slide">
         <div class="tm-body">
           <div class="tm-head">
-            <div class="tm-photo"></div>
-            <p class="tm-author"><span class="tm-name t-h5-ux">Name Surname</span><span class="tm-title t-b2">Role</span></p>
+            <div class="tm-photo"><span class="tm-ini t-h5-ux" aria-hidden="true">HL</span></div>
+            <p class="tm-author"><a class="tm-name t-h5-ux" href="https://www.linkedin.com/in/hoangle0709/" target="_blank" rel="noopener" data-chat="Meet Hoang on LinkedIn">Hoang <span class="tm-nw">Le<svg class="tm-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><span class="tm-title t-b2">Product Design Expert · PVcomBank</span></p>
           </div>
-          <blockquote class="tm-quote t-b1">Placeholder quote number three, swap in the real words later.</blockquote>
+          <blockquote data-i18n="tm.q3" class="tm-quote t-b1">He doesn’t stop at the mockup. He works with engineers until it ships, honest when something hurts users and always the first to help.</blockquote>
         </div>
         <dl class="tm-meta">
-          <div><dt class="t-label-mono">Relationship</dt><dd class="t-b1">Client</dd></div>
-          <div><dt class="t-label-mono">Company</dt><dd class="t-b1">Company</dd></div>
-          <div><dt class="t-label-mono">Worked together</dt><dd class="t-b1">2019 → 2020 · 1 yr</dd></div>
+          <div><dt data-i18n="tm.rel" class="t-label-mono">Relationship</dt><dd data-i18n="tm.r.mate" class="t-b1">Teammate</dd></div>
+          <div><dt data-i18n="tm.co" class="t-label-mono">Company</dt><dd class="t-b1"><a class="tm-co" href="https://onemount.com" target="_blank" rel="noopener" data-chat="Visit onemount.com">One Mount Group</a></dd></div>
+          <div><dt data-i18n="tm.time" class="t-label-mono">Worked together</dt><dd data-i18n="tm.t.3y" class="t-b1">2022 → 2025 · 3 yrs</dd></div>
+        </dl>
+      </article>
+      <article class="tm-slide">
+        <div class="tm-body">
+          <div class="tm-head">
+            <div class="tm-photo"><img src="assets/home/testimonial/hoang-trong-van.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="tm-author"><span class="tm-name t-h5-ux">Hoang Trong <span class="tm-nw">Van</span></span><span class="tm-title t-b2">Product Owner Expert · VinSmart Future</span></p>
+          </div>
+          <blockquote data-i18n="tm.q4" class="tm-quote t-b1">Viet Anh can cover more than one seat. At VSF, he pitched product ideas, walked stakeholders through the flows and talked front-end solutions with our devs, so we moved without waiting on anyone.</blockquote>
+        </div>
+        <dl class="tm-meta">
+          <div><dt data-i18n="tm.rel" class="t-label-mono">Relationship</dt><dd data-i18n="tm.r.partner" class="t-b1">Product partner</dd></div>
+          <div><dt data-i18n="tm.co" class="t-label-mono">Company</dt><dd class="t-b1"><a class="tm-co" href="https://www.linkedin.com/company/vinsmart-future" target="_blank" rel="noopener" data-chat="VinSmart Future on LinkedIn">VinSmart Future</a></dd></div>
+          <div><dt data-i18n="tm.time" class="t-label-mono">Worked together</dt><dd data-i18n="tm.t.now1" class="t-b1">2025 → now · 1+ yr</dd></div>
+        </dl>
+      </article>
+      <article class="tm-slide">
+        <div class="tm-body">
+          <div class="tm-head">
+            <div class="tm-photo"><img src="assets/home/testimonial/vuong-chung.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="tm-author"><a class="tm-name t-h5-ux" href="https://www.linkedin.com/in/chung-nguyen-vuong-0a0144108/" target="_blank" rel="noopener" data-chat="Meet Chung on LinkedIn">Vuong <span class="tm-nw">Chung<svg class="tm-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><span class="tm-title t-b2">Founder · UX Foundation</span></p>
+          </div>
+          <blockquote data-i18n="tm.q5" class="tm-quote t-b1">High standards, sharp product sense. In his AI for Product Design class, he teaches students to balance what users need, what the business wants and what the team can actually build.</blockquote>
+        </div>
+        <dl class="tm-meta">
+          <div><dt data-i18n="tm.rel" class="t-label-mono">Relationship</dt><dd data-i18n="tm.r.lecturer" class="t-b1">Fellow lecturer</dd></div>
+          <div><dt data-i18n="tm.co" class="t-label-mono">Company</dt><dd class="t-b1"><a class="tm-co" href="https://uxfoundation.vn" target="_blank" rel="noopener" data-chat="Visit uxfoundation.vn">UX Foundation</a></dd></div>
+          <div><dt data-i18n="tm.time" class="t-label-mono">Worked together</dt><dd data-i18n="tm.t.now0" class="t-b1">2026 → now</dd></div>
         </dl>
       </article>
       </div>
@@ -380,18 +465,19 @@
   <div class="cursor cursor--pink"><img class="cursor-arrow" src="assets/home/thumb/cursor-pink.svg" alt=""><span class="cursor-chip">Việt Anh</span></div>
   <div class="cursor cursor--yellow"><img class="cursor-arrow" src="assets/home/thumb/cursor-claude.svg" alt=""><span class="cursor-chip">Claude-chan</span></div>
 </div>
-<script src="js/pages/lang.js?v=14"></script>
+<script src="js/pages/lang.js?v=16"></script>
 <script src="js/pages/fit-stage.js?v=2"></script>
 <script src="js/pages/thumb.js?v=2"></script>
 <script src="js/pages/img-enter.js?v=2"></script>
 <script src="js/pages/intro.js?v=2"></script>
 <script src="js/pages/spotlight.js"></script>
-<script src="js/pages/about.js?v=5"></script>
-<script src="js/pages/work.js?v=2"></script>
+<script src="js/pages/about.js?v=6"></script>
+<script src="js/pages/work.js?v=3"></script>
+<script src="js/pages/engineer.js?v=10"></script>
 <script src="js/pages/marquee.js"></script>
 <script src="js/pages/experience.js?v=7"></script>
 <script src="js/pages/playground.js"></script>
-<script src="js/pages/testimonial.js?v=6"></script>
+<script src="js/pages/testimonial.js?v=11"></script>
 <script src="js/pages/scroll-fx.js"></script>
 <script src="js/pages/section-indicator.js"></script>
 <script src="js/pages/theme.js"></script>

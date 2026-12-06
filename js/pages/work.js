@@ -35,7 +35,7 @@
         { key: 'vin', src: 'logo-vinid.png', w: 94.1,  h: 59.8,  cls: 'w-vin', rest: { x: 73,   y: 225.6, r: 20.3 },  spot: { x: -63.7, y: 114.1, r: 20.3 } },
         { key: 'one', src: 'logo-oneu.png',  w: 73,    h: 72.6,  cls: 'w-one', rest: { x: 181.7, y: 186,  r: -19.9 }, spot: { x: 355,   y: 135.5, r: -19.9 } }
       ],
-      front: { flap: null, title: 'The New Journey: From VinID → OneU', desc: 'Revamp App', tx: 16, ty: 16, dx: 16, dy: 82 },
+      front: { flap: null, title: 'The New Journey: From VinID → OneU', desc: 'Revamp App', tx: 16, ty: 16, dx: 16, dy: 80 },
       title: { l1: 'The New Journey: From VinID → OneU', l2: 'From a points app to a lifestyle platform', x: -34.5, y: 283 },
       note: { text: "VinID was a points super app. Once it was repositioned as an extension of the Techcombank ecosystem, OneU had to look like a trendy lifestyle app", x: -82.7, y: 354.5, w: 526 },
       bounds: { x1: -83, y1: -127, x2: 444, y2: 490 }
@@ -55,7 +55,7 @@
         { key: 'vin', src: 'card-left.webp', w: 193, h: 110, cls: 'w-sh',  rest: { x: -16,    y: 183.35, r: 9.95 },   spot: { x: -100, y: 26.5,   r: 10 } },
         { key: 'stk', src: 'sticker.png',    w: 73,  h: 72.6, cls: 'w-stk', rest: { x: 66.73,  y: 56,     r: -19.92 }, spot: { x: -20,  y: -103.5, r: -20 } }
       ],
-      front: { flap: { src: 'folder-front.svg', x: -10, y: -12, w: 380, h: 146 }, title: 'Dynamic Engagement Content', desc: 'Concept & UI design', tx: 28, ty: 27, dx: 28, dy: 93 },
+      front: { flap: { src: 'folder-front.svg', x: -10, y: -12, w: 380, h: 146 }, title: 'Dynamic Engagement Content', desc: 'Concept & UI design', tx: 28, ty: 27, dx: 28, dy: 91 },
       title: { l1: 'Dynamic Engagement Content:', l2: 'Personalized content, powered by AI', x: -31, y: 306.5 },
       note: { text: 'A smarter, automated solution, more adaptive way to connect with users in real time', x: -83, y: 376.5, w: 526 },
       bounds: { x1: -100, y1: -144, x2: 486, y2: 451 }   // spotlight extents (Figma Spotlight 2, card space)

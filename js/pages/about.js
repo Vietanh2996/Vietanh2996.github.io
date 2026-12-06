@@ -248,8 +248,8 @@
     // the stage is cropped by the window on narrow screens: keep the cluster rows inside what is actually visible (stage px)
     var sr = space.getBoundingClientRect(), ss = sr.width / SW || 1;
     var vx1 = Math.max(0, -sr.left / ss), vx2 = Math.min(SW, (document.documentElement.clientWidth - sr.left) / ss);
-    // phones: the other words come out at the zoomed chip's size too (CHIP.zoom), so all tags read the same size; desktop keeps them at 1
-    var z = avMq && avMq.matches ? CHIP.zoom : 1;
+    // the other words come out at the zoomed chip's size too (CHIP.zoom), so all tags read the same size (phone and desktop)
+    var z = CHIP.zoom;
     if (z === 1) for (k = 0; k < c.opts.length; k += CHIP.perRow) rows.push(c.opts.slice(k, k + CHIP.perRow));
     else {                                    // bigger tags: up to perRow a row, but a tag that would not fit the visible width starts a new row
       var maxW = vx2 - vx1 - 80, row = [], rw = 0;

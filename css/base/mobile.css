@@ -101,6 +101,34 @@
     --rx: min(calc(var(--vw) / 2 + (var(--tx) - 960px) * var(--stage-scale, 1) - 5.7px), calc(var(--vw) - 12px));   /* rest spot clamped too */
   }
 
+  /* ---------- Engineering bridge: smaller sticker / title, cards stack ---------- */
+  .stage-section.eng { padding: 96px 20px 72px; }
+  .eng-brain { width: 120px; height: 120px; margin-bottom: 24px; }
+  .eng-title { font: var(--type-heading-title-xl-font); letter-spacing: var(--type-heading-title-xl-ls); }
+  .eng-sub { font-size: 24px; line-height: 28px; }
+  .eng-grid { grid-template-columns: minmax(0, 300px); gap: 16px; margin-top: 48px; }
+  /* phone cards: short preview strip, small type (kicker 10 / name 20 / body 13/19) */
+  .eng-card { gap: 6px; padding: 6px 6px 18px; border-radius: 20px; }
+  .eng-card > :not(.eng-media) { margin: 0 10px; }
+  .eng-media { aspect-ratio: 3 / 1; margin-bottom: 6px; border-radius: 14px; }
+  .eng-open::after { border-radius: 20px; }
+  .eng-stamp { font-size: 22px; }
+  .eng-kicker { font-size: 10px; }
+  .eng-name { font-size: 20px; line-height: 26px; }
+  .eng-desc { font: var(--type-body-s-font); font-size: 13px; line-height: 19px; letter-spacing: var(--type-body-s-ls); }
+  .eng-open { margin-top: 2px !important; font-size: 12px; line-height: 18px; }
+  .eng-half { font-size: 11px; margin-bottom: 14px; }
+  .eng-dialog { --x-gap: 14px; --pad-t: 32px; --pad-r: 24px; padding-bottom: 28px; border-radius: 24px; }
+  .eng-dialog-title { font-size: 36px; }
+  .eng-dialog .eng-dialog-lead { font-size: 17px; line-height: 26px; }
+  .eng-dialog-h { margin-top: 32px !important; font-size: 21px; }
+  .eng-steps li { grid-template-columns: 1fr; gap: 4px; }
+  .eng-dialog-note { margin-top: 32px !important; padding: 20px; }
+  .eng-dialog-note b { font-size: 22px; }
+  .eng-stk { top: 60px; --ks: .52; }   /* stickers ~52% size, at their own phone spots (--mx / --my from engineer.js) */
+  .stage-section.eng.is-r-out .eng-st--r, .stage-section.eng.is-l-out .eng-st--l { transform: translate(calc(var(--mx) * 1px), calc(var(--my) * 1px)) rotate(var(--r)) scale(1); }
+  .eng-brain { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
   /* ---------- Marquee: text ~1/3.4 of the design size ---------- */
   .stage-section.marquee { --stage-scale: tan(atan2(100vw, 820px)); }
 
@@ -116,7 +144,7 @@
      type bumped so it reads at ~.48 (title ~42px, card names ~15px on a 375 screen) ---------- */
   .stage-section.playground { overflow-x: clip; }   /* scale: data-mobile-w="720" on .pg-fit (js/pages/fit-stage.js) */
   .pg-head { margin-bottom: 72px; }
-  .pg-title { font-size: 76px; line-height: 1.1; }
+  .pg-title { font-size: calc(36px / var(--stage-scale, 1)); line-height: calc(44px / var(--stage-scale, 1)); }   /* = .eng-title on phones (title-xl) */
   .pg-sub { font-size: 36px; line-height: 1.2; white-space: normal; max-width: 720px; }
   .pg-grid { width: 720px; margin: 0 auto; gap: 64px 32px; }   /* cards are 460 x zoom .74 = 340.4, so 2 + 32 fit in 720 */
   .pg-name { font-size: 36px; line-height: 1.15; }
@@ -133,18 +161,23 @@
   /* ---------- Testimonial: one column per card (photo, quote + name, meta 2 x 2), logo strip under it. Scale: data-mobile-w="720"
      on .tm-fit (js/pages/fit-stage.js), type bumped so it reads at ~.5. The cards share one grid cell, so every card is as tall as the longest ---------- */
   .tm-panel { --tm-peek: 28px; width: 720px; }
-  .tm-slide { height: auto; grid-template-columns: 1fr; row-gap: 0; padding: 12px; border-radius: 56px; }
-  .tm-body { padding: 44px 32px 0; }
-  .tm-head { gap: 28px; }
-  .tm-photo { width: 168px; height: 168px; }
-  .tm-quote { max-width: none; margin-top: 36px; font-size: 34px; line-height: 46px; }
-  .tm-author { gap: 6px; }
-  .tm-name { font-size: 48px; line-height: 1.2; }
-  .tm-title { font-size: 26px; line-height: 34px; }
-  .tm-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; padding: 48px 32px 40px; }
-  .tm-meta div { gap: 10px; }
-  .tm-meta dt { font-size: 18px; }
-  .tm-meta dd { font-size: 30px; line-height: 40px; }
+  .tm-slide { height: auto; grid-template-columns: 1fr; row-gap: 0; --tm-pad: 12px; --tm-rad: 56px; border-width: 2px; }
+  .tm-segs { gap: 14px; margin-top: 40px; }
+  .tm-seg { width: 72px; height: 8px; border-radius: 4px; }
+  /* at ~.54 these read as: quote 15/22, name 21, title + meta 13-14 */
+  .tm-body { padding: 40px 32px 0; }
+  .tm-head { gap: 24px; }
+  .tm-photo { width: 136px; height: 136px; }
+  .tm-quote { max-width: none; margin-top: 32px; font-size: 28px; line-height: 41px; }
+  .tm-author { gap: 4px; }
+  .tm-name { font-size: 40px; line-height: 1.2; }
+  .tm-ext { margin: 6px 0 0 6px; width: 22px; height: 22px; }
+  .tm-ini { font-size: 48px; }
+  .tm-title { font-size: 24px; line-height: 32px; }
+  .tm-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; padding: 40px 32px 36px; }
+  .tm-meta div { gap: 8px; }
+  .tm-meta dt { font-size: 17px; }
+  .tm-meta dd { font-size: 26px; line-height: 36px; }
   .tm-logos { width: 720px; margin-top: 56px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
             mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent); }

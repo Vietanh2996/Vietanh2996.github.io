@@ -8,10 +8,13 @@
    gradually. After a swipe the new next card slides down from behind the top one, slowly. Each time the deck comes into view
    the top card does a soft double nudge (.is-hint) to say "you can swipe this".
    Colour = alias tokens; text = .t-* classes in the HTML (css/base/tokens.css): quote / values .t-b1, name .t-h5-ux (Uxum 32),
-   title .t-b2, labels .t-label-mono. Corners --radius-card / --radius-round.
-   Card shadow = --shadow-chrome-ui (very light, no border). Photo: plain circle, no ring / shadow. */
+   title .t-b2, labels .t-label-mono. Initials (.tm-ini) when there is no photo yet. Corners --radius-card / --radius-round.
+   Card: no border; only the top card has a tiny soft shadow (lifts it off the card peeking under it). Photo: plain circle, no ring / shadow.
+   Autoplay: 5 short segments under the deck (.tm-segs, added by the JS), the current one fills in 8s, then the deck moves on.
+   It pauses while the mouse is on the card, while dragging and while the deck is off screen.
+   Card = glass frame like the Throwbacks window (.pg-win: white 20% + blur + thin white edge) with a white panel inside (::before). */
 @property --prog { syntax: "<number>"; inherits: true; initial-value: 0; }
-.stage-section.testimonial { position: relative; margin: 0; }
+.stage-section.testimonial { position: relative; margin: 0; isolation: isolate; }   /* card z-indexes (6–11) stay inside: the fixed chrome is z 3 (check: scripts/check-chrome-z.js) */
 .tm-fit { padding: calc(80px * var(--stage-scale, 1)) 0; }
 .tm-panel { --tm-peek: 24px; zoom: var(--stage-scale, 1); position: relative; width: 1215px; margin: 0 auto;
   color: var(--object-primary); }
@@ -23,20 +26,31 @@
 .tm-slide {
   --pos: 0; --p: min(var(--pos), 1);
   grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 300px; column-gap: 20px;
-  padding: 8px; border-radius: var(--radius-card); background: var(--bg-layer-1);
-  box-shadow: var(--shadow-chrome-ui);   /* very light, no border / hairline; follows the theme */
+  /* glass frame, same recipe as the Throwbacks browser window (.pg-win): see-through white over a blurred copy of what is
+     behind + a thin bright edge. The white panel with the content sits inside it (::before, --tm-pad in). */
+  --tm-pad: 8px; --tm-rad: var(--radius-card);
+  padding: var(--tm-pad); border-radius: var(--tm-rad);
+  background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   z-index: calc(10 - var(--pos)); transform-origin: 50% 100%;
   translate: var(--dx, 0px) calc(var(--p) * var(--tm-peek)); rotate: var(--rot, 0deg); scale: calc(1 - var(--p) * .04);
   transition: translate .45s cubic-bezier(.2, .8, .2, 1), scale .45s cubic-bezier(.2, .8, .2, 1), rotate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease-out;
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
+.tm-slide::before { content: ""; position: absolute; inset: var(--tm-pad); z-index: -1; pointer-events: none;
+  border-radius: calc(var(--tm-rad) - var(--tm-pad)); background: var(--bg-layer-1); }   /* the white panel inside the glass */
 .tm-slide.is-back { --p: 0; opacity: 0; pointer-events: none; }   /* 3rd card on: waits hidden right behind the top card */
-.tm-slide.is-active { cursor: grab; }
+.tm-slide.is-active { cursor: grab; box-shadow: 0 6px 20px rgba(0, 0, 0, .09); }   /* light: enough to set it off the card under it */
+/* only the top card is glass; the cards under it are plain solid cards (no rim, no blur) */
+.tm-slide:not(.is-active) { background: var(--bg-layer-1); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* dark: a fainter rim than the Throwbacks window, so the card does not look heavy */
+html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .22);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
 .tm-slide.is-throw { z-index: 11; }   /* thrown off: stays above the deck until it is off to the side, then tucks in at the back */
 .tm-slide.is-drag { cursor: grabbing; transition: none; }
 /* the next card: faded edge under the top one; --prog lifts it to full while the top card is dragged away */
 .tm-slide.is-next {
-  opacity: calc(.4 + .6 * var(--prog));
+  opacity: calc(.8 + .2 * var(--prog));
   translate: 0 calc((1 - var(--prog)) * var(--tm-peek)); scale: calc(1 - (1 - var(--prog)) * .04);
   transition: none;   /* follows --prog directly (that one eases) */
 }
@@ -56,6 +70,22 @@
 }
 .tm-slide img { -webkit-user-drag: none; pointer-events: none; }
 
+/* progress under the deck: one short segment per card (.tm-segs, built by the JS). Cards before the current one = full,
+   the current one fills left to right in 8s (its animationend = next card), the rest = empty track. Click a segment = go to that card.
+   Pauses while the mouse is on the top card, while dragging and while the deck is off screen (.is-run). */
+.tm-segs { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+.tm-seg { position: relative; width: 40px; height: 4px; padding: 0; border: 0; border-radius: 2px; overflow: hidden; cursor: pointer;
+  background: color-mix(in srgb, var(--object-primary) 8%, transparent); }
+.tm-seg::before { content: ""; position: absolute; inset: -10px 0; }   /* bigger hit area */
+.tm-seg i { position: absolute; inset: 0; background: color-mix(in srgb, var(--object-primary) 30%, transparent); transform-origin: 0 50%; scale: 0 1; }
+.tm-seg.is-done i { scale: 1 1; }
+.tm-seg.is-on i { scale: 1 1; }                                       /* no autoplay (reduced motion): current = full */
+.tm-panel.is-auto .tm-seg.is-on i { scale: 0 1; animation: tm-seg 8s linear forwards; }
+.tm-panel.is-auto:not(.is-run) .tm-seg.is-on i,
+.tm-panel.is-auto:has(.tm-slides.is-dragging, .tm-slide.is-active:hover) .tm-seg.is-on i { animation-play-state: paused; }
+.tm-seg:focus-visible { outline: 2px solid var(--border-selected); outline-offset: 4px; }
+@keyframes tm-seg { to { scale: 1 1; } }
+
 /* left: round photo + name / title, then the quote */
 .tm-body { min-width: 0; padding: 40px; }
 .tm-head { display: flex; align-items: center; gap: 24px; }
@@ -64,6 +94,17 @@
 .tm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-round); }
 .tm-author { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }   /* name .t-h5-ux, title .t-b2 */
 
+/* name = link to the person's LinkedIn, small ↗ at its top right. Company value = link to the company site.
+   Hovering either (mouse only) puts a cursor chat on the visitor's green cursor (js/pages/testimonial.js, data-chat). */
+.tm-name { align-self: flex-start; color: inherit; text-decoration: none; }
+.tm-nw { white-space: nowrap; }   /* last word + ↗ never split */
+.tm-ext { display: inline-block; vertical-align: top; margin: 4px 0 0 4px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round; color: var(--object-secondary); transition: translate .2s ease-out, color .2s ease-out; }
+.tm-name:hover .tm-ext, .tm-name:focus-visible .tm-ext { translate: 2px -2px; color: var(--object-primary); }
+.tm-co { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px;
+  transition: text-decoration-color .2s ease-out; }
+.tm-co:hover, .tm-co:focus-visible { text-decoration-color: currentColor; }
+.tm-ini { display: grid; place-items: center; width: 100%; height: 100%; color: var(--object-tertiary); }   /* no photo yet: initials */
 .tm-title { color: var(--object-secondary); line-height: 20px; }   /* Figma Body/M 16/20; --b2-lh is 1.4 site-wide (pending chú's call) */
 .tm-quote { margin: 24px 0 0; max-width: 799px; }                                  /* .t-b1 */
 
@@ -89,6 +130,10 @@
   -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;   /* the image itself is set inline on each logo */
 }
+/* cursor chat on the visitor's own cursor (the OS green arrow, 25px, hotspot 5 4 = the 56px cursor box at .7). Lives in #cursor-layer. */
+.tm-chat { --k: .7; scale: var(--k); transform-origin: 5.7px 5.8px; opacity: 0; transition: opacity .15s ease-out; }
+.tm-chat.is-on { opacity: 1; }
+.tm-chat .cursor-chip { --chip: #14AE5C; --chip-border: #0E8A48; --chip-ink: #fff; }   /* the green of the visitor's arrow (cursor-green-native.svg) */
 @keyframes tm-logos { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .tm-slide { transition: opacity .2s ease-out; }
