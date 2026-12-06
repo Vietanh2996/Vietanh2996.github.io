@@ -7,9 +7,9 @@
    .tm-slides) brings the next card up to full: it rises into place, gets opaque and its content fades in, so it shows through
    gradually. After a swipe the new next card slides down from behind the top one, slowly. Each time the deck comes into view
    the top card does a soft double nudge (.is-hint) to say "you can swipe this".
-   Colour = alias tokens; text = .t-* classes in the HTML (css/base/tokens.css): quote / values .t-b1, name .t-t4-ux (Uxum 17),
-   title .t-b2. The mono label has no text style yet (built from --font-mono + --ui3-size). Radii have no tokens yet.
-   Figma's shadow-100 (0.5px hairline + 1/3 drop) has no token: --shadow-chrome-ui (the drop only) stands in. */
+   Colour = alias tokens; text = .t-* classes in the HTML (css/base/tokens.css): quote / values .t-b1, name .t-h5-ux (Uxum 32),
+   title .t-b2, labels .t-label-mono. Corners --radius-card / --radius-round.
+   Card shadow = --shadow-chrome-ui (very light, no border). Photo: plain circle, no ring / shadow. */
 @property --prog { syntax: "<number>"; inherits: true; initial-value: 0; }
 .stage-section.testimonial { position: relative; margin: 0; }
 .tm-fit { padding: calc(80px * var(--stage-scale, 1)) 0; }
@@ -23,7 +23,7 @@
 .tm-slide {
   --pos: 0; --p: min(var(--pos), 1);
   grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 300px; column-gap: 20px;
-  padding: 8px; border-radius: 40px; background: var(--bg-layer-1);
+  padding: 8px; border-radius: var(--radius-card); background: var(--bg-layer-1);
   box-shadow: var(--shadow-chrome-ui);   /* very light, no border / hairline; follows the theme */
   z-index: calc(10 - var(--pos)); transform-origin: 50% 100%;
   translate: var(--dx, 0px) calc(var(--p) * var(--tm-peek)); rotate: var(--rot, 0deg); scale: calc(1 - var(--p) * .04);
@@ -59,17 +59,18 @@
 /* left: round photo + name / title, then the quote */
 .tm-body { min-width: 0; padding: 40px; }
 .tm-head { display: flex; align-items: center; gap: 24px; }
-.tm-photo { flex: none; width: 120px; height: 120px; overflow: hidden; border-radius: 50%;
-  border: 6px solid var(--bg-layer-1); background: var(--bg-tint); box-shadow: var(--shadow-chrome-ui); }
-.tm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.tm-author { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }   /* name .t-t4-ux, title .t-b2 */
-.tm-title { color: var(--object-secondary); }
+.tm-photo { flex: none; width: 120px; height: 120px; overflow: hidden; border-radius: var(--radius-round);
+  background: var(--bg-tint); }   /* no ring, no shadow */
+.tm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-round); }
+.tm-author { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }   /* name .t-h5-ux, title .t-b2 */
+
+.tm-title { color: var(--object-secondary); line-height: 20px; }   /* Figma Body/M 16/20; --b2-lh is 1.4 site-wide (pending chú's call) */
 .tm-quote { margin: 24px 0 0; max-width: 799px; }                                  /* .t-b1 */
 
 /* right: relationship / company / worked together, stacked at the bottom */
 .tm-meta { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; margin: 0; padding: 40px 0; }
 .tm-meta div { display: flex; flex-direction: column; gap: 6px; }
-.tm-meta dt { font: 500 var(--ui3-size)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--object-tertiary); }   /* no mono label style yet */
+.tm-meta dt { color: var(--object-tertiary); }                                  /* .t-label-mono */
 .tm-meta dd { margin: 0; }                                                       /* .t-b1 */
 
 /* logo strip: one colour (mask-image inline on each <li> + currentColor, follows the theme), sizes balanced by visual weight (not same height),

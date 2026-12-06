@@ -140,6 +140,10 @@
   --shadow-chrome-ui: 0 1px 3px rgba(0, 0, 0, var(--theme-shadow-alpha));
   --shadow-chrome-drop: drop-shadow(0 1px 1.5px rgba(0, 0, 0, var(--theme-shadow-alpha)));
 
+  /* ======================= RADIUS ======================= */
+  --radius-card: 40px;           /* big card (testimonial, Figma 4075:18773) */
+  --radius-round: 50%;           /* avatar / circle */
+
   /* ======================= TYPOGRAPHY ======================= */
   --u: 1px;
   --font-ux: "Uxum", "Cal Sans", sans-serif;
@@ -159,6 +163,7 @@
   --h2-size: max(28px, calc(48 * var(--u))); --h2-lh: 1;    --h2-ls: 0;
   --h3-size: max(26px, calc(40 * var(--u))); --h3-lh: 1.2;  --h3-ls: 0;
   --h4-size: max(22px, calc(36 * var(--u))); --h4-lh: 1.22; --h4-ls: 0;
+  --h5-size: max(22px, calc(32 * var(--u))); --h5-lh: 1.2;  --h5-ls: -.02em;   /* testimonial name, Figma 4075:18773 (2026-12-06) */
   /* Title */
   --t1-size: max(18px, calc(28 * var(--u))); --t1-lh: 1.3;  --t1-ls: 0;
   --t2-size: max(16px, calc(24 * var(--u))); --t2-lh: 1.3;  --t2-ls: 0;
@@ -177,6 +182,8 @@
   --ui1-size: 15px; --ui1-lh: 22px; --ui1-ls: 0;
   --ui2-size: 13px; --ui2-lh: 22px; --ui2-ls: 0;
   --ui3-size: 11px; --ui3-lh: 16px; --ui3-ls: .005em;
+  /* Label (fixed): mono caps tag, e.g. RELATIONSHIP / COMPANY on the testimonial card */
+  --label-size: 11px; --label-lh: 1; --label-ls: .08em;
   /* Fun */
   --fun-size: calc(80 * var(--u)); --fun-lh: 1.1; --fun-ls: 0;
 }
@@ -229,6 +236,7 @@ html[data-theme="dark"] {
 .t-h3-cal  { font: 400 var(--h3-size)/var(--h3-lh) var(--font-cal);  letter-spacing: var(--h3-ls); }
 .t-h4-ux   { font: 400 var(--h4-size)/var(--h4-lh) var(--font-ux);   letter-spacing: var(--h4-ls); }
 .t-h4-cal  { font: 400 var(--h4-size)/var(--h4-lh) var(--font-cal);  letter-spacing: var(--h4-ls); }
+.t-h5-ux   { font: 400 var(--h5-size)/var(--h5-lh) var(--font-ux);   letter-spacing: var(--h5-ls); }
 /* Title */
 .t-t1-ux   { font: 400 var(--t1-size)/var(--t1-lh) var(--font-ux);   letter-spacing: var(--t1-ls); }
 .t-t1-cal  { font: 400 var(--t1-size)/var(--t1-lh) var(--font-cal);  letter-spacing: var(--t1-ls); }
@@ -256,6 +264,7 @@ html[data-theme="dark"] {
 .t-ui2   { font: 400 var(--ui2-size)/var(--ui2-lh) var(--font-inter); letter-spacing: var(--ui2-ls); }
 .t-ui2-s { font: 600 var(--ui2-size)/var(--ui2-lh) var(--font-inter); letter-spacing: var(--ui2-ls); }
 .t-ui3   { font: 500 var(--ui3-size)/var(--ui3-lh) var(--font-inter); letter-spacing: var(--ui3-ls); }
+.t-label-mono { font: 500 var(--label-size)/var(--label-lh) var(--font-mono); letter-spacing: var(--label-ls); text-transform: uppercase; }
 /* Fun */
 .t-fun { font: 400 var(--fun-size)/var(--fun-lh) var(--font-bangers); letter-spacing: var(--fun-ls); }
 
