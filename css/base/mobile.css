@@ -171,7 +171,13 @@
   .tm-body { padding: 40px 32px 0; }
   .tm-head { gap: 24px; }
   .tm-photo { width: 136px; height: 136px; }
-  .tm-quote { max-width: none; margin-top: 32px; font-size: 28px; line-height: 41px; }
+  .tm-quote { --tm-lh: 41px; max-width: none; margin-top: 32px; font-size: 28px; line-height: 41px; }
+  /* mobile: long quotes show in full (no Read more). The cards are not all as tall as the longest: the deck takes the top card's
+     height (--tm-h, set by js/pages/testimonial.js) and eases to the next card's height on swipe; the cards under it are cut to it */
+  .tm-slide:has(.tm-more) .tm-quote { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  .tm-more { display: none; }
+  .tm-slides.has-h { grid-template-rows: var(--tm-h); transition: --prog .45s cubic-bezier(.2, .8, .2, 1), grid-template-rows .45s cubic-bezier(.2, .8, .2, 1); }
+  .tm-slides.has-h .tm-slide { align-content: start; overflow: hidden; }
   .tm-author { gap: 4px; }
   .tm-name { font-size: 40px; line-height: 1.2; }
   .tm-ext { margin: 6px 0 0 6px; width: 22px; height: 22px; }

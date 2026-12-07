@@ -91,6 +91,58 @@
     if (!name || name === current) return;
     current = name;
     swap(name);
+    markActive();
+  }
+
+  /* ---- section menu (hover the label → list of sections, click scrolls there) ---- */
+  var pill = track.closest('.pill-left');
+  var page = track.closest('.pl-page');
+  var menu = document.getElementById('pl-sec-menu');
+  var items = [];
+  function markActive() {
+    items.forEach(function (b) {
+      var on = b.textContent === current;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  if (pill && page && menu) {
+    var seen = {};
+    sections.forEach(function (sec) {
+      var name = sec.getAttribute('data-section-name');
+      if (seen[name]) return;
+      seen[name] = 1;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pl-sec-item'; b.setAttribute('role', 'menuitemradio');
+      b.textContent = name;
+      b.addEventListener('click', function () {
+        close();
+        var top = sec.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+      items.push(b); menu.appendChild(b);
+    });
+    markActive();
+    var timer = 0;
+    var open = function () {
+      clearTimeout(timer);
+      menu.style.setProperty('--mx', page.offsetLeft + 'px');
+      pill.classList.add('is-sec-open'); page.classList.add('is-open'); page.setAttribute('aria-expanded', 'true');
+    };
+    var close = function () {
+      clearTimeout(timer);
+      pill.classList.remove('is-sec-open'); page.classList.remove('is-open'); page.setAttribute('aria-expanded', 'false');
+    };
+    var later = function () { clearTimeout(timer); timer = setTimeout(close, 180); };
+    [page, menu].forEach(function (el) {
+      el.addEventListener('mouseenter', open);
+      el.addEventListener('mouseleave', later);
+    });
+    page.addEventListener('click', function () { pill.classList.contains('is-sec-open') ? close() : open(); });
+    page.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); open(); items[0] && items[0].focus(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('pointerdown', function (e) { if (!pill.contains(e.target)) close(); });
+    window.addEventListener('scroll', function () { if (!menu.matches(':hover')) close(); }, { passive: true });
   }
 
   function activeSection() {
@@ -116,6 +168,7 @@
   var first = liveItem();
   if (first) {
     current = first.textContent;
+    markActive();
     setWidth(first.offsetWidth);
   }
   if (document.fonts && document.fonts.ready) {

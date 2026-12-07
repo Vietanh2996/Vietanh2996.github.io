@@ -82,7 +82,7 @@ html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .0
 .tm-seg.is-on i { scale: 1 1; }                                       /* no autoplay (reduced motion): current = full */
 .tm-panel.is-auto .tm-seg.is-on i { scale: 0 1; animation: tm-seg 8s linear forwards; }
 .tm-panel.is-auto:not(.is-run) .tm-seg.is-on i,
-.tm-panel.is-auto:has(.tm-slides.is-dragging, .tm-slide.is-active:hover) .tm-seg.is-on i { animation-play-state: paused; }
+.tm-panel.is-auto:has(.tm-slides.is-dragging, .tm-slide.is-active:hover, .tm-slide.is-active.is-open) .tm-seg.is-on i { animation-play-state: paused; }
 .tm-seg:focus-visible { outline: 2px solid var(--border-selected); outline-offset: 4px; }
 @keyframes tm-seg { to { scale: 1 1; } }
 
@@ -106,7 +106,21 @@ html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .0
 .tm-co:hover, .tm-co:focus-visible { text-decoration-color: currentColor; }
 .tm-ini { display: grid; place-items: center; width: 100%; height: 100%; color: var(--object-tertiary); }   /* no photo yet: initials */
 .tm-title { color: var(--object-secondary); line-height: 20px; }   /* Figma Body/M 16/20; --b2-lh is 1.4 site-wide (pending chú's call) */
-.tm-quote { margin: 24px 0 0; max-width: 799px; line-height: 28px; }   /* .t-b1, but 18/28: the quotes run 3-4 lines and read cramped at 1.33 */
+.tm-quote { margin: 24px 0 0; max-width: 799px; --tm-lh: 28px; --tm-lines: 3; line-height: var(--tm-lh); }   /* .t-b1, but 18/28: the quotes run 3-4 lines and read cramped at 1.33 */
+.tm-quote p { margin: 0; }
+.tm-quote p + p { margin-top: calc(var(--tm-lh) / 2); }
+/* long quote (several <p>, a .tm-more button after it): folded to --tm-lines lines with the last line fading out, so the card
+   stays as tall as the others. "Read more" opens it (JS sets max-height to the full height, so it slides open); the card folds
+   back whenever it stops being the top card, so swiping back to it shows it folded again. Autoplay pauses while it is open. */
+.tm-slide:has(.tm-more) .tm-quote { overflow: hidden; max-height: calc(var(--tm-lines) * var(--tm-lh));
+  transition: max-height .4s cubic-bezier(.2, .8, .2, 1);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--tm-lh)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--tm-lh)), transparent); }
+.tm-slide.is-open .tm-quote { max-height: var(--tm-full, none); -webkit-mask-image: none; mask-image: none; }
+.tm-more { display: inline-flex; margin: 8px 0 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--object-secondary);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .2s ease-out; }
+.tm-more:hover, .tm-more:focus-visible { color: var(--object-primary); }
+.tm-more-off, .tm-slide.is-open .tm-more-on { display: none; }
+.tm-slide.is-open .tm-more-off { display: inline; }
 
 /* right: relationship / company / worked together, stacked at the bottom */
 .tm-meta { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; margin: 0; padding: 40px 0; }

@@ -135,6 +135,31 @@ body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
 /* right label: items stack in one grid cell; JS swaps them and sets the track width (spring) */
 .pl-track { display: grid; margin: 0 4px; font: var(--type-figma-regular-font); letter-spacing: var(--type-figma-regular-ls); color: var(--text-strong); white-space: nowrap; }
 .pl-item { grid-area: 1 / 1; justify-self: start; }
+/* section menu: hover the page label, a Figma-style dark menu drops out; click scrolls to that section */
+.pl-page { position: relative; border-radius: 5px; cursor: default; pointer-events: auto; transition: background .15s; }
+.pl-page:hover, .pl-page.is-open { background: var(--bg-hover, rgba(0, 0, 0, .06)); }
+.pl-page::after { content: ""; position: absolute; left: 0; right: -40px; top: 100%; height: 14px; }   /* hover bridge to the menu */
+.pl-sec-menu {
+  position: absolute; top: 52px; left: var(--mx, 100px); min-width: 200px; padding: 8px 0; z-index: 1;
+  background: #1e1e1e; border-radius: 13px; box-shadow: 0 2px 5px rgba(0, 0, 0, .15), 0 10px 24px rgba(0, 0, 0, .25), inset 0 0 0 .5px rgba(255, 255, 255, .1);
+  font: var(--type-figma-regular-font); letter-spacing: var(--type-figma-regular-ls); color: #fff;
+  opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: 0 0; visibility: hidden; pointer-events: none;
+  transition: opacity .14s ease, transform .14s ease, visibility 0s .14s;
+}
+.pill-left.is-sec-open .pl-sec-menu { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .14s ease, transform .14s ease; }
+.pl-sec-item {
+  display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 0 8px; height: 28px; padding: 0 12px 0 8px;
+  border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: default;
+}
+.pl-sec-item::before { content: ""; width: 16px; height: 16px; flex: none; }
+.pl-sec-item.is-active::before {
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pl-sec-item:hover, .pl-sec-item:focus-visible { background: #0d99ff; outline: none; }
+.pl-sec-sep { height: 1px; margin: 8px 0; background: rgba(255, 255, 255, .12); }
+@media (prefers-reduced-motion: reduce) { .pl-sec-menu { transition: none !important; } }
 
 /* ---------- top-right sidebar ---------- */
 .sidebar-right {
@@ -146,11 +171,33 @@ body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
 .sr-avatar { display: flex; align-items: center; }
 .sr-avatar > .sr-av { width: 32px; height: 32px; flex: none; border-radius: 50%; }   /* 3 avatars overlap by 8px, later ones on top */
 .sr-avatar > .sr-av + .sr-av { margin-left: -8px; }
+/* Claude sits apart from the people (VA, you): the extra 8px on top of the 8px gap splits human and machine */
+.sr-ai { width: 32px; height: 32px; flex: none; border-radius: 50%; margin-left: 8px; }
 .sr-share {
-  height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; cursor: default;
-  background: var(--accent-purple-solid); color: var(--text-white);
+  height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; cursor: pointer; pointer-events: auto;
+  background: var(--theme-figma-blue); color: var(--text-white);
   font: var(--type-figma-small-font); letter-spacing: var(--type-figma-small-ls); white-space: nowrap;
 }
+.sr-share:hover, .sr-share[aria-expanded="true"] { filter: brightness(.92); }
+/* share popup (js/pages/share.js): hangs under the Share button, right edges aligned */
+.share-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; width: 320px; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px; pointer-events: auto;
+  background: var(--bg-white); border-radius: 13px; box-shadow: 0 0 0 1px var(--border-default);
+}
+.share-pop[hidden] { display: none; }
+.shp-title { margin: 0; font: var(--type-figma-strong-font); letter-spacing: var(--type-figma-strong-ls); color: var(--text-strong); }
+.shp-row { display: flex; gap: 8px; }
+.shp-url {
+  flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--border-default); border-radius: 6px;
+  background: transparent; color: var(--text-default); font: var(--type-figma-regular-font); letter-spacing: var(--type-figma-regular-ls);
+}
+.shp-url:focus { outline: none; border-color: var(--theme-figma-blue); }
+.shp-copy {
+  height: 32px; padding: 0 12px; border: 0; border-radius: 6px; cursor: pointer; white-space: nowrap;
+  background: var(--theme-figma-blue); color: var(--text-white); font: var(--type-figma-small-font); letter-spacing: var(--type-figma-small-ls);
+}
+.shp-copy:hover { filter: brightness(.92); }
 .sr-share s { text-decoration: line-through; }
 
 /* ---------- bottom-right zoom / help ---------- */

@@ -29,13 +29,44 @@
       el.classList.toggle('is-back', pos > 1);
       el.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
       el.inert = pos !== 0;
+      if (pos !== 0) fold(el, false);   // a long quote folds back once its card leaves the top
     });
+    fitH();
     if (typeof segs !== 'undefined') segs.forEach(function (b, k) {
       b.classList.toggle('is-done', k < top);
       b.classList.toggle('is-on', k === top);
       b.setAttribute('aria-current', k === top ? 'true' : 'false');
     });
   }
+  /* long quote: "Read more" / "Show less" (.tm-more). Opening sets --tm-full to the quote's full height so max-height animates. */
+  function fold(el, open) {
+    var b = el.querySelector('.tm-more'); if (!b) return;
+    var q = el.querySelector('.tm-quote');
+    if (open) q.style.setProperty('--tm-full', q.scrollHeight + 'px'); else q.style.removeProperty('--tm-full');
+    el.classList.toggle('is-open', open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('.tm-more'); if (!b) return;
+    var el = b.closest('.tm-slide'); fold(el, !el.classList.contains('is-open'));
+  });
+  // language switch while open: the text length changes, re-measure
+  document.addEventListener('langchange', function () { slides.forEach(function (el) { if (el.classList.contains('is-open')) fold(el, true); }); });
+  /* mobile (css/base/mobile.css): the deck is as tall as the top card, not the longest one. Natural height = its two blocks
+     (.tm-body, .tm-meta) + padding + border; the grid row eases to it (--tm-h on .tm-slides.has-h). */
+  var mq = matchMedia('(max-width: 767px)');
+  function fitH() {
+    if (!mq.matches) { deck.classList.remove('has-h'); deck.style.removeProperty('--tm-h'); return; }
+    var el = slides[top], cs = getComputedStyle(el), h = 0;
+    Array.prototype.forEach.call(el.children, function (c) { h += c.offsetHeight; });
+    h += parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    deck.style.setProperty('--tm-h', Math.ceil(h) + 'px');
+    deck.classList.add('has-h');
+  }
+  mq.addEventListener('change', fitH);
+  addEventListener('resize', fitH);
+  document.addEventListener('langchange', fitH);
+  slides.forEach(function (el) { Array.prototype.forEach.call(el.querySelectorAll('img'), function (im) { im.addEventListener('load', fitH); }); });
   function go(d) { top = (top + d + n) % n; place(); }
 
   var panel = root.querySelector('.tm-panel');
