@@ -60,7 +60,7 @@
   function tabletVars() {
     var el = document.querySelector('.stage-section.work');
     if (!el) return;
-    if (!TABLET.mq.matches) { el.style.removeProperty('--stage-scale'); return; }
+    if (!TABLET.mq.matches) { if (!MOBILE.mq.matches) el.style.removeProperty('--stage-scale'); return; }   // phones keep phoneVars' value (iOS WebKit drops the CSS one)
     var base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stage-scale')) || 1;
     el.style.setProperty('--stage-scale', Math.max(base, Math.min(.8, (document.documentElement.clientWidth - 64) / 800)).toFixed(5));
   }
