@@ -121,7 +121,7 @@
       'tm.r.lead': 'Trưởng nhóm',
       'tm.r.colleague': 'Đồng nghiệp',
       'tm.r.partner': 'Cộng sự product',
-      'tm.r.lecturer': 'Đồng nghiệp giảng dạy',
+      'tm.r.courselead': 'Phụ trách khóa học, cộng sự giáo trình',
       'tm.t.3y': '2022 → 2025 · 3 năm',
       'tm.t.now1': '2025 → nay · 1+ năm',
       'tm.t.now0': '2026 → nay',

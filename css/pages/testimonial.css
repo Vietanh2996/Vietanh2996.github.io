@@ -43,9 +43,12 @@
 .tm-slide.is-active { cursor: grab; box-shadow: 0 6px 20px rgba(0, 0, 0, .09); }   /* light: enough to set it off the card under it */
 /* only the top card is glass; the cards under it are plain solid cards (no rim, no blur) */
 .tm-slide:not(.is-active) { background: var(--bg-layer-1); border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-/* dark: a fainter rim than the Throwbacks window, so the card does not look heavy */
-html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .22);
+/* dark: a fainter rim than the Throwbacks window, so the card does not look heavy. The glass fill stays almost clear: at white 6%
+   over the #212121 page it came out ~#2e2e2e, the same as the #2c2c2c panel inside, and the ring melted into it (user, 2026-12-07).
+   Now the ring reads darker than the panel, and a faint inner edge on the panel marks where the two meet. */
+html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .015); border-color: rgba(255, 255, 255, .22);
   box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
+html[data-theme="dark"] .tm-slide.is-active::before { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .tm-slide.is-throw { z-index: 11; }   /* thrown off: stays above the deck until it is off to the side, then tucks in at the back */
 .tm-slide.is-drag { cursor: grabbing; transition: none; }
 /* the next card: faded edge under the top one; --prog lifts it to full while the top card is dragged away */
@@ -54,8 +57,21 @@ html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .0
   translate: 0 calc((1 - var(--prog)) * var(--tm-peek)); scale: calc(1 - (1 - var(--prog)) * .04);
   transition: none;   /* follows --prog directly (that one eases) */
 }
+/* dragging back (js): the previous card stands in as the next one, the real next card hides */
+.tm-slides.is-backward .tm-slide.is-next:not(.is-prev) { opacity: 0; }
+.tm-slides.is-backward .tm-slide.is-next:not(.is-prev) > * { opacity: 0; }
+.tm-slide.is-prev { z-index: 9;
+  opacity: calc(.8 + .2 * var(--prog));
+  translate: 0 calc((1 - var(--prog)) * var(--tm-peek)); scale: calc(1 - (1 - var(--prog)) * .04);
+  transition: none;
+}
+.tm-slides .tm-slide.is-prev > * { opacity: var(--prog); transition: none; }   /* .tm-slides up front: must beat .tm-slide:not(.is-active) > * further down */
 /* just became the next card (JS .is-arrive, ~1.2s): slide down out from under the top card, slowly, once the top card has settled */
 .tm-slide.is-next.is-arrive { transition: translate .8s .2s cubic-bezier(.25, .8, .25, 1), scale .8s .2s cubic-bezier(.25, .8, .25, 1), opacity .8s .2s ease-out; }
+/* thrown off to the right (= back): it lands in the peek spot, so it flies out and fades like a forward throw first */
+.tm-slide.is-next.is-throw { translate: var(--dx, 0px) 0; opacity: 0;
+  transition: translate .45s cubic-bezier(.2, .8, .2, 1), rotate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease-out; }
+.tm-slide.is-next.is-throw > * { opacity: 0; }
 .tm-slide > * { transition: opacity .3s ease-out; }
 .tm-slide:not(.is-active) > * { opacity: 0; }
 .tm-slide.is-next > * { opacity: var(--prog); transition: none; }

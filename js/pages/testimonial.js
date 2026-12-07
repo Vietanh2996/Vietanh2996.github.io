@@ -1,5 +1,7 @@
 /* Testimonial deck (css/pages/testimonial.css): the cards sit on one spot, --pos = place in the deck (0 = top).
-   Swipe or drag the top card sideways past a threshold: it is thrown off that side and goes to the back (= next card).
+   Swipe past a threshold: the top card is thrown off that side. Right to left = next card, left to right = previous card;
+   both look the same, mirrored: the card that comes next rises from the peek spot under the top card while it is pulled away.
+   Going back, the previous card is put in the peek spot (.is-prev) while the usual next card hides (.tm-slides.is-backward).
    Vertical swipes still scroll the page (touch-action: pan-y on the cards). Arrow keys on the focused panel: next / previous.
    While dragging, --prog on .tm-slides (0..1 = how far the top card is pulled away) brings the next card up (see the CSS).
    Each time the deck comes into view: the top card nudges twice (.is-hint) to show it can be swiped.
@@ -100,6 +102,7 @@
     }
     drag.dx = mx / drag.s;
     setDx(drag.el, drag.dx);
+    backward(drag.dx > 0);
     deck.style.setProperty('--prog', Math.min(1, Math.abs(drag.dx) / (drag.el.offsetWidth * .5)).toFixed(3));
   });
   function end(e) {
@@ -109,22 +112,41 @@
     d.el.classList.remove('is-drag');
     var w = d.el.offsetWidth;
     if (Math.abs(d.dx) > Math.min(160, w * .2)) {
+      var dir = d.dx > 0 ? -1 : 1;
       // throw it off its side, then it slides into the back of the deck
       setDx(d.el, Math.sign(d.dx) * w * 1.1);
       d.el.classList.add('is-throw');
-      setTimeout(function () { d.el.classList.remove('is-throw'); d.el.style.removeProperty('--dx'); d.el.style.removeProperty('--rot'); }, 320);
+      setTimeout(function () {
+        // going back, the thrown card becomes the peek card: park it there unseen, then .is-arrive fades it in
+        d.el.style.transition = 'none';
+        d.el.style.removeProperty('--dx'); d.el.style.removeProperty('--rot');
+        void d.el.offsetWidth; d.el.style.removeProperty('transition');
+        d.el.classList.remove('is-throw');
+      }, 320);
       // the pulled-up card becomes the top one. --prog drops to 0 without easing (.is-snap), so the new next card does not
       // flash in at full: it slides down from behind the top card into its peek spot on its own (CSS .is-next transition)
       deck.classList.add('is-snap');
       deck.classList.remove('is-dragging');
       deck.style.setProperty('--prog', 0);
-      go(1);
+      backward(false, true);
+      go(dir);
       requestAnimationFrame(function () { requestAnimationFrame(function () { deck.classList.remove('is-snap'); }); });
     } else {
       deck.classList.remove('is-dragging');
       deck.style.setProperty('--prog', 0);   // eases back with the card
       d.el.style.removeProperty('--dx'); d.el.style.removeProperty('--rot');
+      clearTimeout(backT); backT = setTimeout(function () { if (!drag) backward(false, true); }, 450);   // after it sinks back
     }
+  }
+  /* backward drag: the previous card takes the peek spot. Turned off right away (now) after a throw or when the drag turns left
+     past the start; after a cancelled drag only once the card has sunk back (timer above). */
+  var backT = 0;
+  function backward(on, now) {
+    var prev = slides[(top - 1 + n) % n];
+    if (on) { clearTimeout(backT); deck.classList.add('is-backward'); slides.forEach(function (el) { el.classList.toggle('is-prev', el === prev); }); return; }
+    if (!now && !deck.classList.contains('is-backward')) return;
+    deck.classList.remove('is-backward');
+    slides.forEach(function (el) { el.classList.remove('is-prev'); });
   }
   root.addEventListener('pointerup', end);
   root.addEventListener('pointercancel', end);
