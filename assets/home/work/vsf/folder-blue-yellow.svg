@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="353" viewBox="0 0 355 348" preserveAspectRatio="none" fill="none">
+<!-- VP-OTA AI folder, exported from Figma "VA - Portfolio" 4107:18842 "Folder art" (355x348). Stat cards carry no real numbers. -->
+<g clip-path="url(#bc)">
+<rect width="355" height="348" rx="41" fill="url(#bb)"/>
+<rect opacity="0.7" x="35" y="83" width="79" height="174" rx="8" transform="rotate(7 35 83)" fill="#E9EEFB"/>
+<rect opacity="0.7" x="70" y="54" width="95" height="188" rx="8" transform="rotate(8 70 54)" fill="#E9EEFB"/>
+<rect width="158" height="202" rx="9" transform="matrix(0.986213 0.165484 -0.164613 0.986358 113 34)" fill="#E9EEFB"/>
+<rect width="125" height="7" rx="3.40909" transform="matrix(0.986213 0.165484 -0.164613 0.986358 124 51)" fill="#D9E0F5"/>
+<rect width="102" height="7" rx="3.40909" transform="matrix(0.986213 0.165484 -0.164613 0.986358 144 73)" fill="#D9E0F5"/>
+<rect width="82" height="7" rx="3.40909" transform="matrix(0.986213 0.165484 -0.164613 0.986358 147 120)" fill="#D9E0F5"/>
+<path d="M0 348V182.775C0 170.886 8.52014 160.706 20.2231 158.613L204.438 125.658C212.38 124.237 219.909 121.072 226.48 116.391L248.583 100.646C255.359 95.8194 263.471 93.2255 271.79 93.2255L330.455 93.2255C344.011 93.2256 355 104.215 355 117.771V348H0Z" fill="url(#bm)"/>
+<rect opacity="0.7" x="278" y="181" width="60" height="89" rx="8" transform="rotate(20 278 181)" fill="#EFF0FE"/>
+<g opacity="0.7">
+<rect width="104" height="99" rx="8" transform="matrix(0.987775 -0.155885 0.156985 0.987601 117 174)" fill="#EFF0FE"/>
+<rect width="27" height="5" rx="2.38636" transform="matrix(0.987775 -0.155885 0.156985 0.987601 166 184)" fill="#D3D8F5"/>
+<rect width="41" height="12" rx="4.09091" transform="matrix(0.987775 -0.155885 0.156985 0.987601 138 217)" fill="#DDE1FA"/>
+</g>
+<rect width="96" height="102" rx="8" transform="matrix(0.984891 0.173176 -0.174122 0.984724 188 154)" fill="#EFF0FE"/>
+<rect width="22" height="5" rx="2.38636" transform="matrix(0.984891 0.173176 -0.174122 0.984724 199 170)" fill="#D3D8F5"/>
+<rect width="52" height="6.20075" rx="3.10037" transform="matrix(0.984891 0.173176 -0.174122 0.984724 196 187)" fill="#DDE1FA"/>
+<path d="M0 348V219.123C0 202.122 14.1126 188.519 31.1016 189.143L98.7089 191.627C104.314 191.833 109.854 192.902 115.133 194.797L222.228 233.237C225.892 234.552 229.661 235.551 233.496 236.223L321.151 251.58C340.722 255.009 355 272.006 355 291.876V348H0Z" fill="url(#by)"/>
+</g>
+<defs>
+<linearGradient id="bb" x1="177.5" y1="0" x2="177.5" y2="348" gradientUnits="userSpaceOnUse"><stop stop-color="#3659D0"/><stop offset="1" stop-color="#2F46A6"/></linearGradient>
+<linearGradient id="bm" x1="177.5" y1="72" x2="177.5" y2="348" gradientUnits="userSpaceOnUse"><stop stop-color="#7B89FB"/><stop offset="1" stop-color="#6A76EC"/></linearGradient>
+<linearGradient id="by" x1="177.5" y1="188" x2="177.5" y2="348" gradientUnits="userSpaceOnUse"><stop stop-color="#FED771"/><stop offset="1" stop-color="#FECA48"/></linearGradient>
+<clipPath id="bc"><rect width="355" height="348" rx="41" fill="white"/></clipPath>
+</defs>
+</svg>

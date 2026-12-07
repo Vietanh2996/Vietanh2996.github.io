@@ -14,6 +14,14 @@
   var bridge = sec && sec.querySelector('.eng-bridge');
   if (!bridge) return;
 
+  /* section scale (css/pages/engineer.css): window / 1728 like the stages, floor .75, 1 on phones */
+  function engK() {
+    var w = document.documentElement.clientWidth;
+    sec.style.setProperty('--eng-k', w <= 767 ? 1 : Math.max(.75, Math.min(1, w / 1728)).toFixed(4));
+  }
+  engK();
+  window.addEventListener('resize', engK);
+
   var HOLD = 1700, FLIP_AT = 320, LOGIC_AT = 650, STAGGER = 70;
   var DIR = 'assets/home/sticker/';
   var RIGHT = [   // creative
@@ -77,7 +85,7 @@
   function freshen() {
     if (fresh) return;
     fresh = true;
-    [].forEach.call(sec.querySelectorAll('.eng-st, .eng-brain img'), function (im) { im.parentNode.replaceChild(im.cloneNode(false), im); });
+    [].forEach.call(sec.querySelectorAll('.eng-st'), function (im) { im.parentNode.replaceChild(im.cloneNode(false), im); });
   }
   function play() {
     if (played) return;
@@ -106,17 +114,60 @@
     }
   }
 
-  /* Vapo overview dialog: the card button opens it; the close button, Esc (native) or a click on the backdrop closes it */
-  var dlg = document.getElementById('vapo-dialog'), opener = sec.querySelector('.eng-open');
-  if (dlg && opener && dlg.showModal) {
+  /* overview dialogs (Vapo here, the Design wireframe folders in the Work section): any button with aria-haspopup="dialog" opens the
+     <dialog class="eng-dialog"> named by its aria-controls; the close button, Esc (native) or a click on the backdrop closes it */
+  document.querySelectorAll('[aria-haspopup="dialog"][aria-controls]').forEach(function (opener) {
+    var dlg = document.getElementById(opener.getAttribute('aria-controls'));
+    if (!dlg || !dlg.showModal || !dlg.classList.contains('eng-dialog')) return;
     opener.addEventListener('click', function () { dlg.showModal(); });
+    if (dlg.__wired) return;
+    dlg.__wired = 1;
     dlg.querySelector('.eng-dialog-x').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) {   // a click outside the box lands on the <dialog> itself (the backdrop)
       if (e.target !== dlg) return;
       var r = dlg.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
     });
+  });
+
+  /* thin lock on the "coming soon" dialogs (GSM AI, VP-OTA AI): the body is AES-GCM ciphertext in form.eng-lock[data-lock]
+     ("iter.salt.iv.ct", base64, made by scripts/lock-dialogs.mjs). The password derives the key (PBKDF2-SHA256); a right one
+     decrypts and swaps the form for the text, and is kept for this tab (sessionStorage) so the other dialog opens straight away. */
+  var LOCK_KEY = 'eng-lock';
+  var unb64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  function openLock(form, pw) {
+    var p = form.dataset.lock.split('.'), enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(p[1]), iterations: +p[0], hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(p[2]) }, key, unb64(p[3]));
+    }).then(function (buf) {
+      var box = document.createElement('div'); box.className = 'eng-unlocked'; box.innerHTML = new TextDecoder().decode(buf);
+      if (window.I18N && I18N.adopt) I18N.adopt(box);
+      form.replaceWith.apply(form, [].slice.call(box.childNodes));
+      try { sessionStorage.setItem(LOCK_KEY, pw); } catch (e) {}
+      return true;
+    });
   }
+  document.querySelectorAll('form.eng-lock').forEach(function (form) {
+    if (!window.crypto || !crypto.subtle) { form.querySelector('.eng-lock-msg').textContent = 'Open this page over https to read it.'; return; }
+    var input = form.querySelector('.eng-lock-in'), err = form.querySelector('.eng-lock-err'), dlg = form.closest('dialog');
+    var ph = function () { input.placeholder = window.I18N ? I18N.t('lock.ph', 'Password') : 'Password'; };
+    ph(); document.addEventListener('langchange', ph);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      openLock(form, input.value).catch(function () {
+        err.hidden = false; input.select();
+        form.classList.remove('eng-lock--no'); void form.offsetWidth; form.classList.add('eng-lock--no');
+      });
+    });
+    input.addEventListener('input', function () { err.hidden = true; });
+    if (dlg) dlg.addEventListener('toggle', function () {   // opened: try the password from this tab, else focus the field
+      if (!dlg.open || !form.isConnected) return;
+      var saved; try { saved = sessionStorage.getItem(LOCK_KEY); } catch (e) {}
+      if (saved) openLock(form, saved).catch(function () { input.focus(); }); else input.focus();
+    });
+  });
 
   if (!('IntersectionObserver' in window)) { play(); return; }
   new IntersectionObserver(function (es) {

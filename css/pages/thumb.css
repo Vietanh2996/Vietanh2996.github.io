@@ -346,3 +346,10 @@ html.intro-on .cursor--pink:not(.he-fly):not(.he-free), html.intro-on .cursor--y
 .he-sel .he-h:nth-child(3) { left: 0; top: 100%; } .he-sel .he-h:nth-child(4) { left: 100%; top: 100%; }
 .he-name { position: absolute; left: 0; bottom: 100%; margin-bottom: calc(5 * var(--u)); transform-origin: 0 100%; scale: calc(1 / var(--stage-scale, 1)); white-space: nowrap; font: var(--type-figma-small-font); line-height: 14px; /* exception: 14px; Figma/Small is 16 */ letter-spacing: var(--type-figma-small-ls); color: #0D99FF; }
 .he-size { position: absolute; left: 50%; top: 100%; margin-top: calc(6 * var(--u)); translate: -50% 0; transform-origin: 50% 0; scale: calc(1 / var(--stage-scale, 1)); white-space: nowrap; padding: 2px 6px; border-radius: 4px; background: #0D99FF; color: #fff; font: var(--type-figma-small-font); letter-spacing: var(--type-figma-small-ls); }
+
+/* visitor chat (js/pages/visitor-chat.js, data-chat): the visitor's own green cursor gets a chat chip. Same box, scale (--k from .cursor)
+   and chip as the pink / Claude cursors; only the colour (the green arrow, cursor-green-native.svg) and wrapping of longer notes differ. */
+.cursor--you { --chip: #14AE5C; --chip-border: #0E8A48; --chip-ink: #fff;
+  scale: var(--k); transform-origin: 5.7px 5.8px; opacity: 0; transition: opacity .2s ease-out; }
+.cursor--you.is-on { opacity: 1; }
+.cursor--you .cursor-chip { justify-content: flex-start; width: max-content; max-width: 520px; white-space: normal; }

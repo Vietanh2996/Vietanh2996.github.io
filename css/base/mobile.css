@@ -133,10 +133,13 @@
   .stage-section.marquee { --stage-scale: tan(atan2(100vw, 820px)); }
 
   /* ---------- Work: the two folders stack in one column, each ~80% of the screen width ---------- */
-  .stage-section.work { --stage-scale: min(.64, tan(atan2(100vw - 64px, 315px))); }
-  .stage-section.work .work-fit { height: calc(780px * var(--stage-scale, 1)); }
+  .stage-section.work { --stage-scale: min(.8, tan(atan2(100vw - 64px, 315px))); }
+  .stage-section.work .work-fit { height: calc(1540px * var(--stage-scale, 1)); }
+  .stage-section.work .a-canvas { height: 1540px; }
   #work-card { left: 802.5px !important; top: 40px !important; }
   #work-card-b { left: 802.5px !important; top: 420px !important; }
+  .wf-card--green { left: 802.5px !important; top: 800px !important; }   /* wireframe folders, same 380 stage px rhythm */
+  .wf-card--by { left: 802.5px !important; top: 1180px !important; }
 
   /* ---------- Playground: the 1920 canvas (and its hidden spotlight windows) is wider than the screen here; clip it so the page never scrolls sideways.
      clip, not hidden: no scroll box, and the canvas can still rise above .dim-overlay ---------- */
@@ -176,7 +179,7 @@
   .tm-title { font-size: 24px; line-height: 32px; }
   .tm-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; padding: 40px 32px 36px; }
   .tm-meta div { gap: 8px; }
-  .tm-meta dt { font-size: 17px; }
+  .tm-meta dt { font-size: 22px; }   /* x ~.47 zoom (375) = 10.3px on screen (was 17 = 8px) */
   .tm-meta dd { font-size: 26px; line-height: 36px; }
   .tm-logos { width: 720px; margin-top: 56px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);

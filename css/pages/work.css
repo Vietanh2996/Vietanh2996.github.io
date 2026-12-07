@@ -50,7 +50,7 @@ img.w-part { display: block; max-width: none; }
 .w-p2 { border-radius: 14.3px; box-shadow: 0 0 0 2.7px #2e2e2e; }
 
 /* card B (Dynamic Engagement Content): brown folder label, SVG front, screenshot-style images (no bezel) */
-.work-comp--b .w-title { width: 304px; color: rgba(92, 61, 48, .75); }
+.work-comp--b .w-title { width: 328px; color: rgba(92, 61, 48, .75); }
 .work-comp--b .w-desc { width: 304px; color: rgba(92, 61, 48, .48); }
 .w-note--b { color: var(--text-secondary); }
 img.w-flap-img { pointer-events: none; }
@@ -67,4 +67,37 @@ img.w-flap-img { pointer-events: none; }
 
 /* Work section height: cards sit 180 stage px under the marquee glyphs and only ~180 above the section end (card bottom at 362), instead of the full 900px canvas.
    The canvas (900px) simply overhangs the section bottom; the spotlight geometry is unchanged. */
-.stage-section.work .work-fit { height: calc(542px * var(--stage-scale, 1)); }
+.stage-section.work .work-fit { height: calc(947px * var(--stage-scale, 1)); }   /* 2 x 2 grid: row 2 (wireframe folders) at top 458, +405 */
+
+/* ---------- item text, shared by all 4 cards (comp px of the 360x353 card) ----------
+   title = .w-title (Cal Sans 24/31), under it one mono row: company left, tag right (OneU "Revamp App", DEC "Feature design", VSF "Coming soon") */
+.w-meta { position: absolute; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0;
+  font: 500 15px/20px var(--font-mono); letter-spacing: .02em; color: rgba(255, 255, 255, .8); white-space: nowrap; }
+.w-tag { text-transform: uppercase; opacity: .75; }
+.work-comp--b .w-meta { color: rgba(92, 61, 48, .6); }
+
+/* ---------- WIREFRAME (07/12): Design folders for the 2 unreleased VSF products (GSM AI, VP-OTA AI) ----------
+   SVG folders drawn over _plan/refs/folder-style-green.png and folder-style-blue-yellow.png (assets/home/work/vsf/), in a 360x353 comp box
+   scaled .875 into the 315x309 slot, so the text uses the same comp px as OneU / DEC (meta top 307, title just above it).
+   No spotlight yet: a click opens the overview <dialog> (js/pages/engineer.js). */
+.wf-card { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left;
+  transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.wf-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.wf-in { position: absolute; left: 0; top: 0; width: 360px; height: 353px; transform: scale(.875); transform-origin: 0 0; pointer-events: none; }
+.wf-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wf-card .w-title { top: auto; width: auto; }   /* bottom-aligned on the meta row; spots from Figma 4105:47183 / 4104:18807 scaled to 360x353 */
+.wf-card--green .w-title { bottom: 48px; }
+.wf-card--green .w-meta { top: 307px; }
+.wf-card--by .w-title { bottom: 45px; }
+.wf-card--by .w-meta { top: 310px; }
+.wf-card--green .w-title, .wf-card--green .w-meta { left: 76px; right: 17px; }
+.wf-card--by .w-title, .wf-card--by .w-meta { left: 24px; right: 23px; }
+.wf-card--by .w-title { color: rgba(110, 70, 0, .78); }
+.wf-card--by .w-meta { color: rgba(110, 70, 0, .55); }
+/* coming soon: greyed out so it reads as not-ready (layers keep their light/dark steps), still a button that opens the description.
+   Hover / focus brings the full colour back as the "you can click this" hint. */
+.wf-art, .wf-card .w-title, .wf-card .w-meta { filter: grayscale(1); transition: filter .3s ease; }
+.wf-card:hover .wf-art, .wf-card:focus-visible .wf-art, .wf-card:hover .w-title, .wf-card:focus-visible .w-title,
+.wf-card:hover .w-meta, .wf-card:focus-visible .w-meta { filter: none; }
+.wf-in { opacity: .55; transition: opacity .3s ease; }
+.wf-card:hover .wf-in, .wf-card:focus-visible .wf-in { opacity: 1; }

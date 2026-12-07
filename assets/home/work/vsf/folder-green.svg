@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="353" viewBox="0 0 356 348" preserveAspectRatio="none" fill="none">
+<!-- GSM AI folder, exported from Figma "VA - Portfolio" 4105:47183 (356x348, text layers hidden) -->
+<path d="M0 66.2785C0 49.71 13.4315 36.2786 30 36.2786H169.247C173.545 36.2786 177.671 34.5876 180.732 31.571L207.2 5.49211C210.772 1.97278 215.585 0 220.599 0H331.455C345.011 0 356 10.9894 356 24.5455V323.455C356 337.011 345.011 348 331.455 348H24.5454C10.9894 348 0 337.011 0 323.455V66.2785Z" fill="url(#gb)"/>
+<rect opacity="0.7" x="20" y="119" width="296" height="212" rx="4" fill="#EEF5E2"/>
+<rect opacity="0.7" x="33" y="98" width="296" height="212" rx="4" fill="#EEF5E2"/>
+<rect x="63.3721" y="66" width="296" height="212" rx="4" transform="rotate(8.51003 63.3721 66)" fill="#EEF5E2"/>
+<path d="M58.5133 114C58.5133 105.163 65.6768 98 74.5133 98H356V322C356 336.359 344.359 348 330 348H58.5133H40C50.2489 347.917 58.5133 339.585 58.5133 329.336V114Z" fill="url(#gf)"/>
+<defs>
+<linearGradient id="gb" x1="178" y1="0" x2="178" y2="348" gradientUnits="userSpaceOnUse"><stop stop-color="#37AA0A"/><stop offset="1" stop-color="#1F7F1C"/></linearGradient>
+<linearGradient id="gf" x1="207.256" y1="98.0088" x2="207.256" y2="348.009" gradientUnits="userSpaceOnUse"><stop stop-color="#036330"/><stop offset="0.55" stop-color="#0A582F"/><stop offset="1" stop-color="#17462D"/></linearGradient>
+</defs>
+</svg>

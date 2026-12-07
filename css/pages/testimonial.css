@@ -14,7 +14,7 @@
    It pauses while the mouse is on the card, while dragging and while the deck is off screen.
    Card = glass frame like the Throwbacks window (.pg-win: white 20% + blur + thin white edge) with a white panel inside (::before). */
 @property --prog { syntax: "<number>"; inherits: true; initial-value: 0; }
-.stage-section.testimonial { position: relative; margin: 0; isolation: isolate; }   /* card z-indexes (6–11) stay inside: the fixed chrome is z 3 (check: scripts/check-chrome-z.js) */
+.stage-section.testimonial { position: relative; margin: 0; isolation: isolate; overflow-x: clip; }   /* card z-indexes (6–11) stay inside: the fixed chrome is z 3 (check: scripts/check-chrome-z.js) */
 .tm-fit { padding: calc(80px * var(--stage-scale, 1)) 0; }
 .tm-panel { --tm-peek: 24px; zoom: var(--stage-scale, 1); position: relative; width: 1215px; margin: 0 auto;
   color: var(--object-primary); }
@@ -106,7 +106,7 @@ html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .0
 .tm-co:hover, .tm-co:focus-visible { text-decoration-color: currentColor; }
 .tm-ini { display: grid; place-items: center; width: 100%; height: 100%; color: var(--object-tertiary); }   /* no photo yet: initials */
 .tm-title { color: var(--object-secondary); line-height: 20px; }   /* Figma Body/M 16/20; --b2-lh is 1.4 site-wide (pending chú's call) */
-.tm-quote { margin: 24px 0 0; max-width: 799px; }                                  /* .t-b1 */
+.tm-quote { margin: 24px 0 0; max-width: 799px; line-height: 28px; }   /* .t-b1, but 18/28: the quotes run 3-4 lines and read cramped at 1.33 */
 
 /* right: relationship / company / worked together, stacked at the bottom */
 .tm-meta { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; margin: 0; padding: 40px 0; }
@@ -130,13 +130,14 @@ html[data-theme="dark"] .tm-slide.is-active { background: rgba(255, 255, 255, .0
   -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;   /* the image itself is set inline on each logo */
 }
-/* cursor chat on the visitor's own cursor (the OS green arrow, 25px, hotspot 5 4 = the 56px cursor box at .7). Lives in #cursor-layer. */
-.tm-chat { --k: .7; scale: var(--k); transform-origin: 5.7px 5.8px; opacity: 0; transition: opacity .15s ease-out; }
-.tm-chat.is-on { opacity: 1; }
-.tm-chat .cursor-chip { --chip: #14AE5C; --chip-border: #0E8A48; --chip-ink: #fff; }   /* the green of the visitor's arrow (cursor-green-native.svg) */
+/* cursor chat on the names / companies: .cursor--you in css/pages/thumb.css (js/pages/visitor-chat.js) */
 @keyframes tm-logos { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .tm-slide { transition: opacity .2s ease-out; }
   .tm-slide.is-hint { animation: none; }
   .tm-logo-track { animation: none; }
 }
+
+/* small desktops / tablets: the panel is zoomed to ~.64-.75, which put the mono labels (11px) at 7px on screen.
+   Keep them at >= 10.5px on screen (divide the zoom back out); 1440+ keeps the Figma 11px. */
+@media (min-width: 768px) { .tm-panel { --label-size: max(11px, calc(10.5px / var(--stage-scale, 1))); } }

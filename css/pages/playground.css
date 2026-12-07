@@ -3,7 +3,7 @@
    Click: shared spotlight engine (js/pages/spotlight.js) - the page blurs (body.is-spotlight .dim-overlay) and the project's
    best scenes fly out of the card as small browser windows (js/pages/playground.js).
    Stage 1920 wide, scales to width via fit-stage (cap .9). */
-.stage-section.playground { position: relative; margin: 0; padding: calc(80px * var(--stage-scale, 1)) 0; }   /* no z-index: the canvas must be able to rise above .dim-overlay (z 1) */
+.stage-section.playground { position: relative; margin: 0; overflow-x: clip; padding: calc(80px * var(--stage-scale, 1)) 0; }   /* no z-index: the canvas must be able to rise above .dim-overlay (z 1) */
 .pg-fit { position: relative; width: 100%; height: calc(var(--pg-h, 700px) * var(--stage-scale, 1)); }
 .pg-canvas {
   position: absolute; top: 0; left: calc(50% - 960px * var(--stage-scale, 1));
@@ -17,7 +17,7 @@
 
 .pg-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 120px; }   /* was 64: more air above the tilted grid */
 .pg-title { margin: 0; font: var(--type-heading-title-xxl-font); letter-spacing: var(--type-heading-title-xxl-ls);
-  font-size: calc(64px / var(--stage-scale, 1)); line-height: calc(72px / var(--stage-scale, 1)); }   /* Cal Sans, same on-screen size as the Engineering lead line (.eng-title): the canvas is scaled by --stage-scale, so divide it back out */
+  font-size: calc(var(--home-title-size, 64px) / var(--stage-scale, 1)); line-height: 1.125; }   /* Cal Sans, same on-screen size as the Engineering lead line (.eng-title, --home-title-size in engineer.css): the canvas is scaled by --stage-scale, so divide it back out */
 .pg-note { margin: 6px 0 0; font: var(--type-body-l-font); color: var(--text-muted); }
 .pg-sub { margin: 4px 0 0; font: var(--type-note-handwritten-font); color: var(--text-muted); white-space: nowrap; }
 

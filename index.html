@@ -28,17 +28,17 @@
 <link rel="stylesheet" href="css/base/tokens.css?v=1">
 <link rel="stylesheet" href="css/base/type.css?v=lh24">
 <link rel="stylesheet" href="css/pages/spotlight.css">
-<link rel="stylesheet" href="css/pages/thumb.css?v=5">
+<link rel="stylesheet" href="css/pages/thumb.css?v=7">
 <link rel="stylesheet" href="css/pages/about.css?v=3">
-<link rel="stylesheet" href="css/pages/work.css">
-<link rel="stylesheet" href="css/pages/engineer.css?v=15">
+<link rel="stylesheet" href="css/pages/work.css?v=10">
+<link rel="stylesheet" href="css/pages/engineer.css?v=25">
 <link rel="stylesheet" href="css/pages/marquee.css">
 <link rel="stylesheet" href="css/pages/experience.css?v=5">
-<link rel="stylesheet" href="css/pages/playground.css?v=6">
-<link rel="stylesheet" href="css/pages/testimonial.css?v=28">
+<link rel="stylesheet" href="css/pages/playground.css?v=8">
+<link rel="stylesheet" href="css/pages/testimonial.css?v=32">
 <link rel="stylesheet" href="css/base/theme.css?v=3">
 <link rel="stylesheet" href="css/base/pref-combo.css">
-<link rel="stylesheet" href="css/base/mobile.css?v=30">
+<link rel="stylesheet" href="css/base/mobile.css?v=35">
 </head>
 <body>
 <div class="dim-overlay" aria-hidden="true"></div>
@@ -249,38 +249,111 @@
     <div class="a-canvas work-stage" id="work-stage">
       <a class="work-card" id="work-card" role="link" tabindex="0" data-href="work/oneu.html" style="left:585px;top:53px" aria-label="OneU: The New Journey, from VinID to OneU"></a>
       <a class="work-card" id="work-card-b" role="link" tabindex="0" data-href="work/dec.html" style="left:1020px;top:53px" aria-label="Dynamic Engagement Content: concept and UI design"></a>
+      <!-- WIREFRAME (07/12): 2 VSF products, not launched = no real screens. SVG folder (assets/home/work/vsf/) + text in comp px like OneU/DEC (work.css .wf-*), click opens the overview dialog below -->
+      <button data-chat="Just a brief for now. The details are still under NDA, so I’ll share them later." data-chat-key="chat.wf" class="work-card wf-card wf-card--green" type="button" style="left:585px;top:458px" aria-haspopup="dialog" aria-controls="gsm-dialog" aria-label="GSM AI: read the overview">
+        <span class="wf-in"><img class="wf-art" src="assets/home/work/vsf/folder-green.svg?v=2" alt="" width="360" height="353"><span class="w-title">GSM AI</span><span class="w-meta"><span class="w-co">GreenSM · VSF</span><span class="w-tag">Coming soon</span></span></span>
+      </button>
+      <button data-chat="Just a brief for now. The details are still under NDA, so I’ll share them later." data-chat-key="chat.wf" class="work-card wf-card wf-card--by" type="button" style="left:1020px;top:458px" aria-haspopup="dialog" aria-controls="vpota-dialog" aria-label="VP-OTA AI: read the overview">
+        <span class="wf-in"><img class="wf-art" src="assets/home/work/vsf/folder-blue-yellow.svg?v=2" alt="" width="360" height="353"><span class="w-title">VP-OTA AI</span><span class="w-meta"><span class="w-co">Vinpearl · VSF</span><span class="w-tag">Coming soon</span></span></span>
+      </button>
     </div>
     <div class="a-canvas work-sp" id="work-sp"></div>
   </div>
+  <!-- VSF overviews: public-safe summary from the product context, no screens, numbers or internal names -->
+  <dialog class="eng-dialog" id="gsm-dialog" aria-labelledby="gsm-title">
+    <button class="eng-dialog-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <p class="eng-kicker">03 · Product design · VinSmart Future</p>
+    <h2 class="eng-dialog-title" id="gsm-title">GSM AI</h2>
+    <!-- lock:gsm --><form class="eng-lock" data-lock="150000.tdImyFrVlIilF3N/XTZ82w==.ZYZurUFxCjbqicAS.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" autocomplete="off">
+      <p class="eng-lock-msg" data-i18n="lock.msg">Not launched yet, so the details are behind a password.</p>
+      <div class="eng-lock-row"><input class="eng-lock-in" type="password" aria-label="Password" placeholder="Password" required><button class="eng-lock-go" type="submit" data-i18n="lock.go">Unlock</button></div>
+      <p class="eng-lock-err" role="alert" hidden data-i18n="lock.err">Wrong password, try again.</p>
+    </form><!-- /lock:gsm -->
+</dialog>
+  <dialog class="eng-dialog" id="vpota-dialog" aria-labelledby="vpota-title">
+    <button class="eng-dialog-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <p class="eng-kicker">04 · Product design · VinSmart Future</p>
+    <h2 class="eng-dialog-title" id="vpota-title">VP-OTA AI</h2>
+    <!-- lock:vpota --><form class="eng-lock" data-lock="150000.6iBThgk8IdUisMlfev88uQ==.K7r+IwMXA5BvKwYy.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" autocomplete="off">
+      <p class="eng-lock-msg" data-i18n="lock.msg">Not launched yet, so the details are behind a password.</p>
+      <div class="eng-lock-row"><input class="eng-lock-in" type="password" aria-label="Password" placeholder="Password" required><button class="eng-lock-go" type="submit" data-i18n="lock.go">Unlock</button></div>
+      <p class="eng-lock-err" role="alert" hidden data-i18n="lock.err">Wrong password, try again.</p>
+    </form><!-- /lock:vpota -->
+  </dialog>
 </section>
 
 <section class="stage-section eng" data-section-name="Engineering" id="engineering" aria-label="Engineering work">
   <div class="eng-bridge">
-    <div class="eng-brain" aria-hidden="true"><img src="assets/home/sticker/brain.svg?v=3" alt="" width="168" height="177" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="eng-brain" aria-hidden="true"><div class="eng-flip"><svg class="eng-face eng-face--l" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="bl-s" x="0" y="0" width="200" height="212" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#000" flood-opacity=".1"/></filter><clipPath id="bl-c"><path d="M35.2998 117.7C14.3198 107.5 13.6998 77.4402 36.7398 65.3802C38.4598 39.1402 67.2998 24.5602 88.0998 32.7802C102.46 13.4602 136.68 14.4802 148.22 31.5402C172.12 29.4402 190.34 53.9602 182.46 78.7402C196.16 97.6202 185.94 118.58 166.02 120.32C157.1 133.14 139.18 134.72 126.52 127.8C111.64 141.14 87.7198 143.24 74.7198 132.32C57.4798 141.86 36.8598 135.64 35.2998 117.7Z"/></clipPath></defs>
+<g filter="url(#bl-s)"><g class="eb-w"><path d="M119.193 8.51782C107.294 8.5456 94.3456 12.445 84.8672 21.4182C73.0226 18.9506 60.433 21.5146 50.1934 27.5383C39.123 34.0509 30.0615 45.049 27.4307 59.3293C3.97379 75.4374 3.49097 109.013 26.2812 124.05C28.9947 134.372 36.5609 141.539 45.8496 144.763C54.5109 147.769 64.4731 147.367 73.7617 143.778C81.9097 148.41 91.5858 149.925 100.785 149.12C101.999 149.014 103.217 148.865 104.435 148.677L107.485 159.595L107.517 159.704C108.9 164.446 111.643 169.421 116.894 172.304C122.149 175.189 127.82 174.828 132.563 173.441L132.797 173.372L133.027 173.292C137.692 171.678 142.051 168.454 144.189 163.053C144.576 162.075 144.864 161.09 145.067 160.105C146.508 160.11 147.961 160.051 149.419 159.922C158.336 159.136 166.627 155.903 172.781 150.796C178.898 145.721 183.638 138.039 182.844 128.895L182.842 128.875C182.737 127.698 182.545 126.56 182.277 125.463C188.431 121.854 193.24 116.46 196.045 109.879C200.364 99.7476 199.511 87.88 193.242 77.011C198.99 49.732 180.293 22.4929 152.863 21.4407C144.239 12.446 131.214 8.48986 119.193 8.51782Z" fill="#fff"/><path d="M108.354 125.563L117.114 156.903C119.02 163.436 123.234 165.749 129.754 163.843C134.954 162.043 136.6 157.883 134.694 151.363L130.094 121.643L108.354 125.563Z" fill="#1446C9"/><path d="M172.882 129.76C173.742 139.66 162.842 148.7 148.542 149.96C134.242 151.22 121.942 144.2 121.062 134.3C120.202 124.4 131.102 115.34 145.402 114.1C159.702 112.84 172.002 119.86 172.882 129.76Z" fill="#1446C9"/><path d="M126.879 131.78C138.299 124.76 154.239 123.36 168.719 128.12" fill="none" stroke="#BFD3FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/><path d="M131.722 141.4C141.342 136.54 155.282 135.32 165.602 138.42" fill="none" stroke="#BFD3FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/><path d="M35.2998 117.7C14.3198 107.5 13.6998 77.4402 36.7398 65.3802C38.4598 39.1402 67.2998 24.5602 88.0998 32.7802C102.46 13.4602 136.68 14.4802 148.22 31.5402C172.12 29.4402 190.34 53.9602 182.46 78.7402C196.16 97.6202 185.94 118.58 166.02 120.32C157.1 133.14 139.18 134.72 126.52 127.8C111.64 141.14 87.7198 143.24 74.7198 132.32C57.4798 141.86 36.8598 135.64 35.2998 117.7Z" fill="#2F6BFF"/>
+<g clip-path="url(#bl-c)"><g class="eb-code"><text x="108.8" y="32.9"><tspan fill="#56b6c2">;</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">=</tspan></text><text x="56.7" y="47.7"><tspan fill="#98c379">'ui'</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">if</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">return</tspan></text><text x="53" y="62.5"><tspan fill="#56b6c2">[]</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">fn</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">0</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">run()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">01</tspan></text><text x="41.8" y="77.3"><tspan fill="#56b6c2">&lt;/&gt;</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">ux</tspan><tspan fill="#abb2bf">&#160;//&#160;</tspan><tspan fill="#d19a66">0x1</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">0</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">{}</tspan></text><text x="27" y="92.1"><tspan fill="#d19a66">101</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#98c379">"ai"</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">run()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">=&gt;</tspan></text><text x="38.1" y="106.9"><tspan fill="#61afef">map</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">const</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#98c379">'ui'</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">101</tspan></text><text x="41.8" y="121.7"><tspan fill="#56b6c2">{}</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">;</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">[]</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">1</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">ux</tspan></text><g transform="translate(0 103.60000000000001)"><text x="108.8" y="32.9"><tspan fill="#56b6c2">;</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">=</tspan></text><text x="56.7" y="47.7"><tspan fill="#98c379">'ui'</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">if</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">return</tspan></text><text x="53" y="62.5"><tspan fill="#56b6c2">[]</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">fn</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">0</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">run()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">01</tspan></text><text x="41.8" y="77.3"><tspan fill="#56b6c2">&lt;/&gt;</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">ux</tspan><tspan fill="#abb2bf">&#160;//&#160;</tspan><tspan fill="#d19a66">0x1</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">0</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">{}</tspan></text><text x="27" y="92.1"><tspan fill="#d19a66">101</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#98c379">"ai"</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">run()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">=&gt;</tspan></text><text x="38.1" y="106.9"><tspan fill="#61afef">map</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#c678dd">const</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#98c379">'ui'</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">101</tspan></text><text x="41.8" y="121.7"><tspan fill="#56b6c2">{}</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">()</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">;</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#56b6c2">[]</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#d19a66">1</tspan><tspan fill="#abb2bf">&#160;</tspan><tspan fill="#61afef">ux</tspan></text></g></g></g>
+<g opacity=".3"><path d="M43.6978 98.9C50.4378 84.26 68.5378 84.68 69.7578 98.62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/><path d="M86.0028 62.068C92.9228 49.428 111.203 51.828 110.603 67.948" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.201 44.2802C126.481 35.4402 142.941 40.0202 142.161 54.1602" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/><path d="M86.1177 89.1348C91.1352 73.81 113.484 73.2759 116.722 88.9462C123.055 99.906 140.691 96.2572 141.775 81.7337" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M154.002 68C168.122 68.76 173.322 82.36 164.062 91.2" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.0006 121.66C75.2406 112.28 96.2206 122.5 111.461 113.14C122.881 106.12 135.361 111.04 147.141 108" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.06 73.6955C44.46 55.2355 61.7 45.6955 76 48.4755" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/></g></g></g></svg>
+<svg class="eng-face eng-face--r" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="br-s" x="0" y="0" width="200" height="212" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#000" flood-opacity=".1"/></filter><clipPath id="br-c"><path d="M35.2998 117.7C14.3198 107.5 13.6998 77.4402 36.7398 65.3802C38.4598 39.1402 67.2998 24.5602 88.0998 32.7802C102.46 13.4602 136.68 14.4802 148.22 31.5402C172.12 29.4402 190.34 53.9602 182.46 78.7402C196.16 97.6202 185.94 118.58 166.02 120.32C157.1 133.14 139.18 134.72 126.52 127.8C111.64 141.14 87.7198 143.24 74.7198 132.32C57.4798 141.86 36.8598 135.64 35.2998 117.7Z" transform="matrix(-1 0 0 1 200 0)"/></clipPath>
+<filter id="br-b" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<g filter="url(#br-s)"><g class="eb-w"><g transform="matrix(-1 0 0 1 200 0)"><path d="M119.193 8.51782C107.294 8.5456 94.3456 12.445 84.8672 21.4182C73.0226 18.9506 60.433 21.5146 50.1934 27.5383C39.123 34.0509 30.0615 45.049 27.4307 59.3293C3.97379 75.4374 3.49097 109.013 26.2812 124.05C28.9947 134.372 36.5609 141.539 45.8496 144.763C54.5109 147.769 64.4731 147.367 73.7617 143.778C81.9097 148.41 91.5858 149.925 100.785 149.12C101.999 149.014 103.217 148.865 104.435 148.677L107.485 159.595L107.517 159.704C108.9 164.446 111.643 169.421 116.894 172.304C122.149 175.189 127.82 174.828 132.563 173.441L132.797 173.372L133.027 173.292C137.692 171.678 142.051 168.454 144.189 163.053C144.576 162.075 144.864 161.09 145.067 160.105C146.508 160.11 147.961 160.051 149.419 159.922C158.336 159.136 166.627 155.903 172.781 150.796C178.898 145.721 183.638 138.039 182.844 128.895L182.842 128.875C182.737 127.698 182.545 126.56 182.277 125.463C188.431 121.854 193.24 116.46 196.045 109.879C200.364 99.7476 199.511 87.88 193.242 77.011C198.99 49.732 180.293 22.4929 152.863 21.4407C144.239 12.446 131.214 8.48986 119.193 8.51782Z" fill="#fff"/><path d="M108.354 125.563L117.114 156.903C119.02 163.436 123.234 165.749 129.754 163.843C134.954 162.043 136.6 157.883 134.694 151.363L130.094 121.643L108.354 125.563Z" fill="#D1009B"/><path d="M172.882 129.76C173.742 139.66 162.842 148.7 148.542 149.96C134.242 151.22 121.942 144.2 121.062 134.3C120.202 124.4 131.102 115.34 145.402 114.1C159.702 112.84 172.002 119.86 172.882 129.76Z" fill="#D1009B"/><path d="M126.879 131.78C138.299 124.76 154.239 123.36 168.719 128.12" fill="none" stroke="#FFE0FC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/><path d="M131.722 141.4C141.342 136.54 155.282 135.32 165.602 138.42" fill="none" stroke="#FFE0FC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/><path d="M35.2998 117.7C14.3198 107.5 13.6998 77.4402 36.7398 65.3802C38.4598 39.1402 67.2998 24.5602 88.0998 32.7802C102.46 13.4602 136.68 14.4802 148.22 31.5402C172.12 29.4402 190.34 53.9602 182.46 78.7402C196.16 97.6202 185.94 118.58 166.02 120.32C157.1 133.14 139.18 134.72 126.52 127.8C111.64 141.14 87.7198 143.24 74.7198 132.32C57.4798 141.86 36.8598 135.64 35.2998 117.7Z" fill="#FF24BD"/></g>
+<g clip-path="url(#br-c)"><g filter="url(#br-b)"><ellipse class="eb-blob eb-blob--1" cx="56.27" cy="63.52" rx="36" ry="30" fill="#FF8A3D" fill-opacity=".65"/><ellipse class="eb-blob eb-blob--2" cx="131.27" cy="53.52" rx="36" ry="30" fill="#8B5CF6" fill-opacity=".65"/><ellipse class="eb-blob eb-blob--3" cx="88.77" cy="95.52" rx="32" ry="26" fill="#FFD23F" fill-opacity=".65"/><ellipse class="eb-blob eb-blob--4" cx="152.27" cy="95.52" rx="30" ry="26" fill="#22D3EE" fill-opacity=".65"/><ellipse class="eb-blob eb-blob--5" cx="39.27" cy="118.52" rx="28" ry="24" fill="#FF4D6D" fill-opacity=".65"/></g></g>
+<g transform="matrix(-1 0 0 1 200 0)"><path d="M43.6978 98.9C50.4378 84.26 68.5378 84.68 69.7578 98.62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/><path d="M86.0028 62.068C92.9228 49.428 111.203 51.828 110.603 67.948" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.201 44.2802C126.481 35.4402 142.941 40.0202 142.161 54.1602" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/><path d="M86.1177 89.1348C91.1352 73.81 113.484 73.2759 116.722 88.9462C123.055 99.906 140.691 96.2572 141.775 81.7337" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M154.002 68C168.122 68.76 173.322 82.36 164.062 91.2" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.0006 121.66C75.2406 112.28 96.2206 122.5 111.461 113.14C122.881 106.12 135.361 111.04 147.141 108" fill="none" stroke="#FFE0FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.06 73.6955C44.46 55.2355 61.7 45.6955 76 48.4755" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/></g></g></g></svg></div></div>
     <p class="eng-half"><span class="is-r">Right brain · Design</span><span class="is-l">Left brain · Engineering</span></p>
     <h2 class="eng-title">Designed it. Now I build it.</h2>
     <p class="eng-sub">Same brain, the other half.</p>
   </div>
   <div class="eng-grid">
-    <article class="eng-card eng-card--open">
+    <article class="eng-card eng-card--open" data-chat="Just a brief for now. The details are still under NDA, so I’ll share them later." data-chat-key="chat.wf">
       <div class="eng-media" aria-hidden="true"><span class="eng-stamp">Coming soon</span></div>
       <p class="eng-kicker">01 · Platform</p>
       <h3 class="eng-name">Vapo</h3>
       <p data-i18n="eng.a.desc" class="eng-desc">AI platform for product teams. PO, BA, PM, designers and devs work with AI agents on one platform, from research to code.</p>
       <button data-i18n="eng.a.open" class="eng-open" type="button" aria-haspopup="dialog" aria-controls="vapo-dialog">Read the overview</button>
     </article>
-    <article class="eng-card">
+    <article class="eng-card eng-card--open" data-chat="Just a brief for now. The details are still under NDA, so I’ll share them later." data-chat-key="chat.wf">
       <div class="eng-media" aria-hidden="true"><span class="eng-stamp">Coming soon</span></div>
-      <p class="eng-kicker">02 · Vibecode</p>
-      <h3 class="eng-name">Vibecoded tools</h3>
+      <p class="eng-kicker">02 · Design system</p>
+      <h3 class="eng-name">AI Design System</h3>
+      <p class="eng-desc" data-i18n="eng.c.desc">One design system for every brand’s AI chatbot, in three layers: Base › Recipes › Snowflake. Also the ground AI vibecodes product-quality prototypes on.</p>
+      <button data-i18n="eng.a.open" class="eng-open" type="button" aria-haspopup="dialog" aria-controls="aids-dialog">Read the overview</button>
+    </article>
+    <article class="eng-card" data-chat="I’m still tidying these tools up, they’ll be here soon." data-chat-key="chat.tools">
+      <div class="eng-media" aria-hidden="true"><span class="eng-stamp">Coming soon</span></div>
+      <p class="eng-kicker">03 · Tools</p>
+      <h3 class="eng-name">Personal toolkit</h3>
       <p data-i18n="eng.b.desc" class="eng-desc">A handful of fun little tools I built for myself to get more done and make everyday work easier.</p>
     </article>
   </div>
 
+  <!-- AI Design System overview: public-safe summary of the design-system structure docs, no internal paths or tickets -->
+  <dialog class="eng-dialog" id="aids-dialog" aria-labelledby="aids-title">
+    <button class="eng-dialog-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <p class="eng-kicker">02 · Design system</p>
+    <h2 class="eng-dialog-title" id="aids-title">AI Design System</h2>
+    <p class="eng-dialog-lead" data-i18n="aids.lead">One design system for every AI chatbot my division (AI Platform Center, VinSmart Future) builds, made from zero in code. It is also the ground for AI-led design: an agent vibecodes product-quality prototypes from a plain description, with the right components and tokens, ready for handoff.</p>
+
+    <h3 class="eng-dialog-h" data-i18n="aids.h1">The problem</h3>
+    <p data-i18n="aids.problem">Each brand wanted its own chatbot look, and each team started its own set of cards, headers and chat screens. Nothing matched, nothing was shared, and an agent asked to build a screen had no way to tell which piece was the right one.</p>
+
+    <h3 class="eng-dialog-h" data-i18n="aids.h2">Three layers</h3>
+    <ol class="eng-steps">
+      <li><b data-i18n="aids.s1b">Base</b><span data-i18n="aids.s1">Very basic components every brand shares: button, text field, chip, dialog, sheet, menu, calendar. Same structure and API everywhere.</span></li>
+      <li><b data-i18n="aids.s2b">Recipes</b><span data-i18n="aids.s2">What a brand makes of Base: components with roles and options picked for that brand, plus layout frames like cards.</span></li>
+      <li><b data-i18n="aids.s3b">Snowflake</b><span data-i18n="aids.s3">Components tied to one context, a hotel, a ticket, a ride, carrying real content and used on any screen that has it.</span></li>
+    </ol>
+    <p data-i18n="aids.after">On top sit templates, screens and flows. Imports go one way only, from the bottom up.</p>
+
+    <h3 class="eng-dialog-h" data-i18n="aids.h3">What makes it different</h3>
+    <ul class="eng-points">
+      <li data-i18n="aids.p1">Every brand is a token mode: switch the mode and the same component gets that brand’s colours, corners and fonts.</li>
+      <li data-i18n="aids.p2">A brand never gets a copy of a component. If it needs a different look: change a token, pick an existing option, or add a new option named for the look, never for the brand.</li>
+      <li data-i18n="aids.p3">One set of rules for every component: the same prop names, states and sizes, so there are fewer choices and every pick is predictable.</li>
+      <li data-i18n="aids.p4">Every component carries a short doc for people and agents alike: what it is, when to use it, when not to and what to use instead.</li>
+      <li data-i18n="aids.p5">Prototypes come out product quality: an agent builds them from real design-system code, so what designers show is what devs ship.</li>
+      <li data-i18n="aids.p6">Code is the source of truth. Designers check the running build, and handoffs are real design-system code.</li>
+    </ul>
+
+    <p class="eng-dialog-note"><b data-i18n="dlg.soon">Coming soon</b><span data-i18n="aids.note">The products it powers haven’t launched yet, so screens stay confidential for now. The full case study is on its way.</span></p>
+  </dialog>
   <!-- Vapo overview (opened from the card, js/pages/engineer.js). Internal product: overview only, the full case study waits. -->
   <dialog class="eng-dialog" id="vapo-dialog" aria-labelledby="vapo-title">
     <button class="eng-dialog-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
-    <p class="eng-kicker">01 · Platform</p>
+    <p class="eng-kicker">01 · Platform · Builder</p>
     <h2 class="eng-dialog-title" id="vapo-title">Vapo</h2>
     <p data-i18n="vapo.lead" class="eng-dialog-lead">An AI-native platform for the whole product team. PO, BA, PM, designers and devs go through the full product flow together with AI agents, from research to measurement, in one place.</p>
 
@@ -310,7 +383,7 @@
 </section>
 
 <section class="stage-section playground" data-section-name="Playground" aria-label="Throwbacks">
-  <div class="pg-fit" data-stage-w="1920" data-mobile-w="720">
+  <div class="pg-fit" data-stage-w="1920" data-tablet-w="1420" data-mobile-w="720">
     <div class="pg-canvas">
       <header class="pg-head"><div class="pg-hl"><h2 class="pg-title">Throwbacks</h2><p class="pg-sub">From the archive: older client work, kept for the memories.</p></div></header>
       <div class="pg-grid">
@@ -386,7 +459,7 @@
 </section>
 
 <section class="stage-section testimonial" data-section-name="Testimonial" aria-label="Testimonials">
-  <div class="tm-fit" data-stage-w="1920" data-mobile-w="720">
+  <div class="tm-fit" data-stage-w="1920" data-tablet-w="1215" data-mobile-w="720">
     <div class="tm-panel" aria-roledescription="carousel" tabindex="0">
       <div class="tm-slides">
       <!-- LinkedIn hrefs are placeholders until chú sends the real profiles. Quotes 2–5 = demo text from _plan/testimonial-templates.md; photos = square crops with the eyes on one line (same height, same eye distance) -->
@@ -421,10 +494,10 @@
       <article class="tm-slide">
         <div class="tm-body">
           <div class="tm-head">
-            <div class="tm-photo"><span class="tm-ini t-h5-ux" aria-hidden="true">HL</span></div>
+            <div class="tm-photo"><img src="assets/home/testimonial/hoang-le.jpg" alt="" loading="lazy" decoding="async"></div>
             <p class="tm-author"><a class="tm-name t-h5-ux" href="https://www.linkedin.com/in/hoangle0709/" target="_blank" rel="noopener" data-chat="Meet Hoang on LinkedIn">Hoang <span class="tm-nw">Le<svg class="tm-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><span class="tm-title t-b2">Product Design Expert · PVcomBank</span></p>
           </div>
-          <blockquote data-i18n="tm.q3" class="tm-quote t-b1">He doesn’t stop at the mockup. He works with engineers until it ships, honest when something hurts users and always the first to help.</blockquote>
+          <blockquote data-i18n="tm.q3" class="tm-quote t-b1">Viet Anh goes beyond polished visuals. He designs complete, end-to-end solutions that create real value for users. His deep understanding of AI also sets him apart, boosting efficiency not just for the design team, but for the entire organization.</blockquote>
         </div>
         <dl class="tm-meta">
           <div><dt data-i18n="tm.rel" class="t-label-mono">Relationship</dt><dd data-i18n="tm.r.mate" class="t-b1">Teammate</dd></div>
@@ -436,7 +509,7 @@
         <div class="tm-body">
           <div class="tm-head">
             <div class="tm-photo"><img src="assets/home/testimonial/hoang-trong-van.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="tm-author"><span class="tm-name t-h5-ux">Hoang Trong <span class="tm-nw">Van</span></span><span class="tm-title t-b2">Product Owner Expert · VinSmart Future</span></p>
+            <p class="tm-author"><a class="tm-name t-h5-ux" href="https://www.linkedin.com/in/vanhoangtrong/" target="_blank" rel="noopener" data-chat="Meet Van on LinkedIn">Hoang Trong <span class="tm-nw">Van<svg class="tm-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><span class="tm-title t-b2">Product Owner Expert · VinSmart Future</span></p>
           </div>
           <blockquote data-i18n="tm.q4" class="tm-quote t-b1">Viet Anh can cover more than one seat. At VSF, he pitched product ideas, walked stakeholders through the flows and talked front-end solutions with our devs, so we moved without waiting on anyone.</blockquote>
         </div>
@@ -476,19 +549,20 @@
   <div class="cursor cursor--pink"><img class="cursor-arrow" src="assets/home/thumb/cursor-pink.svg" alt=""><span class="cursor-chip">Việt Anh</span></div>
   <div class="cursor cursor--yellow"><img class="cursor-arrow" src="assets/home/thumb/cursor-claude.svg" alt=""><span class="cursor-chip">Claude-chan</span></div>
 </div>
-<script src="js/pages/lang.js?v=16"></script>
-<script src="js/pages/fit-stage.js?v=2"></script>
+<script src="js/pages/lang.js?v=26"></script>
+<script src="js/pages/fit-stage.js?v=5"></script>
 <script src="js/pages/thumb.js?v=2"></script>
 <script src="js/pages/img-enter.js?v=2"></script>
 <script src="js/pages/intro.js?v=2"></script>
-<script src="js/pages/spotlight.js"></script>
+<script src="js/pages/spotlight.js?v=2"></script>
 <script src="js/pages/about.js?v=6"></script>
-<script src="js/pages/work.js?v=3"></script>
-<script src="js/pages/engineer.js?v=10"></script>
+<script src="js/pages/work.js?v=10"></script>
+<script src="js/pages/engineer.js?v=15"></script>
 <script src="js/pages/marquee.js"></script>
 <script src="js/pages/experience.js?v=7"></script>
 <script src="js/pages/playground.js"></script>
-<script src="js/pages/testimonial.js?v=11"></script>
+<script src="js/pages/testimonial.js?v=12"></script>
+<script src="js/pages/visitor-chat.js?v=7"></script>
 <script src="js/pages/scroll-fx.js"></script>
 <script src="js/pages/section-indicator.js"></script>
 <script src="js/pages/theme.js"></script>

@@ -5,7 +5,7 @@
    Each time the deck comes into view: the top card nudges twice (.is-hint) to show it can be swiped.
    Progress: one .tm-seg button per card under the deck (.tm-segs); click = go to that card. Autoplay: the current segment
    fills in 8s (CSS), its animationend = next card. .is-auto / .is-run on the panel (run = on screen). No autoplay with reduced motion.
-   Name / company links: a cursor chat with their data-chat text follows the mouse while hovering them. */
+   Name / company links: their data-chat text is typed in a chat on the visitor cursor (js/pages/visitor-chat.js). */
 (function () {
   'use strict';
   var root = document.querySelector('.testimonial');
@@ -119,31 +119,7 @@
     }, { threshold: [0, .6] }).observe(deck);
   }
 
-  /* cursor chat: hovering a link with data-chat (name -> LinkedIn, company -> site) shows that text in a chat bubble on the
-     visitor's cursor, following it. Mouse only; hidden while dragging. */
-  var layer = document.getElementById('cursor-layer');
-  if (layer && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var chat = document.createElement('div');
-    chat.className = 'cursor tm-chat'; chat.setAttribute('aria-hidden', 'true');
-    chat.innerHTML = '<span class="cursor-chip is-chat"></span>';
-    layer.appendChild(chat);
-    var chip = chat.firstChild, chatOn = null;
-    function moveChat(e) { chat.style.translate = (e.clientX - 5.7) + 'px ' + (e.clientY - 5.8) + 'px'; }
-    root.addEventListener('pointerover', function (e) {
-      var a = e.target.closest('[data-chat]');
-      if (!a || a === chatOn || drag) return;
-      chatOn = a; chip.textContent = a.dataset.chat; moveChat(e); chat.classList.add('is-on');
-    });
-    root.addEventListener('pointerout', function (e) {
-      if (!chatOn || chatOn.contains(e.relatedTarget)) return;
-      chatOn = null; chat.classList.remove('is-on');
-    });
-    root.addEventListener('pointermove', function (e) {
-      if (!chatOn) return;
-      if (drag && drag.on) { chatOn = null; chat.classList.remove('is-on'); return; }
-      moveChat(e);
-    });
-  }
+  /* cursor chat on the names / companies: data-chat, handled by js/pages/visitor-chat.js */
 
   /* progress segments + autoplay */
   var segs = [];

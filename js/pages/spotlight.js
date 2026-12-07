@@ -245,9 +245,12 @@
   //  - OPEN zone: source + padding (small) -> opens (and takes over from another open instance).
   //  - KEEP zone: whole open composition + generous padding (large) -> stays open while inside.
   // KEEP contains OPEN, so close can never immediately retrigger open.
+  // a modal <dialog> is open (e.g. the GSM / VP-OTA overview): the page under it is inert, so no hover there and close what is open
+  function modalOpen() { return !!document.querySelector('dialog[open]'); }
   function evaluateAll() {
     if (lastX === null) return;
     var i, inst, hit = null;
+    if (modalOpen()) { instances.forEach(function (inst) { inst.pointerInside = false; if (inst.isOpen && !inst.cfg.clickOnly) inst.close(); }); return; }
     if (active && active.cfg.clickOnly) { active.updatePar(); return; }   // a clicked-open overlay ignores hover until the closing click
     for (i = 0; i < instances.length; i++) {
       inst = instances[i];
