@@ -128,7 +128,7 @@
       'tm.q1': 'Việt Anh nhận những bài toán còn lộn xộn, chưa thành hình rồi biến chúng thành những luồng rõ ràng để cả đội cùng bám theo. Việt Anh ngồi cùng kỹ sư, dám phản biện khi scope làm khổ người dùng, và ship những thứ thực sự kéo được số. Có dịp là tôi muốn làm cùng Việt Anh lần nữa ngay.',
       'tm.q2': 'Việt Anh nhìn ra cả hệ thống trước khi vẽ bất kỳ màn hình nào. Ở One Mount, Việt Anh dựng design system cho đợt làm mới OneU, và cả đội thôi đoán mò, bắt tay vào làm.',
       'tm.q3': 'Việt Anh không dừng ở những màn hình đẹp, mà thiết kế giải pháp trọn vẹn từ đầu đến cuối, mang lại giá trị thật cho người dùng. Hiểu biết sâu về AI cũng là điểm làm Việt Anh khác biệt, giúp tăng hiệu suất không chỉ cho đội thiết kế mà cho cả tổ chức.',
-      'tm.q4': 'Việt Anh gánh được nhiều hơn một vai. Ở VSF, Việt Anh pitch ý tưởng sản phẩm, dẫn stakeholder đi qua từng luồng và bàn giải pháp front-end với dev, nên cả nhóm cứ thế chạy mà không phải chờ ai.',
+      'tm.q4': 'Việt Anh mang đến chiều sâu về chiến lược sản phẩm hiếm thấy ở một người dẫn dắt thiết kế. Ở VinSmart Future, Việt Anh định hình tầm nhìn sản phẩm từ sớm, kéo stakeholder về cùng những hành trình người dùng rõ ràng, và làm sát với đội kỹ thuật về tính khả thi, biến những ý tưởng còn mơ hồ thành sản phẩm ra mắt được rất nhanh.',
       'tm.q5a': 'Điều nổi bật nhất ở Việt Anh là tính thực tế: không học chỉ để biết, mà biết cách biến kiến thức thành ứng dụng thực tế và mang lại giá trị ngay cho công việc.',
       'tm.more': 'Xem thêm',
       'tm.less': 'Thu gọn',
