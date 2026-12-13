@@ -87,7 +87,11 @@
     var pad = parseFloat(cs.getPropertyValue('--cur-pad')) || 0, vw = layerW() - pad;   // phones: mobile.css shrinks --vw by the chip and clamps --rx
     return { x: Math.min(vw / 2 + (parseFloat(cs.getPropertyValue('--tx')) - 960) * S, pad ? vw - 6.3 : Infinity), y: layerH() / 2 + (parseFloat(cs.getPropertyValue('--ty')) - 540) * S };
   }
+  function onScreen(x, y) { return x >= 8 && y >= 8 && x <= layerW() - 8 && y <= layerH() - 8; }
+  var startY = 0;
   function putCursor(c, x, y, rot) {
+    if (onScreen(x, y)) c.__lastOn = { x: x, y: y };   // last spot the visitor could see it: the fly home starts here if the hero is scrolled away
+    else if (!c.__homing && c.__lastOn && Math.abs(window.scrollY - startY) > 4) { c.__bail = true; return; }   // the visitor scrolled and this would carry it off the screen: let go instead (tick)
     c.style.translate = (x - HX).toFixed(2) + 'px ' + (y - HY).toFixed(2) + 'px';
     c.style.rotate = rot ? rot.toFixed(2) + 'deg' : '';
   }
@@ -167,7 +171,7 @@
         it.sel.style.opacity = clamp(1 - s / CFG.fade, 0, 1).toFixed(3);
         j.from = { x: tip.x, y: tip.y }; j.fromRot = it.rot * .6;
         j.nextIt = j.list[j.i + 1]; j.tS = tm;
-        if (j.nextIt) j.stage = 'move'; else { j.to = restTip(j.cur); j.stage = 'home'; }   // the next image already waits at its off-screen start
+        if (j.nextIt) j.stage = 'move'; else { j.to = restTip(j.cur); j.stage = 'home'; j.cur.__homing = true; }   // the next image already waits at its off-screen start
       }
     } else if (j.stage === 'corner') {                // (resize) cursor to the bottom-right handle of the small box
       g = geo(it); stepSpring(it, 0, it.ly, 0, dt); paintImg(it);
@@ -215,12 +219,44 @@
     if (j.stage === 'wait2') { j.stage = 'drag'; j.tS = tm; j.cur.classList.add('he-fly'); j.list[j.i].wrap.classList.add('he-in'); j.list[j.i].drag.style.willChange = 'transform'; j.list[j.i].sel.style.opacity = '1'; j.from = null; }
   }
 
+  /* the hero is (almost) off the screen: the page was reloaded scrolled down, or the visitor scrolled away mid-entrance. The cursors
+     would drag images far above the screen and then drop in from there in one leap, so: images snap to their spot (unseen), and each
+     cursor glides home from the last place it was visible (or in from its side if it was not on screen yet), like a normal hover-off. */
+  function heroGone() {
+    var r = scene.getBoundingClientRect(), H = layerH();
+    return Math.min(r.bottom, H) - Math.max(r.top, 0) < H * .4;
+  }
+  var aborted = false;
+  function abort(tm) {
+    aborted = true;
+    items.forEach(function (it) { if (!it.done) { release(it); it.wrap.classList.add('he-in'); } });
+    jobs.forEach(function (j) {
+      if (!j.free && j.stage !== 'home') goHome(j, tm);
+    });
+  }
+  /* glide home from the last spot it was seen; never seen yet (still waiting, or coming in from off-screen): enter from its own side of
+     the screen at rest height, like the entrance does */
+  function goHome(j, tm) {
+    var rt = restTip(j.cur);
+    j.from = j.cur.__lastOn || { x: j.list[0].d.from < 0 ? -80 : layerW() + 80, y: rt.y };
+    j.stage = 'home'; j.tS = tm; j.fromRot = 0; j.cur.__homing = true; j.cur.classList.add('he-fly');
+  }
+  /* one cursor let go (the visitor scrolled while it dragged): the image in its hand settles on its own spring, the ones it had not
+     picked up yet snap to their spot, and the cursor glides home from where it was last seen */
+  function bail(j, tm) {
+    var it = j.list[j.i];
+    if (it && !it.done && j.stage !== 'wait') { if (it.dropT < 0) it.dropT = tm; it.ly = 0; it.ts = 1; it.lifted = true; }   // settle at the final spot / size
+    j.list.forEach(function (o, k) { if (k > j.i || (k === j.i && j.stage === 'wait')) { if (!o.done) release(o); o.wrap.classList.add('he-in'); } });
+    goHome(j, tm);
+  }
+
   /* ---------- the loop ---------- */
   function tick(now) {
     if (!t0) t0 = now;
     var tm = Math.min(now - t0, api.hold), dt = clamp((tm - lastT) / 1000, 0, 1 / 30), alive = false, n = 0;
     lastT = tm; curTm = tm;
-    jobs.forEach(function (j) { tickJob(j, tm, dt); });
+    if (!aborted && heroGone()) abort(tm);
+    jobs.forEach(function (j) { tickJob(j, tm, dt); if (j.cur.__bail) { j.cur.__bail = false; if (!j.free && j.stage !== 'home') bail(j, tm); } });
     // settle / release images: a dropped image keeps its spring until still, its selection fades after the hold
     items.forEach(function (it) {
       if (it.done || it.dropT < 0) return;
@@ -245,7 +281,8 @@
   function start() {
     clearAll();
     if (reduced) { items.forEach(function (it) { it.wrap.classList.add('he-in'); it.cur.classList.add('he-free'); }); return; }
-    items.forEach(function (it) { it.done = false; prep(it); });
+    aborted = false; startY = window.scrollY;
+    items.forEach(function (it) { it.done = false; it.cur.__lastOn = null; it.cur.__homing = false; it.cur.__bail = false; prep(it); });
     var pink = items.filter(function (it) { return it.d.cur === '.cursor--pink'; }), yel = items.filter(function (it) { return it.d.cur === '.cursor--yellow'; });
     jobs = [];
     if (pink.length) jobs.push(mkJob(pink[0].cur, pink, CFG.wait));
