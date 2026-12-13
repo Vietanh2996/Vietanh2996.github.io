@@ -121,7 +121,7 @@
 
   /* photos: set n shows pool[(slot + (n-1)*3) % 11], so each zone change brings in 3 new pictures and shifts the rest */
   var PHOTOS = [].slice.call(canvas.querySelectorAll('.exp-ph')), POOL = [], photoSet = 0;
-  for (var p = 1; p <= 11; p++) POOL.push('assets/home/experience/p' + (p < 10 ? '0' : '') + p + '.jpg');
+  for (var p = 1; p <= 11; p++) POOL.push('assets/home/experience/p' + (p < 10 ? '0' : '') + p + '.webp');
   /* focal point per picture (object-position), so the person / group sits in the middle of the crop, small circles included */
   var POS = ['64% 40%', '50% 28%', '50% 22%', '56% 42%', '50% 55%', '50% 50%', '50% 42%', '50% 50%', '50% 68%', '40% 40%', '62% 45%'];
   POOL.forEach(function (src) { new Image().src = src; });   // preload so swaps don't flash
