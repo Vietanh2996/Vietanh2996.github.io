@@ -39,10 +39,11 @@
     var pad = parseFloat(cs.getPropertyValue('--cur-pad')) || 0, vw = layerW() - pad;   // phones: mobile.css shrinks --vw by the chip and clamps --rx
     return { x: Math.min(vw / 2 + (parseFloat(cs.getPropertyValue('--tx')) - 960) * S, pad ? vw - 6.3 : Infinity), y: layerH() / 2 + (parseFloat(cs.getPropertyValue('--ty')) - 540) * S };
   }
-  function fly(c, from, toFn, ms) {          // toFn re-read every frame so a moving target (resize, chrome scale) is still hit
+  function fly(c, from, toFn, ms, stop) {    // toFn re-read every frame so a moving target (resize, chrome scale) is still hit; stop() true = end here
     return new Promise(function (done) {
       var t0 = 0;
       function f(now) {
+        if (stop && stop()) { done(); return; }
         if (!t0) t0 = now;
         var p = clamp((now - t0) / ms, 0, 1);
         put(c, bowPath(from, toFn(), ease(p), T.bow));
@@ -51,15 +52,27 @@
       requestAnimationFrame(f);
     });
   }
-  function typeInto(el, text, ms) {
+  function offscreen(p) { return p.x < 8 || p.y < 8 || p.x > layerW() - 8 || p.y > layerH() - 8; }
+  /* pinned on the target while it hints: the cursor layer is fixed to the screen, so without this a scroll left the cursor (and its hint)
+     where the target used to be. Re-aims once per frame while the page scrolls / resizes. When the visitor scrolls the target off the
+     screen, it calls onGone() and leaves the cursor at its last on-screen spot (the caller then flies it home). Returns the stop function. */
+  function follow(c, aimFn, onGone) {
+    var raf = 0;
+    function upd() { raf = 0; var a = aimFn(); if (offscreen(a)) onGone(); else put(c, a); }
+    function on() { if (!raf) raf = requestAnimationFrame(upd); }
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return function () { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); raf = 0; };
+  }
+  function typeInto(el, text, ms, live) {
     return new Promise(function (done) {
       var i = 0;
-      (function step() { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, ms); else done(); })();
+      (function step() { if (!live()) return done(); el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, ms); else done(); })();
     });
   }
-  function eraseFrom(el, ms) {
+  function eraseFrom(el, ms, live) {
     return new Promise(function (done) {
-      (function step() { var s = el.textContent; el.textContent = s.slice(0, -1); if (s.length > 1) setTimeout(step, ms); else done(); })();
+      (function step() { if (!live()) return done(); var s = el.textContent; el.textContent = s.slice(0, -1); if (s.length > 1) setTimeout(step, ms); else done(); })();
     });
   }
   function canRun(c) {
@@ -70,14 +83,24 @@
   function show(o) {
     var c = $(o.cursor), target = $(o.target), chip = c && c.querySelector('.cursor-chip');
     if (!target || !chip || !canRun(c)) return Promise.resolve(false);
-    var at = o.at || [.62, .68], name = chip.textContent, msg;
+    var at = o.at || [.62, .68], name = chip.textContent, msg, unfollow = null, gone = false, goneHit, goneP = new Promise(function (r) { goneHit = r; });
     function aim() { var r = target.getBoundingClientRect(); return { x: r.left + r.width * at[0], y: r.top + r.height * at[1] }; }
+    function release() { if (unfollow) { unfollow(); unfollow = null; } }
+    /* the visitor scrolled the target away: drop the hint where it is and fly home from the last on-screen spot, like a normal hover-off */
+    function leave() { if (gone) return; gone = true; release(); goneHit(); }
+    function live() { return !gone; }
+    function step(p) { return gone ? null : Promise.race([p, goneP]); }
     busy = true;
     var from = nowTip(c);
     put(c, from); c.classList.add('he-fly', 'cg-fly');            // freeze where the wander loop had it, then take over
-    return fly(c, from, aim, T.fly)
-      .then(function () { target.classList.add('is-guided'); return wait(T.settle); })
+    return fly(c, from, aim, T.fly, function () { if (offscreen(aim())) leave(); return gone; })
       .then(function () {
+        if (gone) return;
+        put(c, aim()); unfollow = follow(c, aim, leave); target.classList.add('is-guided');
+        return step(wait(T.settle));
+      })
+      .then(function () {
+        if (gone) return;
         chip.textContent = ''; chip.classList.add('is-chat');
         msg = document.createElement('span'); msg.className = 'cg-msg'; chip.appendChild(msg);
         msg.textContent = o.text; chip.style.visibility = 'hidden';       // measure the full hint: would it run off the right / bottom edge?
@@ -88,17 +111,18 @@
         var dx = Math.max(12 - r.left, Math.min(0, W - 12 - r.right));
         chip.style.translate = dx ? (dx / k).toFixed(1) + 'px 0' : '';
         msg.textContent = ''; chip.style.visibility = '';
-        return typeInto(msg, o.text, T.type);
+        return step(typeInto(msg, o.text, T.type, live));
       })
-      .then(function () { return wait(o.hold || T.hold); })
-      .then(function () { return eraseFrom(msg, T.erase); })
+      .then(function () { return step(wait(o.hold || T.hold)); })
+      .then(function () { return msg && step(eraseFrom(msg, T.erase, live)); })
       .then(function () {
         chip.classList.remove('is-chat', 'is-flip', 'is-up'); chip.style.translate = ''; chip.textContent = name; target.classList.remove('is-guided');
+        release();
         return fly(c, nowTip(c), function () { return restTip(c); }, T.home);
       })
       .then(function () {                                           // hand back: the wander keyframes start at the rest spot, so no jump
         c.style.translate = ''; c.classList.remove('he-fly', 'cg-fly'); busy = false; return true;
-      }, function () { busy = false; return false; });
+      }, function () { release(); busy = false; return false; });
   }
 
   function schedule(o) {
@@ -144,7 +168,7 @@
 
   /* ---------- About: once the Việt Anh avatar is fully on screen, the Việt Anh cursor flies over and says to click it (the avatar spotlight).
      Once per time it scrolls into view, at most twice per page view; never again after the visitor hovers or clicks the avatar / pill.
-     Text: key 'cursor.avatar' (not in js/pages/lang.js yet, so the fallback per language below is what shows). ---------- */
+     Text: 'Hover me' with a mouse, 'Click me' on touch; keys 'cursor.avatarHover' / 'cursor.avatar' (not in js/pages/lang.js yet, so the fallback per language below is what shows). ---------- */
   var av = document.getElementById('who-avatar'), pill = document.querySelector('.who-pill');
   if (av && 'IntersectionObserver' in window) {
     var avUsed = false, avIn = false, avTimer = 0, avShown = 0, AV_MAX = 2;
@@ -153,9 +177,11 @@
       el.addEventListener('click', function () { avUsed = true; });
       el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') avUsed = true; });
     });
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');   // mouse: the avatar opens on hover; touch: on tap
     function avText() {
-      var fb = root.lang === 'vi' ? 'Bấm thử đi, có cái này hay lắm' : 'Click me, there’s something fun';
-      return window.I18N ? I18N.t('cursor.avatar', fb) : fb;
+      var fb = canHover.matches ? (root.lang === 'vi' ? 'Hover thử đi, có cái này hay lắm' : 'Hover me, there’s something fun')
+                                : (root.lang === 'vi' ? 'Bấm thử đi, có cái này hay lắm' : 'Click me, there’s something fun');
+      return window.I18N ? I18N.t(canHover.matches ? 'cursor.avatarHover' : 'cursor.avatar', fb) : fb;
     }
     function avTry() {
       avTimer = 0;
