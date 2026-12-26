@@ -6,9 +6,9 @@
   'use strict';
   var c = document.querySelector('.cursor--yellow'), box = c && c.querySelector('.cursor-clawd');
   if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var CALM = ['think', 'coffee', 'dance', 'search', 'paper', 'tune', 'typing', 'yoga', 'cube', 'wink', 'flashlight', 'doze',
-    'boxing', 'hoops', 'crab', 'power', 'toilet', 'matrix', 'chop', 'butt', 'conduct', 'roid', 'katana', 'dizzy', 'rain', 'fart', 'tongue', 'flame'];
-  var RUN = ['jog', 'kickflip', 'surf', 'wheelbarrow', 'dino', 'gatling'];
+  var CALM = ['think', 'coffee', 'dance', 'paper', 'tune', 'typing', 'nod', 'wink', 'flashlight', 'doze',
+    'boxing', 'crab', 'power', 'toilet', 'matrix', 'butt', 'conduct', 'roid', 'dizzy', 'rain', 'fart', 'tongue', 'flame'];
+  var RUN = ['kickflip', 'dino'];
   var TICK = 200, FAST = 260, STAY = { calm: 4200, run: 2000, carry: 600 };   // ms, px/s, shortest time a look stays
   var decks = {}, mode = '', since = 0, look = '', last = null, lastT = 0;
 

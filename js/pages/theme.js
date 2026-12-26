@@ -1,5 +1,5 @@
 /* Light / dark toggle (css/base/theme.css). The <head> script already set data-theme before first paint
-   (saved choice, else light); this only handles the button. */
+   (saved choice, else dark); this only handles the button. */
 (function () {
   'use strict';
   var root = document.documentElement, KEY = 'theme';
