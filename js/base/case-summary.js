@@ -1,8 +1,10 @@
 /* Quick summary on a case page. The summary itself is written by hand in the page (.sum-card); this file only stages how it arrives:
    press the pill -> the screen edge glows (js/base/edge-glow.js) and the corners blur -> Claude's cursor runs down the page with Clawd at its heels, marks the key
    phrases, each one lifts off and flies to a stack above the pill -> the stack melts into the card.
-   Markup: .sum-pill (in .case-nav) and .sum-scrim > .sum-card. Picks, in page order, are read from the card:
+   Markup: .sum-pill (in .case-nav) and .sum-scrim > .sum-card. Picks are read from the card and played in page order:
      <li data-pick="<data-i18n key>" data-en="phrase" data-vi="phrase">   the phrase must be word for word in that element
+     data-go="css selector" on it: where its button leads, when the proof is somewhere else than the phrase
+     data-quiet: its button works, but the cursor doesn't pick it
      <… data-pick-el="css selector">                                      a whole element (the result numbers)
    Inside the card, a <button class="sum-jump"> goes to the pick of the closest [data-pick] / [data-pick-el].
    The show plays once per tab session (sessionStorage), then the pill opens the card at once; .sum-replay plays it again.
@@ -15,7 +17,7 @@
   var card = scrim.querySelector('.sum-card'), label = pill.querySelector('.sum-pill__label'), KEY = 'sum:' + location.pathname;
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var OUT = 'cubic-bezier(.22, 1, .36, 1)', INOUT = 'cubic-bezier(.65, 0, .35, 1)', SOFT = 'cubic-bezier(.3, 0, .2, 1)';
-  var SWEEP = 320, HOLD = 90, FLY = 660;
+  var SWEEP = 440, HOLD = 160, FLY = 860;
   var state = 'idle', run = null, y0 = 0, stage, cursor, clawd, cur = { x: 0, y: 0 };
 
   function t(k, en) { return window.I18N ? I18N.t(k, en) : en; }
@@ -34,6 +36,7 @@
   function rest() { label.textContent = t('sum.open', 'Quick summary'); nav.style.setProperty('--sum-w', pill.offsetWidth + 'px'); labels(); }
   function labels() { [].forEach.call(card.querySelectorAll('[data-i18n-label]'), function (b) { b.dataset.en = b.dataset.en || b.getAttribute('aria-label'); b.setAttribute('aria-label', t(b.dataset.i18nLabel, b.dataset.en)); }); }
   pill.hidden = false; rest();
+  var light = window.PillLight && PillLight.attach(pill, { busy: function () { return state === 'run'; }, paused: function () { return state === 'open'; } });
   document.addEventListener('langchange', function () { if (state !== 'run') rest(); });
   if (document.fonts) document.fonts.ready.then(function () { if (state !== 'run') rest(); });
 
@@ -106,7 +109,7 @@
     return slip.lines.reduce(function (p, l) {
       return p.then(function () {
         if (me && me.off) return;
-        var ms = Math.max(130, SWEEP * l.w / total);
+        var ms = Math.max(180, SWEEP * l.w / total);
         l.el.classList.add('is-on');
         l.el.animate([{ '--sweep': '0%' }, { '--sweep': '100%' }], { duration: ms, easing: SOFT, fill: 'both' });
         if (!me) return wait(ms);
@@ -140,7 +143,7 @@
     c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: OUT });
     (function f(now) {
       if (!c.isConnected) return;
-      var r = cursor.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, k = 1 - Math.exp(-Math.min(.05, Math.max(0, now - last) / 1000) * 7); last = now;
+      var r = cursor.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, k = 1 - Math.exp(-Math.min(.05, Math.max(0, now - last) / 1000) * 5.5); last = now;
       var tx = Math.max(4, Math.min(innerWidth - w - 4, r.left + 8)), ty = Math.max(4, Math.min(innerHeight - h - 4, r.top + 24));
       if (Math.abs(tx - x) > 24) c.classList.toggle('is-left', tx < x && c.dataset.look === 'jog');
       x += (tx - x) * k; y += (ty - y) * k;
@@ -178,10 +181,11 @@
     var p = pill.getBoundingClientRect();
     EdgeGlow.show({ x: p.left + p.width / 2, y: p.top + p.height / 2 });
     say(t('sum.reading', 'Reading the case…'));
-    await wait(420); if (me.off) return;
-    var picks = [].map.call(card.querySelectorAll('[data-pick], [data-pick-el]'), read).filter(function (q) { return q.target; });
+    await wait(560); if (me.off) return;
+    var picks = [].map.call(card.querySelectorAll('[data-pick]:not([data-quiet]), [data-pick-el]'), read).filter(function (q) { return q.target; })
+      .sort(function (a, b) { return a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top; });
     for (var i = 0; i < picks.length; i++) {
-      var to = scrollFor(picks[i]), ms = Math.max(380, Math.min(600, 320 + Math.abs(to - scrollY) * .1));
+      var to = scrollFor(picks[i]), ms = Math.max(540, Math.min(820, 460 + Math.abs(to - scrollY) * .13));
       var b = picks[i].target.getBoundingClientRect(), head = picks[i].phrase ? lines(picks[i].target, picks[i].phrase)[0] : { x: b.left, y: b.top, h: 0 };
       if (!head) continue;
       look('jog'); cursor.classList.remove('is-text');
@@ -196,7 +200,7 @@
       flights.push(fly(slip, slips.length)); slips.push(slip);
     }
     look('wizard'); cursor.classList.remove('is-text');
-    moveCursor(innerWidth / 2 + 76, slot().y - 24, 520);
+    moveCursor(innerWidth / 2 + 76, slot().y - 24, 700);
     say(t('sum.gather', 'Putting it together…'));
     await Promise.all(flights); if (me.off) return;
     await wait(160); if (me.off) return;
@@ -243,19 +247,19 @@
   }
   function close(then) {
     if (state !== 'open') return;
-    state = 'idle'; nav.inert = main.inert = false; root.classList.remove('sum-open');
+    state = 'idle'; if (light) light.wake(); nav.inert = main.inert = false; root.classList.remove('sum-open');
     var fin = function () { scrim.hidden = true; if (then) then(); else pill.focus({ preventScroll: true }); };
     if (calm.matches) return fin();
     card.animate([{ translate: '0 0', scale: '1' }, { translate: '0 24px', scale: '.96' }], { duration: 200, easing: 'ease-in' });
     scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.then(function (a) { fin(); a.cancel(); });
   }
   function jump(src) {   // from a point in the card to the place it came from
-    var pick = read(src); if (!pick.target) return;
+    var go = src.dataset.go && main.querySelector(src.dataset.go), pick = go ? { target: go } : read(src); if (!pick.target) return;
     close(function () {
       if (window.CaseReveal) CaseReveal.flush();
       var to = scrollFor(pick);
       (calm.matches ? (scrollTo({ top: to, behavior: 'instant' }), Promise.resolve()) : glide(to, 700)).then(function () {
-        if (stage || state !== 'idle') return;
+        if (go || stage || state !== 'idle') return;
         var layer = el('sum-stage sum-stage--mark', document.body), keep = stage; stage = layer;
         var slip = lift(pick); stage = keep; if (!slip) return layer.remove();
         slip.box.style.top = slip.y + scrollY + 'px'; layer.classList.add('is-page');

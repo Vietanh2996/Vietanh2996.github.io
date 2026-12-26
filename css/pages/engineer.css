@@ -115,7 +115,7 @@ html[data-theme="light"] .eng-stamp { color: rgba(0, 0, 0, .14); }
 /* Vapo overview: native <dialog> (top layer, so no z-index fight with the canvas chrome).
    Rhythm: kicker 8 title 16 lead | 40 section (heading 12 body) | 40 note. Section headings in Uxum, kicker + step numbers in mono. */
 .eng-dialog {
-  width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: var(--pad-t) var(--pad-r) 48px; overflow: auto;
+  width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: var(--pad-t) calc(var(--pad-r) - var(--bar, 0px)) 48px var(--pad-r); overflow: auto;
   border: 0; border-radius: 32px; background: var(--bg-layer-1); color: var(--text-strong);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .25); overscroll-behavior: contain;
 }

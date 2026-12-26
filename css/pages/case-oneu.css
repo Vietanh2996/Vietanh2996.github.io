@@ -239,7 +239,7 @@ html[data-theme="dark"] { --oneu-sticker-shadow: 1px 1px .5px rgba(0,0,0,.5); }
 @media (min-width: 1024px) {
   #s01 { margin-bottom: calc(71 * var(--case-u)); }
   #s02 { margin-bottom: calc(105 * var(--case-u)); }
-  .oneu-s03 { margin-bottom: calc(381 * var(--case-u)); }
+  .oneu-s03 { margin-bottom: calc(149 * var(--case-u)); }   /* same as below the photo; was 381 in Figma (user, 2026-12-26) */
   .oneu-s04 { margin-bottom: calc(149 * var(--case-u)); }
   .oneu-s05 { margin-bottom: calc(313 * var(--case-u)); }
   .oneu-s06 { margin-bottom: var(--case-gap); }   /* 106u chuẩn (Figma 353u hở quá, ảnh s07 đã có ~41px trống trên) */

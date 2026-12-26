@@ -18,11 +18,12 @@
 <link rel="stylesheet" href="../css/base/pill-menu.css?v=1">
 <link rel="stylesheet" href="../css/base/case-reveal.css?v=1">
 <link rel="stylesheet" href="../css/base/case-marquee.css?v=full1">
-<link rel="stylesheet" href="../css/pages/case-oneu.css?v=lh1">
+<link rel="stylesheet" href="../css/pages/case-oneu.css?v=lh2">
 <link rel="stylesheet" href="../css/base/pref-combo.css">
-<link rel="stylesheet" href="../css/base/case-summary.css?v=3">
+<link rel="stylesheet" href="../css/base/case-summary.css?v=9">
+<link rel="stylesheet" href="../css/base/scroll-inset.css?v=1">
 <link rel="stylesheet" href="../css/base/case-dark.css?v=dk3">
-<script src="../js/pages/case-oneu-i18n.js?v=5" defer></script>
+<script src="../js/pages/case-oneu-i18n.js?v=8" defer></script>
 <script src="../js/pages/lang.js?v=15" defer></script>
 <script src="../js/pages/theme.js" defer></script>
 <script src="../js/base/pill-swap.js" defer></script>
@@ -34,8 +35,9 @@
 <script src="../js/base/case-zoom.js" defer></script>
 <script src="../js/base/case-marquee.js" defer></script>
 <script src="../js/base/case-reveal.js?v=2" defer></script>
-<script src="../js/base/edge-glow.js?v=2" defer></script>
-<script src="../js/base/case-summary.js?v=3" defer></script>
+<script src="../js/base/edge-glow.js?v=3" defer></script>
+<script src="../js/base/pill-light.js?v=3" defer></script>
+<script src="../js/base/case-summary.js?v=6" defer></script>
 </head>
 <body class="case">
 <div class="case-nav">
@@ -63,7 +65,7 @@
     <div class="sr-avatar"><img class="sr-av" src="../assets/shared/avatars/avatar-1.png" alt=""><img class="sr-av" src="../assets/shared/avatars/avatar-2.png" alt=""><img class="sr-av" src="../assets/shared/avatars/avatar-you.png" alt=""><img class="sr-chev" src="../assets/shared/icons/chevron.svg" alt=""></div>
     <button class="sr-share t-ui3" type="button">Share</button>
   </div>
-  <button class="sum-pill" type="button" hidden><span class="sum-pill__in"><svg class="sum-spark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sum-g1" x1="2" y1="4" x2="30" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#7d8cff"/><stop offset=".4" stop-color="#bd82f3"/><stop offset=".7" stop-color="#ff6778"/><stop offset="1" stop-color="#ffb361"/></linearGradient></defs><path fill="url(#sum-g1)" d="M12.5 6c.7 7.4 4.3 11.1 11.5 12-7.2.9-10.8 4.6-11.5 12-.7-7.4-4.3-11.1-11.5-12 7.2-.9 10.8-4.6 11.5-12z"/><path fill="#ff8d6b" d="M24.5 1c.35 3.7 2.1 5.55 5.5 6-3.4.45-5.15 2.3-5.5 6-.35-3.7-2.1-5.55-5.5-6 3.4-.45 5.15-2.3 5.5-6z"/></svg><span class="sum-pill__label t-t1-cal" aria-live="polite">Quick summary</span><span class="sum-pill__skip t-t4-cal" data-i18n="sum.skip">Skip</span></span></button>
+  <button class="sum-pill" type="button" hidden><span class="sum-pill__in"><svg class="sum-spark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sum-g1" x1="2" y1="4" x2="30" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#7d8cff"/><stop offset=".4" stop-color="#bd82f3"/><stop offset=".7" stop-color="#ff6778"/><stop offset="1" stop-color="#ffb361"/></linearGradient></defs><path fill="url(#sum-g1)" stroke="url(#sum-g1)" d="M12.5 8.5c1 6.2 3.3 8.5 9.5 9.5-6.2 1-8.5 3.3-9.5 9.5-1-6.2-3.3-8.5-9.5-9.5 6.2-1 8.5-3.3 9.5-9.5z"/><path fill="#ff8d6b" stroke="#ff8d6b" d="M25 2.5c.5 3.1 1.4 4 4.5 4.5-3.1.5-4 1.4-4.5 4.5-.5-3.1-1.4-4-4.5-4.5 3.1-.5 4-1.4 4.5-4.5z"/></svg><span class="sum-pill__label t-t1-cal" aria-live="polite">Quick summary</span><span class="sum-pill__skip t-t2-cal" data-i18n="sum.skip">Skip</span></span></button>
 </div>
 <main class="case-main">
   <!--
@@ -379,25 +381,34 @@
 <!-- Quick summary: written by hand, staged by js/base/case-summary.js (data-pick = the phrases its cursor picks up, word for word from the page, in page order) -->
 <div class="sum-scrim" hidden>
   <div class="sum-card" role="dialog" aria-modal="true" aria-labelledby="sum-lead" tabindex="-1">
-    <div class="sum-top" data-in><svg class="sum-spark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sum-g2" x1="2" y1="4" x2="30" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#7d8cff"/><stop offset=".4" stop-color="#bd82f3"/><stop offset=".7" stop-color="#ff6778"/><stop offset="1" stop-color="#ffb361"/></linearGradient></defs><path fill="url(#sum-g2)" d="M12.5 6c.7 7.4 4.3 11.1 11.5 12-7.2.9-10.8 4.6-11.5 12-.7-7.4-4.3-11.1-11.5-12 7.2-.9 10.8-4.6 11.5-12z"/><path fill="#ff8d6b" d="M24.5 1c.35 3.7 2.1 5.55 5.5 6-3.4.45-5.15 2.3-5.5 6-.35-3.7-2.1-5.55-5.5-6 3.4-.45 5.15-2.3 5.5-6z"/></svg><span class="t-b3" data-i18n="oneu.sum.kicker">Quick summary · 30 sec read</span>
+    <div class="sum-top" data-in><svg class="sum-spark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sum-g2" x1="2" y1="4" x2="30" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#7d8cff"/><stop offset=".4" stop-color="#bd82f3"/><stop offset=".7" stop-color="#ff6778"/><stop offset="1" stop-color="#ffb361"/></linearGradient></defs><path fill="url(#sum-g2)" stroke="url(#sum-g2)" d="M12.5 8.5c1 6.2 3.3 8.5 9.5 9.5-6.2 1-8.5 3.3-9.5 9.5-1-6.2-3.3-8.5-9.5-9.5 6.2-1 8.5-3.3 9.5-9.5z"/><path fill="#ff8d6b" stroke="#ff8d6b" d="M25 2.5c.5 3.1 1.4 4 4.5 4.5-3.1.5-4 1.4-4.5 4.5-.5-3.1-1.4-4-4.5-4.5 3.1-.5 4-1.4 4.5-4.5z"/></svg><span class="t-b3" data-i18n="oneu.sum.kicker">Quick summary · 90 sec read</span>
       <div class="sum-btns">
         <button class="sum-replay" type="button" aria-label="Replay" data-i18n-label="sum.replay"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.9-4.4M4 3.5v3h3"/></svg></button>
         <button class="sum-close" type="button" aria-label="Close" data-i18n-label="sum.close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
       </div>
     </div>
-    <h2 class="sum-lead t-t1-ux" id="sum-lead" data-pick="oneu.s03.2" data-en="strategic transformation of VinID into a lifestyle and loyalty platform" data-vi="cuộc chuyển mình chiến lược của VinID thành nền tảng lifestyle và loyalty" data-in data-i18n="oneu.sum.lead">We turned VinID, a points app, into OneU: a lifestyle and loyalty app that feels like one journey with Techcombank.</h2>
+    <h2 class="sum-lead t-t1-ux" id="sum-lead" data-pick="oneu.s05.3" data-en="as the foundation for all design decisions" data-vi="làm nền móng cho mọi quyết định thiết kế" data-in data-i18n="oneu.sum.lead">I shaped OneU’s personality and design philosophy first, then used them as the principles behind every design decision.</h2>
     <ul class="sum-list">
-      <li data-pick="oneu.s03.7" data-en="outdated and uninspiring" data-vi="cũ kỹ, thiếu cảm hứng" data-in><button class="sum-jump" type="button"><span class="t-b3-m" data-i18n="oneu.sum.p1t">Problem</span><span class="t-b3" data-i18n="oneu.sum.p1d">VinID felt dated and impersonal. People saw a place to collect and redeem points, nothing more.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
-      <li data-pick="oneu.s05.3" data-en="dynamic, youthful, and value-focused" data-vi="năng động, trẻ trung, đề cao giá trị" data-in><button class="sum-jump" type="button"><span class="t-b3-m" data-i18n="oneu.sum.p2t">Direction</span><span class="t-b3" data-i18n="oneu.sum.p2d">One personality behind every decision: dynamic, benefit-led, trendy, personalized.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
-      <li data-pick="oneu.s09.4" data-en="a brand-new Design System, built from the ground up" data-vi="một Design System hoàn toàn mới, xây từ đầu" data-in><button class="sum-jump" type="button"><span class="t-b3-m" data-i18n="oneu.sum.p3t">Design System</span><span class="t-b3" data-i18n="oneu.sum.p3d">Rebuilt from the ground up around how OneU’s designers really work.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
-      <li data-pick="oneu.s11.2" data-en="synced the user’s membership level from Techcombank" data-vi="đồng bộ hạng thành viên của người dùng từ Techcombank" data-in><button class="sum-jump" type="button"><span class="t-b3-m" data-i18n="oneu.sum.p4t">Personalization</span><span class="t-b3" data-i18n="oneu.sum.p4d">Your Techcombank tier shows at the top of the home screen, and the content changes with it.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
+      <li class="sum-row" data-in><span class="t-b2-m" data-i18n="oneu.sum.ct">Context</span><span class="t-b3" data-i18n="oneu.sum.cd">People saw VinID as a place to collect and redeem points. It felt outdated, was hard to personalize, and didn’t carry the modern lifestyle image Techcombank wanted. The revamp had to turn it into OneU: a lifestyle and loyalty app that forms one journey with the bank.</span></li>
+      <li class="sum-row" data-in><span class="t-b2-m" data-i18n="oneu.sum.mt">My role</span><span class="t-b3" data-i18n="oneu.sum.md">Visual direction, design system, UI concepts and wireframes, and UX research, in a team of 22 designers, artists, product owners and developers, 2023 - 2024.</span></li>
+      <li class="sum-row" data-in><span class="t-b2-m" data-i18n="oneu.sum.at">Approach</span><span class="t-b3" data-i18n="oneu.sum.ad">I aligned early with Marketing, Branding and Product, defined who OneU is as a character, then turned that into four principles. Features, UI flows and communication all follow them.</span></li>
+    </ul>
+    <h3 class="sum-h t-t2-ux" data-in data-i18n="oneu.sum.h1">Four traits, and what each one decided</h3>
+    <ul class="sum-list">
+      <li data-pick="oneu.s06.5" data-en="as if captured mid-motion" data-vi="như thể được bắt lại giữa chuyển động" data-in><button class="sum-jump" type="button"><span class="t-b2-m" data-i18n="oneu.s05.8">Dynamic</span><span class="sum-why"><span class="sum-quote t-b3" data-i18n="oneu.sum.q1">“Feed me something fresh every time I open the app”</span><span class="t-b3" data-i18n="oneu.sum.d1">Icons are redrawn, each with its own angle, as if caught mid-motion. Static banners gave way to Dynamic Engagement Content, which adapts in real time to each user’s data, habits and context.</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
+      <li data-pick="oneu.s05.11" data-en="great deals, points, and easy rewards" data-vi="deal ngon, điểm thưởng, đổi quà dễ dàng" data-go=".oneu-s14 .case-compare" data-in><button class="sum-jump" type="button"><span class="t-b2-m" data-i18n="oneu.s05.10">Benefit-led</span><span class="sum-why"><span class="sum-quote t-b3" data-i18n="oneu.sum.q2">“Bring me real value”</span><span class="t-b3" data-i18n="oneu.sum.d2">Points, vouchers and flash sales sit right on the home screen. Deals show their price in U-Point, the saving and the time left, so the value is clear before a tap.</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
+      <li data-pick="oneu.s14.5" data-en="younger, trendier, and more dynamic" data-vi="trẻ trung, thời thượng và năng động hơn" data-in><button class="sum-jump" type="button"><span class="t-b2-m" data-i18n="oneu.s05.12">Trendy</span><span class="sum-why"><span class="sum-quote t-b3" data-i18n="oneu.sum.q3">“Match my lifestyle vibe”</span><span class="t-b3" data-i18n="oneu.sum.d3">VinID was made for adults with families, so it looked safe and serious. OneU speaks to a younger crowd: bolder colour, expressive icons, lively illustrations and banners.</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
+      <li data-pick="oneu.s11.2" data-en="synced the user’s membership level from Techcombank" data-vi="đồng bộ hạng thành viên của người dùng từ Techcombank" data-in><button class="sum-jump" type="button"><span class="t-b2-m" data-i18n="oneu.s05.14">Personalized</span><span class="sum-why"><span class="sum-quote t-b3" data-i18n="oneu.sum.q4">“Just suggest what fits me best”</span><span class="t-b3" data-i18n="oneu.sum.d4">The membership tier syncs from Techcombank and shows at the top of the home screen. Key visual, content and products all change with it, so bank and lifestyle app feel connected.</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
+    </ul>
+    <h3 class="sum-h t-t2-ux" data-in data-i18n="oneu.sum.h2">Foundation and results</h3>
+    <ul class="sum-list">
+      <li data-pick="oneu.s09.4" data-en="a brand-new Design System, built from the ground up" data-vi="một Design System hoàn toàn mới, xây từ đầu" data-quiet data-in><button class="sum-jump" type="button"><span class="t-b2-m" data-i18n="oneu.sum.st">Design System</span><span class="t-b3" data-i18n="oneu.sum.sd">Built from the ground up on how OneU’s own designers work. It keeps the four traits consistent on every screen and still leaves room for creativity.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></li>
     </ul>
     <div class="sum-stats" data-pick-el=".oneu-s15__stats" data-in>
       <div><p class="t-h3-ux">&gt;12%</p><p class="t-b4" data-i18n="oneu.sum.r1">voucher redemptions in the first 2 months</p></div>
       <div><p class="t-h3-ux">~25%</p><p class="t-b4" data-i18n="oneu.sum.r2">linked account conversions from the Voucher U-Point flow</p></div>
       <div><p class="t-h3-ux">&gt;15%</p><p class="t-b4" data-i18n="oneu.sum.r3">CTR on dynamic content, against ~2% for standard ads</p></div>
     </div>
-    <p class="sum-foot t-b4" data-in data-i18n="oneu.sum.role">My part: visual direction, design system, UI concept, UX research · 2023 - 2024</p>
   </div>
 </div>
 <script>/* s08 phone carousel: middle phone centred on load and whenever the phone layout kicks in (e.g. window narrowed);

@@ -48,7 +48,7 @@
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; gl.viewport(0, 0, cw, ch); }
     gl.uniform2f(U.R, W, H); gl.uniform2f(U.O, org.x, org.y); gl.uniform1f(U.T, (now - t0) / 1000);
     gl.uniform1f(U.V, front); gl.uniform1f(U.L, level); gl.uniform1f(U.P, pulse); gl.uniform1f(U.K, ch);
-    gl.uniform1f(U.C, Math.max(56, Math.min(104, Math.min(W, H) * .14)));   // corner radius of the frame
+    gl.uniform1f(U.C, Math.max(40, Math.min(72, Math.min(W, H) * .09)));   // corner radius of the frame
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!on && level < .01) { raf = 0; cv.style.visibility = 'hidden'; return; }
     raf = requestAnimationFrame(frame);

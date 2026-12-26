@@ -1,0 +1,15 @@
+/* Scrollbar of a rounded popup: drawn inside the card, never over its corners or past its edge (seen with a mouse, where the bar is always visible).
+   Add the popup's selector to both lists, and take --bar off its right padding: the bar's column is part of that padding, so the text keeps its place. */
+.sum-card, .eng-dialog { --bar: 0px; }
+@supports not selector(::-webkit-scrollbar) {   /* Firefox */
+  .sum-card, .eng-dialog { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+}
+@supports selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (pointer: fine) {
+    .sum-card, .eng-dialog { --bar: 14px; overflow: hidden scroll; }   /* always scroll: the column is there even when the text fits, so nothing shifts */
+    :is(.sum-card, .eng-dialog)::-webkit-scrollbar { width: 14px; background: transparent; }
+    :is(.sum-card, .eng-dialog)::-webkit-scrollbar-track { margin: 28px 0; background: transparent; border: 0; }   /* stops before the round corners */
+    :is(.sum-card, .eng-dialog)::-webkit-scrollbar-thumb { min-height: 40px; border: 4px solid transparent; border-radius: 7px; background: var(--border-strong) content-box; }
+    :is(.sum-card, .eng-dialog)::-webkit-scrollbar-thumb:hover { background-color: var(--object-secondary); }
+  }
+}
