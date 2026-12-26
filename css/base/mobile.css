@@ -9,7 +9,7 @@
 
   /* ---------- chrome: only the top bars (file / page name, avatars + share) and the theme + language combo ---------- */
   .toolbar, .zoom-help { display: none !important; }
-  /* top bars at Figma's phone size: chrome scale .668 (js/pages/fit-stage.js MOBILE.chrome), 22px from the top, 11 / 10px from the sides */
+  /* top bars at Figma's phone size: chrome scale .668 (js/base/chrome-scale.js), 22px from the top, 11 / 10px from the sides */
   .pill-left { left: 11px; top: 22px; }
   .sidebar-right { right: 10px; top: 22px; }
 

@@ -7,6 +7,7 @@ window.I18N_PAGE = {
     'case.back': 'Về trang chủ',
 
     'oneu.s01.1': 'Hành trình mới: Từ VinID → OneU',
+    'dec.s01.1': 'Dynamic Engagement Content',   /* project menu */
     'oneu.s01.2': 'Lĩnh vực',
     'oneu.s01.3': 'Loyalty, Lifestyle App',
     'oneu.s01.4': 'Team',
@@ -92,6 +93,29 @@ window.I18N_PAGE = {
     'oneu.s15.4': 'Đạt tổng',
     'oneu.s15.5': 'chuyển đổi liên kết tài khoản nhờ flow Voucher U-Point',
     'oneu.s15.6': 'Đạt',
-    'oneu.s15.7': 'với Dynamic Engagement Content, vượt xa mức chuẩn ~2% của quảng cáo thông thường'
+    'oneu.s15.7': 'với Dynamic Engagement Content, vượt xa mức chuẩn ~2% của quảng cáo thông thường',
+
+    /* quick summary (.sum-card, js/base/case-summary.js) */
+    'oneu.sum.p1t': 'Vấn đề',
+    'oneu.sum.p1d': 'VinID cũ kỹ và thiếu cá nhân hoá. Người dùng chỉ coi đó là chỗ tích điểm, đổi quà.',
+    'oneu.sum.p2t': 'Định hướng',
+    'oneu.sum.p2d': 'Một tính cách làm gốc cho mọi quyết định: năng động, lợi ích, thời thượng, cá nhân hoá.',
+    'oneu.sum.p3t': 'Design System',
+    'oneu.sum.p3d': 'Xây lại từ đầu, theo đúng cách team design OneU làm việc hằng ngày.',
+    'oneu.sum.p4t': 'Cá nhân hoá',
+    'oneu.sum.p4d': 'Hạng thành viên Techcombank hiện ngay đầu trang chủ, nội dung đổi theo từng hạng.',
+    'oneu.sum.kicker': 'Tóm tắt nhanh · đọc 30 giây',
+    'oneu.sum.lead': 'Chúng tôi biến VinID, một app tích điểm, thành OneU: app lifestyle và loyalty liền một hành trình với Techcombank.',
+    'oneu.sum.r1': 'lượt đổi voucher trong 2 tháng đầu',
+    'oneu.sum.r2': 'chuyển đổi liên kết tài khoản từ flow Voucher U-Point',
+    'oneu.sum.r3': 'CTR của nội dung động, so với ~2% của quảng cáo thường',
+    'oneu.sum.role': 'Phần tôi làm: định hướng hình ảnh, design system, UI concept, UX research · 2023 - 2024',
+    'sum.open': 'Tóm tắt nhanh',
+    'sum.skip': 'Bỏ qua',
+    'sum.reading': 'Đang đọc case…',
+    'sum.pick': 'Nhặt ý chính',
+    'sum.gather': 'Đang gom lại…',
+    'sum.replay': 'Xem lại hiệu ứng',
+    'sum.close': 'Đóng'
   }
 };

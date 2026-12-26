@@ -17,6 +17,7 @@
 <meta name="twitter:image" content="https://vietanh2996.github.io/assets/shared/og-image.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/shared/favicon.png">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")</script>
+<script>if(matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("dots-on")</script>
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)})()</script>
 <script>(function(){var l;try{l=localStorage.getItem("lang")}catch(e){}document.documentElement.lang=l==="vi"?"vi":"en"})()</script>
 <link rel="preload" as="image" href="assets/home/avatar/avatar-cutout.webp">
@@ -28,7 +29,8 @@
 <link rel="stylesheet" href="css/base/tokens.css?v=1">
 <link rel="stylesheet" href="css/base/type.css?v=lh24">
 <link rel="stylesheet" href="css/pages/spotlight.css">
-<link rel="stylesheet" href="css/pages/thumb.css?v=9">
+<link rel="stylesheet" href="css/pages/thumb.css?v=12">
+<link rel="stylesheet" href="css/base/pill-menu.css?v=1">
 <link rel="stylesheet" href="css/pages/about.css?v=3">
 <link rel="stylesheet" href="css/pages/work.css?v=10">
 <link rel="stylesheet" href="css/pages/engineer.css?v=25">
@@ -36,11 +38,12 @@
 <link rel="stylesheet" href="css/pages/experience.css?v=5">
 <link rel="stylesheet" href="css/pages/playground.css?v=9">
 <link rel="stylesheet" href="css/pages/testimonial.css?v=37">
-<link rel="stylesheet" href="css/base/theme.css?v=3">
+<link rel="stylesheet" href="css/base/theme.css?v=4">
 <link rel="stylesheet" href="css/base/pref-combo.css">
-<link rel="stylesheet" href="css/base/mobile.css?v=38">
+<link rel="stylesheet" href="css/base/mobile.css?v=39">
 </head>
 <body>
+<div class="dot-grid" aria-hidden="true"><canvas></canvas></div>
 <div class="dim-overlay" aria-hidden="true"></div>
 <section class="thumb" data-stage-w="1920" data-stage-h="1080" data-fit="contain" data-mobile-w="700" data-section-name="Hero">
   <div class="thumb-stage">
@@ -557,7 +560,9 @@
   <div class="cursor cursor--yellow"><img class="cursor-arrow" src="assets/home/thumb/cursor-claude.svg" alt=""><span class="cursor-chip">Claude-chan</span></div>
 </div>
 <script src="js/pages/lang.js?v=34"></script>
-<script src="js/pages/fit-stage.js?v=6"></script>
+<script src="js/base/chrome-scale.js?v=1"></script>
+<script src="js/pages/fit-stage.js?v=7"></script>
+<script src="js/pages/dot-grid.js?v=3"></script>
 <script src="js/pages/thumb.js?v=2"></script>
 <script src="js/pages/img-enter.js?v=3"></script>
 <script src="js/pages/intro.js?v=2"></script>
@@ -572,7 +577,8 @@
 <script src="js/pages/visitor-chat.js?v=7"></script>
 <script src="js/pages/share.js?v=1"></script>
 <script src="js/pages/scroll-fx.js"></script>
-<script src="js/pages/section-indicator.js?v=4"></script>
+<script src="js/base/pill-menu.js?v=1"></script>
+<script src="js/pages/section-indicator.js?v=5"></script>
 <script src="js/pages/theme.js"></script>
 <script src="js/pages/cursor-guide.js?v=3"></script>
 </body>

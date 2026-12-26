@@ -10,6 +10,8 @@ html[data-theme="dark"] {
   --canvas: #212121;
   --canvas-tile: url("../../assets/home/thumb/bg-dot-dark.png");
   --canvas-tile-size: 18px;
+  --canvas-dot: #464646;
+  --canvas-dot-active: #fff;
 
   --text-strong: #fff;
   --text-default: rgba(255, 255, 255, .9);

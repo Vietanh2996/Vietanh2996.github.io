@@ -1,0 +1,6 @@
+/* Entrance of texts and figures on the case pages (js/base/case-reveal.js, which also runs the motion). The <head> script sets
+   html.reveal-wait so nothing flashes before the script has split the page into units; if the script never runs, the page shows after 2.5s. */
+html.reveal-wait .case-main { opacity: 0; animation: case-reveal-failsafe 0s 2.5s forwards; }
+@keyframes case-reveal-failsafe { to { opacity: 1; } }
+.case .is-unseen { opacity: 0; }
+@media print { .case .is-unseen { opacity: 1; } }
