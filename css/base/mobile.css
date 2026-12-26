@@ -94,7 +94,7 @@
   /* ---------- wandering cursors: the wander keyframes / rest spot run over --vw (set on #cursor-layer by thumb.js); shrink it by the
      name chip width (+ a few px) so the chip never runs off the right edge. --cur-pad is read by img-enter.js / cursor-guide.js too. ---------- */
   .cursor { --cursor-scale: .45; }       /* smaller than desktop's .7 so they cover less content */
-  .cursor--yellow { --cur-pad: 74px; }   /* chip width at that scale + a few px */
+  .cursor--yellow { --cur-pad: 74px; --clawd-w: 56px; }   /* chip width at that scale + a few px */
   .cursor--pink { --cur-pad: 58px; }
   .cursor--pink, .cursor--yellow {
     --vw: calc(100vw - var(--cur-pad));
