@@ -30,7 +30,6 @@
   /* no Figma variable */
   --engineer-highlight: rgba(255, 241, 171, .6);
   --chrome-shadow: 0 0 .5px rgba(0, 0, 0, .18), 0 3px 8px rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .1);
-  --chrome-drop: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .1)); /* Figma figjam.pill.left / sidebar.right */
   --chrome-ui-shadow: 0 1px 3px rgba(0, 0, 0, .1); /* Figma DLT/DLT frame and Zoom */
 }
 
@@ -83,7 +82,7 @@ body::before {
   transition: opacity 180ms ease-out, filter 180ms ease-out;
 }
 body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
-  opacity: .35; filter: var(--chrome-drop) blur(3px);
+  opacity: .35; filter: blur(3px);
   transition: opacity 200ms ease-out, filter 200ms ease-out;
 }
 
@@ -126,7 +125,7 @@ body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
 .pill-left {
   left: calc(12px * var(--s)); top: calc(12px * var(--s)); transform-origin: 0 0; height: 48px; padding: 8px;
   display: flex; align-items: center;
-  background: var(--bg-white); border-radius: 13px; filter: var(--chrome-drop);
+  background: var(--bg-white); border-radius: 13px; box-shadow: var(--chrome-ui-shadow);
 }
 .pl-menu {
   display: flex; align-items: center; padding: 0 4px 0 0; border: 0; border-radius: 5px; background: none;
@@ -151,7 +150,7 @@ body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
   right: calc(12px * var(--s)); top: calc(12px * var(--s)); transform-origin: 100% 0; width: max-content;   /* hugs avatar + share button */
   display: flex; align-items: center; justify-content: flex-end; gap: 8px;
   padding: 8px 8px 8px 12px;
-  background: var(--bg-white); border-radius: 16px; filter: var(--chrome-drop);
+  background: var(--bg-white); border-radius: 16px; box-shadow: var(--chrome-ui-shadow);
 }
 .sr-avatar { display: flex; align-items: center; }
 .sr-avatar > .sr-av { width: 32px; height: 32px; flex: none; border-radius: 50%; }   /* 3 avatars overlap by 8px, later ones on top */
@@ -219,11 +218,7 @@ body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
 .sq { position: absolute; width: 83.845px; height: 83.845px; background: var(--accent-yellow-solid); box-shadow: var(--chrome-shadow); }
 .sq3 { left: 9.93px; top: 12.29px; transform: rotate(-15deg); }
 .sq2 { left: 14.24px; top: 5.84px; transform: rotate(-7.5deg); }
-.curly { position: absolute; left: 19.34px; top: 0; width: 83.845px; height: 83.845px; filter: drop-shadow(0 0 .25px rgba(0,0,0,.18)) drop-shadow(0 3px 4px rgba(0,0,0,.1)) drop-shadow(0 1px 1.5px rgba(0,0,0,.1)); }
-.curly-clip { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url("../../assets/home/thumb/sticky-mask.svg") no-repeat 0 0 / 83.845px 83.845px; mask: url("../../assets/home/thumb/sticky-mask.svg") no-repeat 0 0 / 83.845px 83.845px; }
-.curly-fill { position: absolute; inset: 0; background: var(--accent-yellow-solid); }
-.curly-shadow { position: absolute; left: -24.07px; top: 7.6px; width: 77.804px; height: 13.483px; background: rgba(0,0,0,.3); filter: blur(12.899px); transform: rotate(-41.91deg); }
-.curl { position: absolute; left: 2.55px; top: 3.4px; width: 22.7px; height: 20.55px; }
+.curly { position: absolute; left: 11.34px; top: -8px; width: 100px; height: 100px; }   /* the note with its curl and shadows as one image (8px room for the shadow): masks, blur and filters live in the fixed toolbar were redrawn on every scroll frame */
 .tb-shapes { flex: none; width: 100px; height: 80px; }
 .tb-flat { display: flex; align-items: center; flex: none; height: 80px; padding: 0 8px; }
 .fi { position: relative; flex: none; width: 56px; height: 56px; }

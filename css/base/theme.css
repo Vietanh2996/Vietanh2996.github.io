@@ -26,14 +26,22 @@ html[data-theme="dark"] {
   --ink: #f5f5f5;
   --dim: rgba(30, 30, 30, .55);
   --engineer-highlight: rgba(255, 205, 41, .28);
-  --chrome-drop: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .4));
   --chrome-ui-shadow: 0 1px 3px rgba(0, 0, 0, .4);
 }
 
-/* single-colour (black) chrome icons -> white; colourful illustrations (marker, sticky, shapes, emoji, move) stay as they are */
-html[data-theme="dark"] :is(.pl-logo img, .pl-chev, .sr-chev, .pl-page img, .zoom-plus, .ins-plus img, .tb-flat img, .tb-move img:last-child, .ins--align img) {
-  filter: invert(1);
-}
+/* single-colour (black) chrome icons -> white copies, made from the same SVGs (assets/shared/icons/dark). Images, not filter: invert(): a filter inside
+   the fixed bars is redrawn on every scroll frame. Colourful illustrations (marker, sticky, shapes, emoji, move) stay as they are */
+html[data-theme="dark"] .pl-logo img { content: url("../../assets/shared/icons/dark/figma.webp"); }
+html[data-theme="dark"] :is(.pl-chev, .sr-chev) { content: url("../../assets/shared/icons/dark/chevron.webp"); }
+html[data-theme="dark"] .pl-page img { content: url("../../assets/shared/icons/dark/pages.webp"); }
+html[data-theme="dark"] .zoom-plus { content: url("../../assets/shared/icons/dark/zoom-plus.webp"); }
+html[data-theme="dark"] .ins-plus img { content: url("../../assets/shared/icons/dark/plus32.webp"); }
+html[data-theme="dark"] .fi--1 img { content: url("../../assets/shared/icons/dark/icon-1.webp"); }
+html[data-theme="dark"] .fi--2 img { content: url("../../assets/shared/icons/dark/icon-2.webp"); }
+html[data-theme="dark"] .fi--3 img { content: url("../../assets/shared/icons/dark/icon-3.webp"); }
+html[data-theme="dark"] .fi--4 img { content: url("../../assets/shared/icons/dark/icon-4.webp"); }
+html[data-theme="dark"] .tb-move img:last-child { content: url("../../assets/shared/icons/dark/hand.webp"); }
+html[data-theme="dark"] .ins--align img { content: url("../../assets/shared/icons/dark/alignment.webp"); }
 
 /* theme + language combo (.pref-combo): css/base/pref-combo.css, shared with the case pages */
 

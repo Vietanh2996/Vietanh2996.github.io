@@ -9,7 +9,7 @@
 .pill-left, .sidebar-right {
   position: fixed; z-index: 50; scale: var(--s); pointer-events: none; box-sizing: border-box;
   top: calc(12px * var(--s)); display: flex; align-items: center;
-  background: var(--bg-layer-1); filter: var(--shadow-chrome-drop);
+  background: var(--bg-layer-1); box-shadow: var(--shadow-chrome-ui);
 }
 .pill-left {
   left: calc(12px * var(--s)); transform-origin: 0 0; height: 48px; padding: 8px; border-radius: 13px;

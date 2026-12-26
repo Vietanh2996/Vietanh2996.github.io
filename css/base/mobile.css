@@ -28,9 +28,9 @@
     position: fixed; z-index: 3; left: 50%; right: auto; top: auto;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     translate: -50% 0; scale: var(--chrome-scale, .668); transform-origin: 50% 100%;
-    filter: var(--chrome-drop); transition: opacity 180ms ease-out, filter 180ms ease-out;
+    transition: opacity 180ms ease-out, filter 180ms ease-out;
   }
-  body.is-spotlight > .pref-combo { opacity: .35; filter: var(--chrome-drop) blur(3px); transition: opacity 200ms ease-out, filter 200ms ease-out; }
+  body.is-spotlight > .pref-combo { opacity: .35; filter: blur(3px); transition: opacity 200ms ease-out, filter 200ms ease-out; }
   /* dotted canvas: on the body itself, scrolling with the page, instead of the fixed full-screen layer. iOS Safari paints the strips
      under the status bar and the floating address bar from fixed layers that touch the screen edge, using their plain colour, so the
      dots stopped at the bars (looked cut off). A normal page background runs under both bars like any page (viewport-fit=cover). */
