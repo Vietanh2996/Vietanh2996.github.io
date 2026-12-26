@@ -385,3 +385,7 @@ html.intro-on .cursor--pink:not(.he-fly):not(.he-free), html.intro-on .cursor--y
   scale: var(--k); transform-origin: 5.7px 5.8px; opacity: 0; transition: opacity .2s ease-out; }
 .cursor--you.is-on { opacity: 1; }
 .cursor--you .cursor-chip { justify-content: flex-start; width: max-content; max-width: 520px; white-space: normal; }
+
+/* ---------- blocks waiting for their entrance (js/pages/home-reveal.js) ---------- */
+.is-unseen { opacity: 0 !important; }
+@media print { .is-unseen { opacity: 1 !important; } }
