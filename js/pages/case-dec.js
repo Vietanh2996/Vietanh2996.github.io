@@ -108,7 +108,7 @@
   addEventListener('pointerup', function () { if (x0 === null) return; x0 = null; r.classList.remove('is-dragging'); });
 })();
 
-/* DEC s02 hero: the phone rises a little from below each time the card scrolls into view (CSS: .dec-hero.is-armed / .is-in).
+/* DEC s02 hero: the phone swings up from below each time a good part of the card (45%, or half the screen) is in view (CSS: .dec-hero.is-armed / .is-in).
    Armed only once JS runs, so without JS the phone just sits in place. Re-arms when the card has fully left the screen. */
 (function () {
   var f = document.querySelector('.dec-hero');
@@ -116,10 +116,10 @@
   f.classList.add('is-armed');
   new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (e.isIntersecting && e.intersectionRatio >= 0.25) f.classList.add('is-in');
+      if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .5)) f.classList.add('is-in');
       else if (!e.isIntersecting) f.classList.remove('is-in');
     });
-  }, { threshold: [0, 0.25] }).observe(f);
+  }, { threshold: [0, .1, .2, .3, .4, .45, .5, .6, .7, .8] }).observe(f);
 })();
 
 /* DEC s07 on phone (≤767): parallax. Each layer moves by (its distance from the screen centre) × its own factor,

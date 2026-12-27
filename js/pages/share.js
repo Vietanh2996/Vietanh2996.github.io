@@ -9,10 +9,15 @@
   if (og) url.value = og.content;
 
   function t(k, f) { return window.I18N ? I18N.t(k, f) : f; }
+  function say(text) {   // label swap, out of a blur
+    if (copy.textContent === text) return;
+    copy.textContent = text;
+    if (copy.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) copy.animate([{ color: 'transparent', filter: 'blur(4px)' }, { filter: 'blur(0px)' }], { duration: 250, easing: 'ease-out' });
+  }
   function open(on) {
     pop.hidden = !on; btn.setAttribute('aria-expanded', on);
     if (on) { url.focus(); url.select(); }
-    else { clearTimeout(resetT); copy.textContent = t('share.copy', 'Copy link'); }
+    else { clearTimeout(resetT); say(t('share.copy', 'Copy link')); }
   }
   btn.addEventListener('click', function () { open(pop.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) open(false); });
@@ -20,8 +25,8 @@
 
   copy.addEventListener('click', function () {
     function done() {
-      copy.textContent = t('share.copied', 'Copied');
-      clearTimeout(resetT); resetT = setTimeout(function () { copy.textContent = t('share.copy', 'Copy link'); }, 2000);
+      say(t('share.copied', 'Copied'));
+      clearTimeout(resetT); resetT = setTimeout(function () { say(t('share.copy', 'Copy link')); }, 2000);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url.value).then(done, fallback);
     else fallback();

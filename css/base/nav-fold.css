@@ -1,0 +1,42 @@
+/* Phones: scrolling down folds the chrome; scrolling up brings the rest back. What stays: back (home: Figma button) + the page name,
+   VA's avatar with its arrow, Share, and on case pages the quick summary button.
+   js/base/nav-fold.js sets html.nav-fold and animates the widths of the folded pieces. Load last. */
+@media (max-width: 767px) {
+  html.nav-fold :is(.pill-left .pl-file, .case-dock .pref-combo),
+  html.sum-run .case-dock .pref-combo {
+    width: 0; min-width: 0; padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; opacity: 0; filter: blur(var(--blur-fold)); overflow: hidden; visibility: hidden;
+  }
+  /* avatars shrink into their own centre: they keep their 32px, the negative margin gives the room back (.sr-ai: + the 8px flex gap) */
+  html.nav-fold .sidebar-right :is(.sr-avatar > .sr-av + .sr-av, .sr-ai) { scale: 0; opacity: 0; filter: blur(var(--blur-swap)); visibility: hidden; }
+  html.nav-fold .sidebar-right .sr-avatar > .sr-av + .sr-av { margin-right: -24px; }
+  html.nav-fold .sidebar-right .sr-ai { margin-right: -40px; }
+  html.nav-fold .case-nav .pill-left { max-width: calc(100vw / var(--s) - 131px - 34px); }   /* only VA + Share (131px) on the right now: more room for a long name */
+  /* home at the bigger phone scale: tighter gaps, so both bars fit side by side; the cursors keep their old size */
+  .pill-left .pl-menu + .pl-file { min-width: 0; }
+  .pill-left .pl-menu ~ .pl-div { margin: 0 4px; }
+  .sr-ai { margin-left: 0; }
+  .cursor { --k: calc(.668 * var(--cursor-scale, .7)); }
+
+  .pill-left:has(.is-folding) { max-width: none !important; }
+  .is-folding { overflow: hidden !important; visibility: visible !important; flex-shrink: 0; }
+
+  /* case pages: the chevron alone, with a finger-sized hit area */
+  .pl-back { position: relative; transition: padding .3s cubic-bezier(.22, 1, .36, 1); }
+  .pl-back .pl-chev { transition: margin .3s cubic-bezier(.22, 1, .36, 1); }
+  html.nav-fold .pl-back { padding: 0 4px; }
+  html.nav-fold .pl-back .pl-chev { margin-right: 0; }
+  html.nav-fold .pl-back::after { content: ""; position: absolute; inset: -16px; }
+
+  .case-dock .sum-pill__in { transition: padding .3s cubic-bezier(.22, 1, .36, 1), scale .25s cubic-bezier(.2, .8, .2, 1); }
+  html.nav-fold .case-dock .sum-pill__in { padding-right: 24px; }
+
+  /* home: the bottom bar is only theme | language, so it leaves as a whole */
+  body > .pref-combo {
+    transition: translate .3s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, filter .25s ease, visibility 0s;
+  }
+  html.nav-fold body > .pref-combo {
+    translate: -50% 28px; opacity: 0; filter: blur(var(--blur-panel)); visibility: hidden; pointer-events: none;
+    transition: translate .3s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, filter .25s ease, visibility 0s .3s;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .pl-back, .pl-back .pl-chev, body > .pref-combo, .case-dock .sum-pill__in { transition: none !important; } }

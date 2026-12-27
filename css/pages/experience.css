@@ -5,6 +5,7 @@
 /* Full viewport height, bar block centred; room left around it for photos later.
    The whole section is the hover area; one zone is always active (picked by x, kept when the pointer leaves). */
 .stage-section.experience { position: relative; z-index: 0; display: flex; align-items: center; height: 100svh; }   /* z 0 = own stacking context under .dim-overlay (z 1), so the About spotlight blurs it like the rest of the page */
+.exp-pin { width: 100%; }   /* phones: what holds the block still mid-screen (css/base/mobile.css) */
 .exp-fit { position: relative; width: 100%; height: calc(300px * var(--stage-scale, 1)); }
 .exp-canvas {
   position: absolute; top: 0; left: calc(50% - 1101px * var(--stage-scale, 1));
@@ -35,11 +36,11 @@
   position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); margin: 0;
   translate: -50% -50%; rotate: var(--r); box-sizing: border-box; border: 5px solid #fff; border-radius: var(--rad); overflow: hidden; background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 3px 8px rgba(0, 0, 0, .1), 0 0 .5px rgba(0, 0, 0, .18);
-  transition: scale .22s cubic-bezier(.4, 0, .6, 1), opacity .22s ease;
+  transition: scale .22s cubic-bezier(.4, 0, .6, 1), opacity .22s ease, filter .22s ease;
 }
 .exp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.exp-ph.is-swap { scale: .6; opacity: 0; }
-.exp-ph.is-back { transition: scale .45s cubic-bezier(.3, 1.5, .5, 1), opacity .2s ease; }
+.exp-ph.is-swap { scale: .6; opacity: 0; filter: blur(var(--blur-panel)); }
+.exp-ph.is-back { transition: scale .45s cubic-bezier(.3, 1.5, .5, 1), opacity .2s ease, filter .3s ease; }
 @media (prefers-reduced-motion: reduce) { .exp-ph { transition: none; } }
 /* stage quote (Figma 3988:47590): Caveat 700 80/80, black 90%, centred, 797px wide (wraps to two lines), its top 306px above the bar's
    stage top. One per zone (data-quote, placeholder for now); cross-fades on a zone change. */
@@ -61,9 +62,9 @@
 .exp-ind {
   --ic: #f24822; --tc: #dc3412; --glow: rgba(242, 72, 34, .4);
   position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none;
-  opacity: 0; transition: opacity .18s ease;
+  opacity: 0; filter: blur(var(--blur-swap)); transition: opacity .18s ease, filter .2s ease;
 }
-.exp-ind.is-on { opacity: 1; }
+.exp-ind.is-on { opacity: 1; filter: none; }
 .exp-ind[data-z="2"] { --ic: #0d99ff; --tc: #007be5; --glow: rgba(13, 153, 255, .4); }
 .exp-ind[data-z="3"] { --ic: #9747ff; --tc: #8638e5; --glow: rgba(151, 71, 255, .4); }
 .exp-ind[data-z="4"] { --ic: #ff24bd; --tc: #ea10ac; --glow: rgba(255, 36, 189, .4); }
@@ -89,8 +90,8 @@
 .exp-logos img { position: absolute; inset: 0; width: 40px; height: 40px; }   /* the PNGs carry their own white disc + soft shadow; no CSS shadow (it drew a second ring) */
 .exp-logos img.is-in { animation: exp-logo-in .35s cubic-bezier(.3, 1.4, .5, 1) both; }
 .exp-logos img.is-out { animation: exp-logo-out .2s ease-in both; }
-@keyframes exp-logo-in { from { scale: .4; opacity: 0; } }
-@keyframes exp-logo-out { to { scale: .4; opacity: 0; } }
+@keyframes exp-logo-in { from { scale: .4; opacity: 0; filter: blur(var(--blur-swap)); } }
+@keyframes exp-logo-out { to { scale: .4; opacity: 0; filter: blur(var(--blur-swap)); } }
 /* company name: JS sets the width (transitioned, so the pill eases to the new length); the old name slides up and out, the new one in from below */
 .exp-co { position: relative; display: block; height: 31px; overflow: hidden; transition: width .35s cubic-bezier(.2, .8, .2, 1); font: 400 24px/31px "Cal Sans", sans-serif; color: #000; }
 .exp-co.no-anim { transition: none; }

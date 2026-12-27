@@ -320,8 +320,8 @@
     node.style.transformOrigin = (e ? (e[2] - e[1]) / 2 : 24) + 'px 50%';
     if (reduced.matches) { if (out && node.parentNode) node.parentNode.removeChild(node); return; }
     kf = out
-      ? [{ transform: 'scale(1) rotate(0deg)', opacity: 1 }, { transform: 'scale(.3) rotate(25deg)', opacity: 0 }]
-      : [{ transform: 'scale(.3) rotate(-25deg)', opacity: 0 }, { transform: 'scale(1) rotate(0deg)', opacity: 1 }];
+      ? [{ transform: 'scale(1) rotate(0deg)', opacity: 1, filter: 'blur(0px)' }, { transform: 'scale(.3) rotate(25deg)', opacity: 0, filter: 'blur(4px)' }]
+      : [{ transform: 'scale(.3) rotate(-25deg)', opacity: 0, filter: 'blur(4px)' }, { transform: 'scale(1) rotate(0deg)', opacity: 1, filter: 'blur(0px)' }];
     o = out ? { duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' } : { duration: 440, easing: 'cubic-bezier(.34,1.7,.5,1)', fill: 'backwards' };
     var a = node.animate(kf, o);
     if (out) a.onfinish = function () { if (node.parentNode) node.parentNode.removeChild(node); };

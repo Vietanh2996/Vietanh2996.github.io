@@ -228,13 +228,14 @@
 .dec-hero__t--light { font-weight: 300; text-transform: none; }
 .dec-hero__t--tag { font-family: "Darker Grotesque", var(--case-font-text); font-weight: 500; text-transform: none; line-height: 1.1667; }
 .dec-hero .dec-hero__phone { position: absolute; z-index: 2; left: var(--ph-l); top: var(--ph-t); width: var(--ph-w); height: auto; max-width: none;
-  transform: translateY(var(--ph-from, 0)); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
-.dec-hero.is-armed .dec-hero__phone { --ph-from: 14cqw; }
-.dec-hero.is-armed.is-in .dec-hero__phone { --ph-from: 0; }
-@media (prefers-reduced-motion: reduce) { .dec-hero__phone { transition: none; } .dec-hero.is-armed .dec-hero__phone { --ph-from: 0; } }
+  transform-origin: 50% 100%; }
+/* Entrance: a short straight rise reads as part of the scroll (same direction, same pace), so the phone comes from almost out of the card,
+   turning upright and growing, and starts only when a good part of the card shows. */
+.dec-hero.is-armed:not(.is-in) .dec-hero__phone { transform: translateY(var(--ph-from, 44cqw)) rotate(10deg) scale(.86); opacity: 0; filter: blur(var(--blur-panel)); }
+.dec-hero.is-armed.is-in .dec-hero__phone { transition: transform 1.5s cubic-bezier(.2, 1.08, .32, 1) .15s, opacity .3s ease .15s, filter .7s ease .15s; }
 @media (max-width: 767px) {
   .dec-hero__stage { --hh: 1397; --ph-l: 18.534%; --ph-t: 10.021%; --ph-w: 65.751%; --lg-w: 132.135%; --lg-t: 32.788%; --lg-h: 35.564%;
-    --t-mid: 49.177%; --t-bot: 94.56%; --t-top: 2.863%; }
+    --t-mid: 49.177%; --t-bot: 94.56%; --t-top: 2.863%; --ph-from: 70cqw; }
 }
 .dec-prodbox { position: relative; flex: none; width: calc(375 * var(--case-u)); aspect-ratio: 375 / 214; background: #fff; border-radius: calc(16 * var(--case-u)); overflow: hidden; }
 /* ảnh Product list giữ nền trắng gốc → bọc khung trắng bo góc, sang dark vẫn là một tấm thẻ trắng gọn */

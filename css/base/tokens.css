@@ -1,3 +1,6 @@
+/* Blur of a show / hide / swap (_plan/ui-rules-draft.md, rule 2): swap = icon, logo, short text; fold = a piece of a bar; panel = menu, popup, card */
+:root { --blur-swap: 4px; --blur-fold: 6px; --blur-panel: 10px; }
+
 /* ==========================================================================
    Design tokens for the whole site (index.html, work/*.html). Load FIRST on every page.
    Proposal approved 2026-11-28: _review/ds-proposal.html
