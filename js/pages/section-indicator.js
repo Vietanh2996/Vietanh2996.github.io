@@ -74,13 +74,13 @@
 
     prev.classList.add('is-out');
     var outAnim = prev.animate(
-      [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-6px)', opacity: 0 }],
+      [{ transform: 'translateY(0)', opacity: 1, filter: 'blur(0px)' }, { transform: 'translateY(-6px)', opacity: 0, filter: 'blur(4px)' }],
       { duration: TEXT_MS, easing: 'cubic-bezier(0, 0, .2, 1)', fill: 'forwards' }
     );
     outAnim.onfinish = function () { if (prev.parentNode) prev.parentNode.removeChild(prev); };
 
     next.animate(
-      [{ transform: 'translateY(6px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+      [{ transform: 'translateY(6px)', opacity: 0, filter: 'blur(4px)' }, { transform: 'translateY(0)', opacity: 1, filter: 'blur(0px)' }],
       { duration: TEXT_MS, easing: 'cubic-bezier(0, 0, .2, 1)' }
     );
 

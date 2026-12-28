@@ -31,12 +31,24 @@
     label.textContent = text;
     var w1 = pill.offsetWidth;
     if (w0 && w0 !== w1 && !calm.matches) pill.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 320, easing: OUT });
-    if (!calm.matches) label.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: OUT });
+    if (!calm.matches) label.animate([{ opacity: 0, translate: '0 6px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0px)' }], { duration: 260, easing: OUT });
   }
-  function rest() { label.textContent = t('sum.open', 'Quick summary'); nav.style.setProperty('--sum-w', pill.offsetWidth + 'px'); labels(); }
+  function rest() { label.textContent = t('sum.open', 'Quick summary'); labels(); }
   function labels() { [].forEach.call(card.querySelectorAll('[data-i18n-label]'), function (b) { b.dataset.en = b.dataset.en || b.getAttribute('aria-label'); b.setAttribute('aria-label', t(b.dataset.i18nLabel, b.dataset.en)); }); }
   pill.hidden = false; rest();
   var light = window.PillLight && PillLight.attach(pill, { busy: function () { return state === 'run'; }, paused: function () { return state === 'open'; } });
+
+  /* phones: summary + theme + language share one bar at the bottom (.case-dock); wider screens keep them apart */
+  var phone = matchMedia('(max-width: 767px)'), combo = nav.querySelector('.pref-combo'), comboHome = combo.parentNode, dock = document.createElement('div');
+  dock.className = 'case-dock';
+  function place() {
+    if (phone.matches) { dock.appendChild(pill); dock.appendChild(combo); nav.appendChild(dock); }
+    else if (dock.isConnected) { nav.appendChild(pill); comboHome.insertBefore(combo, comboHome.firstChild); dock.remove(); }
+    if (light) light.move(phone.matches ? dock : pill, phone.matches ? 200 : 420);   // phone: a tighter halo, the browser cuts whatever passes the bottom of the page area
+  }
+  place();
+  phone.addEventListener('change', place);
+  function running(on) { NavFold.morph([combo], function () { root.classList.toggle('sum-run', on); }); }   // the bar is all status while it runs
   document.addEventListener('langchange', function () { if (state !== 'run') rest(); });
   if (document.fonts) document.fonts.ready.then(function () { if (state !== 'run') rest(); });
 
@@ -160,7 +172,7 @@
   /* ---------- the show ---------- */
   function block(e) { e.preventDefault(); }
   function begin() {
-    state = 'run'; y0 = scrollY; root.classList.add('sum-run');
+    state = 'run'; y0 = scrollY; running(true);
     if (window.CaseReveal) CaseReveal.flush();   // nothing may still be waiting for its entrance when the cursor gets there
     stage = el('sum-stage', document.body);
     ['tl', 'tr', 'bl', 'br'].forEach(function (c) { el('edge-blur edge-blur--' + c, stage); });
@@ -172,7 +184,7 @@
     cur = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     cursor.style.translate = cur.x + 'px ' + cur.y + 'px';
     follow();
-    cursor.animate([{ opacity: 0, scale: '.4' }, { opacity: 1, scale: '1' }], { duration: 360, easing: OUT });
+    cursor.animate([{ opacity: 0, scale: '.4', filter: 'blur(4px)' }, { opacity: 1, scale: '1', filter: 'blur(0px)' }], { duration: 360, easing: OUT });
     requestAnimationFrame(function () { if (stage) stage.classList.add('is-in'); });
   }
   async function play() {
@@ -204,7 +216,7 @@
     say(t('sum.gather', 'Putting it together…'));
     await Promise.all(flights); if (me.off) return;
     await wait(160); if (me.off) return;
-    [cursor, clawd].forEach(function (e) { e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }); });
+    [cursor, clawd].forEach(function (e) { e.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(4px)' }], { duration: 260, fill: 'forwards' }); });
     /* the stack squares up, swells and melts while the card grows out of it */
     slips.forEach(function (s, j) {
       var up = s.end.translate.split(' ');
@@ -219,7 +231,7 @@
   }
   function end() {   // leave the page as it was before the show
     if (run) run.off = true; run = null;
-    EdgeGlow.hide(); root.classList.remove('sum-run'); main.inert = false;
+    EdgeGlow.hide(); running(false); main.inert = false;
     if (stage) { var s = stage; stage = null; s.classList.remove('is-in'); setTimeout(function () { s.remove(); }, 450); }
     scrollTo({ top: y0, behavior: 'instant' });
     rest();
@@ -249,7 +261,7 @@
     state = 'idle'; if (light) light.wake(); nav.inert = main.inert = false; root.classList.remove('sum-open');
     var fin = function () { scrim.hidden = true; if (then) then(); else pill.focus({ preventScroll: true }); };
     if (calm.matches) return fin();
-    card.animate([{ translate: '0 0', scale: '1' }, { translate: '0 24px', scale: '.96' }], { duration: 200, easing: 'ease-in' });
+    card.animate([{ translate: '0 0', scale: '1', filter: 'blur(0px)' }, { translate: '0 24px', scale: '.96', filter: 'blur(10px)' }], { duration: 200, easing: 'ease-in' });
     scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.then(function (a) { fin(); a.cancel(); });
   }
   function jump(src) {   // from a point in the card to the place it came from

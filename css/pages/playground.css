@@ -82,8 +82,8 @@ html[data-theme="dark"] .pg-sat { background: rgba(255, 255, 255, .08); border-c
 .pg-sat--tall .pg-shot { aspect-ratio: auto; height: 540px; }
 .pg-shot { position: relative; aspect-ratio: 1.66; overflow: hidden; border-radius: 6px; background: #efefef; }
 .pg-shot img { position: absolute; left: 0; top: 0; display: block; width: 100%; }
-.pg-shot--cycle img { height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .7s ease; }   /* cross-fades between the project's screens */
-.pg-shot--cycle img.is-on { opacity: 1; }
+.pg-shot--cycle img { height: 100%; object-fit: cover; object-position: top; opacity: 0; filter: blur(var(--blur-panel)); transition: opacity .7s ease, filter .7s ease; }   /* cross-fades between the project's screens */
+.pg-shot--cycle img.is-on { opacity: 1; filter: none; }
 .pg-shot--scroll img { height: auto; will-change: transform; }   /* full page, slid up by js/pages/playground.js */
 @media (prefers-reduced-motion: reduce) {
   .pg-sat { transition: opacity .2s linear; }

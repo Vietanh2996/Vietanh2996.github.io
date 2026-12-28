@@ -65,16 +65,16 @@ html[data-theme="dark"] .tm-slide.is-active::before { box-shadow: inset 0 0 0 1p
   translate: 0 calc((1 - var(--prog)) * var(--tm-peek)); scale: calc(1 - (1 - var(--prog)) * .04);
   transition: none;
 }
-.tm-slides .tm-slide.is-prev > * { opacity: var(--prog); transition: none; }   /* .tm-slides up front: must beat .tm-slide:not(.is-active) > * further down */
+.tm-slides .tm-slide.is-prev > * { opacity: var(--prog); filter: blur(calc((1 - var(--prog)) * var(--blur-fold))); transition: none; }   /* .tm-slides up front: must beat .tm-slide:not(.is-active) > * further down */
 /* just became the next card (JS .is-arrive, ~1.2s): slide down out from under the top card, slowly, once the top card has settled */
 .tm-slide.is-next.is-arrive { transition: translate .8s .2s cubic-bezier(.25, .8, .25, 1), scale .8s .2s cubic-bezier(.25, .8, .25, 1), opacity .8s .2s ease-out; }
 /* thrown off to the right (= back): it lands in the peek spot, so it flies out and fades like a forward throw first */
 .tm-slide.is-next.is-throw { translate: var(--dx, 0px) 0; opacity: 0;
   transition: translate .45s cubic-bezier(.2, .8, .2, 1), rotate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease-out; }
 .tm-slide.is-next.is-throw > * { opacity: 0; }
-.tm-slide > * { transition: opacity .3s ease-out; }
-.tm-slide:not(.is-active) > * { opacity: 0; }
-.tm-slide.is-next > * { opacity: var(--prog); transition: none; }
+.tm-slide > * { transition: opacity .3s ease-out, filter .3s ease-out; }
+.tm-slide:not(.is-active) > * { opacity: 0; filter: blur(var(--blur-fold)); }
+.tm-slide.is-next > * { opacity: var(--prog); filter: blur(calc((1 - var(--prog)) * var(--blur-fold))); transition: none; }
 .tm-slides.is-dragging .tm-slide.is-next, .tm-slides.is-dragging .tm-slide.is-next > * { transition: none; }
 .tm-slides.is-init .tm-slide, .tm-slides.is-init .tm-slide > * { transition: none; }   /* first placement: no fade from the default state */
 /* swipe hint: a soft, slow double nudge of the top card (lift a little, tilt, settle; twice) */

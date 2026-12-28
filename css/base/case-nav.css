@@ -5,7 +5,7 @@
 /* --s is set inline by js/base/case-nav.js (WebKit on iOS can't do the tan(atan2()) trick). CSS below is only the fallback before / without JS. */
 .case-nav { --s: .75; }
 @supports (scale: tan(atan2(100vw, 1920px))) { .case-nav { --s: clamp(.75, tan(atan2(100vw, 1920px)), .9); } }
-@media (max-width: 767px) { .case-nav { --s: .668; } }
+@media (max-width: 767px) { .case-nav { --s: .8; } }
 .pill-left, .sidebar-right {
   position: fixed; z-index: 50; scale: var(--s); pointer-events: none; box-sizing: border-box;
   top: calc(12px * var(--s)); display: flex; align-items: center;
@@ -53,7 +53,8 @@
     top: calc((100dvh - 16px - env(safe-area-inset-bottom, 0px) - 12px * var(--s)) / var(--s));
     translate: 50% -100%;
   }
-  .pill-left { max-width: calc(100vw / var(--s) - 179px - 48px); }
+  .pill-left { max-width: calc(100vw / var(--s) - 179px - 34px); }
+  .pill-left, .sidebar-right { margin-top: env(safe-area-inset-top, 0px); }   /* viewport-fit=cover (needed so the page shows behind Safari's address bar): stay below the clock */
 }
 /* room under the fixed bar for the first section */
-@media (max-width: 1023px) { .case .case-s--first { padding-top: 96px; } }   /* phone + tablet: bar ~57px tall at --s .75, ~51px at .668 */
+@media (max-width: 1023px) { .case .case-s--first { padding-top: 96px; } }   /* phone + tablet: bar ~57px tall at --s .75, ~48px at .8 */

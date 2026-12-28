@@ -5,11 +5,12 @@
    Hero + Experience scale in js/pages/fit-stage.js (data-mobile-w); About / Marquee / Work override --stage-scale here
    (tan(atan2(a, b)) = a / b as a plain number, same trick as css/base/case-nav.css).
    ========================================================================== */
+@keyframes dots-hold { to { transform: translateY(60000px); } }
 @media (max-width: 767px) {
 
   /* ---------- chrome: only the top bars (file / page name, avatars + share) and the theme + language combo ---------- */
   .toolbar, .zoom-help { display: none !important; }
-  /* top bars at Figma's phone size: chrome scale .668 (js/base/chrome-scale.js), 22px from the top, 11 / 10px from the sides */
+  /* top bars at Figma's phone size: chrome scale up to .8 (js/base/chrome-scale.js; Figma has .668, too small to tap), 22px from the top, 11 / 10px from the sides */
   .pill-left { left: 11px; top: 22px; }
   .sidebar-right { right: 10px; top: 22px; }
 
@@ -27,15 +28,31 @@
   body > .pref-combo {
     position: fixed; z-index: 3; left: 50%; right: auto; top: auto;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    translate: -50% 0; scale: var(--chrome-scale, .668); transform-origin: 50% 100%;
+    translate: -50% 0; scale: var(--chrome-scale, .8); transform-origin: 50% 100%;
     transition: opacity 180ms ease-out, filter 180ms ease-out;
   }
   body.is-spotlight > .pref-combo { opacity: .35; filter: blur(3px); transition: opacity 200ms ease-out, filter 200ms ease-out; }
-  /* dotted canvas: on the body itself, scrolling with the page, instead of the fixed full-screen layer. iOS Safari paints the strips
-     under the status bar and the floating address bar from fixed layers that touch the screen edge, using their plain colour, so the
-     dots stopped at the bars (looked cut off). A normal page background runs under both bars like any page (viewport-fit=cover). */
+  /* dotted canvas: stands still while the page scrolls (user, 2026-12-27), and reaches behind Safari's bars. Two layers on the same lattice, both
+     --over taller than the screen at each end; .dot-grid itself is as long as the page and clips them, so they never make it longer.
+     - .dot-pin: sticky, so the browser pins it and it doesn't shake. 0x0 with the dots overflowing it, or Safari takes it for a footer and paints
+       its address bar solid (_plan/ui-rules-draft.md, rule 1). Opaque. Live dots (js/pages/dot-grid.js) or the tile image (::before)
+     - .dot-grid::before, under it: only seen where Safari cuts pinned boxes off (behind the clock and the address bar). Part of the page, moved
+       along by a scroll-driven animation. That shakes a little on iPhone (why it isn't used for the whole canvas), which the bar's blur hides.
+       Safari 26.4+: runs off the main thread; display: grid-lanes came in the same version and stands in as the test. Older: plain colour there. */
   body::before { display: none; }
-  body { background: var(--canvas) var(--canvas-tile) 0 0 / calc(var(--canvas-tile-size) * var(--stage-scale, 1)) calc(var(--canvas-tile-size) * var(--stage-scale, 1)) repeat; }
+  body { background: var(--canvas); position: relative; }
+  .dot-grid { --over: 160px; --g: var(--cell, calc(var(--canvas-tile-size) * var(--stage-scale, 1))); display: block; position: absolute; inset: 0; overflow: clip; }
+  .dot-pin { display: block; position: sticky; top: 0; width: 0; height: 0; }
+  .dot-grid::before, .dot-pin::before, .dot-pin canvas { position: absolute; left: 0; top: calc(-1 * var(--over)); width: 100vw; height: calc(100lvh + 2 * var(--over)); }
+  .dot-pin::before { content: ""; background: var(--canvas) var(--canvas-tile) 0 0 / var(--g) var(--g) repeat; }
+  html.dots-on .dot-pin::before { background-image: none; }
+  html:not(.dots-on) .dot-pin canvas { display: none; }
+  @supports (display: grid-lanes) and (animation-timeline: scroll()) {
+    .dot-grid::before {
+      content: ""; background: var(--canvas-tile) 0 0 / var(--g) var(--g) repeat;
+      animation: dots-hold linear both; animation-timeline: scroll(root block); animation-range: 0px 60000px;   /* px range: exactly the scroll position, whatever the page length */
+    }
+  }
   /* iOS 26 Safari bar tint (WebKit LocalFrameView::fixedContainerEdges): Safari hit-tests the middle of the top / bottom edge of the
      fixed-position rect, 4px in, ignoring pointer-events, and walks up from the hit to the first fixed / sticky box that is at least
      90% of the viewport wide (narrower = skipped). That box becomes a "fixed header / footer": the bar under the clock / above the
@@ -73,10 +90,6 @@
     --k: tan(atan2(100vw - 32px, 860px));   /* = the bar block's scale (data-mobile-w 860) */
     display: block; height: calc(6500px * var(--k));   /* scrub length in width units, not vh: no viewport-height maths at all (6500 ≈ 320svh on a 390x844 phone) */
     padding: calc(640px * var(--k)) 0 calc(720px * var(--k));   /* bottom: the photos under the bar reach ~960 */
-    /* its own layer, always. iOS 26 WebKit clips a sticky box to the safe area (below the clock) when no composited layer sits between it
-       and the page root (RenderLayerCompositor::viewportConstrainedSublayers), which cut the photos in a straight line under the status bar.
-       Without this the section only became a layer by overlap, so the cut came and went (seen when scrolling back up into the section). */
-    will-change: transform;
   }
   /* photos: the canvas pans with the scroll, so experience.js shifts .exp-photos back (x 0 = left gutter on screen) and they stay put.
      Phone layout in the ~860 stage px that show: 4 above the quote, 4 under the bar, clear of the quote / title / bar and of zone 4's
@@ -90,10 +103,14 @@
   .exp-ph:nth-child(6) { --mx: 310; --my: -610; }   /* 128x162 */
   .exp-ph:nth-child(7) { --mx: 430; --my: 800; }    /* 261x164 */
   .exp-ph:nth-child(8) { --mx: 735; --my: 880; }    /* 96x123 */
-  /* own compositing layer, and the sideways clip moved from the section onto the sticky block itself: with overflow-x: clip on the
-     section, iOS WebKit re-placed the sticky block a hair off every frame while scrolling, so the whole bar block shook (found with
-     ?cut / ?fix tests on an iPhone, Brave). The clip is still needed, or the 2202px canvas widens the page. */
-  .exp-fit { position: sticky; top: calc(50svh - 130px * var(--stage-scale, 1)); will-change: transform; transform: translateZ(0); overflow-x: clip; }
+  /* .exp-pin holds the block mid-screen while the section scrolls past. Sticky: the browser pins it itself, so it doesn't shake. (A scroll-driven
+     animation instead of sticky shook on the user's iPhone, 2026-12-27: the ticks, quote and photos inside change every frame.)
+     Safari paints its address bar solid when it finds something inside a sticky box at the middle of the screen edge (here: a photo) and that box
+     passes for a footer (_plan/ui-rules-draft.md, rule 1). So .exp-pin is 0 wide and .exp-fit overflows it: too small in every version, also in
+     newer WebKit, which adds the empty space beside a narrow sticky box to its width. An empty layer on top doesn't help, Safari looks through it.
+     The sideways clip sits on .exp-fit, not on the section: there iOS re-placed the pinned block a hair off every frame, so the bar shook. */
+  .exp-pin { position: sticky; top: calc(50svh - 130px * var(--k)); width: 0; will-change: transform; transform: translateZ(0); }
+  .exp-fit { width: 100vw; overflow-x: clip; }
 
   /* ---------- wandering cursors: the wander keyframes / rest spot run over --vw (set on #cursor-layer by thumb.js); shrink it by the
      name chip width (+ a few px) so the chip never runs off the right edge. --cur-pad is read by img-enter.js / cursor-guide.js too. ---------- */

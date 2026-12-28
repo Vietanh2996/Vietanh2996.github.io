@@ -9,10 +9,10 @@ html[data-theme="dark"] :is(.pl-page:hover, .pl-page.is-open) { background: rgba
   position: absolute; top: 52px; left: var(--mx, 100px); min-width: 200px; padding: 8px 0; z-index: 1;
   background: #1e1e1e; border-radius: 13px; box-shadow: 0 2px 5px rgba(0, 0, 0, .15), 0 10px 24px rgba(0, 0, 0, .25), inset 0 0 0 .5px rgba(255, 255, 255, .1);
   font: var(--type-figma-regular-font); letter-spacing: var(--type-figma-regular-ls); color: #fff;
-  opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: 0 0; visibility: hidden; pointer-events: none;
-  transition: opacity .14s ease, transform .14s ease, visibility 0s .14s;
+  opacity: 0; filter: blur(var(--blur-panel)); transform: translateY(-4px) scale(.98); transform-origin: 0 0; visibility: hidden; pointer-events: none;
+  transition: opacity .18s ease, filter .18s ease, transform .18s ease, visibility 0s .18s;
 }
-.pill-left.is-sec-open .pl-sec-menu { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .14s ease, transform .14s ease; }
+.pill-left.is-sec-open .pl-sec-menu { opacity: 1; filter: none; transform: none; visibility: visible; pointer-events: auto; transition: opacity .18s ease, filter .22s ease, transform .18s ease; }
 .pl-sec-item {
   display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 0 8px; height: 28px; padding: 0 12px 0 8px;
   border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: default;

@@ -1,8 +1,10 @@
 /* Dotted page canvas of the home page: dots light up and get dragged along near the pointer, a click on empty canvas sends a ring
    wave outwards, and the grid pops in from the centre on load. Own Canvas 2D code; look and motion follow React Bits "Dot Grid"
    (https://reactbits.dev/backgrounds/dot-grid), no dependency.
-   Runs only with a mouse, on >= 768px, without reduced motion: the <head> script sets html.dots-on for that. Everyone else keeps the
-   tiled dot image (body::before in css/pages/thumb.css, body background in css/base/mobile.css).
+   Touch: a swipe lights up and drags the dots under the finger (also while the page scrolls), a tap on empty canvas sends the ring.
+   Off with reduced motion: the <head> script sets html.dots-on otherwise. Without it the tiled dot image stays
+   (body::before in css/pages/thumb.css; phones: .dot-pin::before in css/base/mobile.css).
+   On phones the canvas overflows a 0x0 box (Safari's address bar, see mobile.css): always measure the canvas, never the host.
    Must stay true:
    - Nothing runs while the grid is at rest: the loop stops itself (isAtRest); only the pointer, a resize or a theme switch wakes it.
    - Resting dots are painted as runs of a one-cell pattern; only dots that move or glow are drawn one by one.
@@ -29,12 +31,17 @@
     stretch: .012,    // half length of the motion streak per px/s
     glow: .2          // halo opacity at full energy
   };
+  /* a finger covers what it touches and a swipe lasts a blink, so touch is a little stronger than the mouse, and the light stays a
+     moment after the finger is gone (.95 / 2.2 was too much, user 2026-12-27). light = brightness around the pointer, pull = x drag, fade = seconds to go dark */
+  var MOUSE = { light: .4, pull: 1, fade: .2 }, TOUCH = { light: .5, pull: 1.3, fade: .45 }, feel = MOUSE;
   var RATIO = 1 - .85 * DOTS.bounce, OMEGA = 4 / (RATIO * DOTS.settle), STIFF = OMEGA * OMEGA, DAMP = 2 * RATIO * OMEGA, SHADES = 24;
 
+  var reach = DOTS.reach, waveReach = DOTS.waveReach;   // smaller on phones, see measure()
+  var above = 0;   // px of the canvas above the top of the screen (phones, --over in mobile.css)
   var dpr = 1, width = 0, height = 0, size = 2, cell = 18, cols = 0, rows = 0, count = 0;
   var ox, oy, vx, vy;                 // per dot: offset from its lattice point, velocity
   var restFill = null, shades = [];
-  var pointer = { x: 0, y: 0, vx: 0, vy: 0, time: 0, on: false, presence: 0 };
+  var pointer = { x: 0, y: 0, vx: 0, vy: 0, time: 0, on: false, presence: 0, inner: 0 };
   var waves = [], intro = 'waiting';  // 'waiting' | start time | 'done'
   var raf = 0, last = 0;
 
@@ -57,10 +64,12 @@
 
   function measure() {
     var css = getComputedStyle(root), scale = parseFloat(css.getPropertyValue('--stage-scale')) || 1;
-    width = host.clientWidth; height = host.clientHeight;
+    width = canvas.clientWidth; height = canvas.clientHeight; above = -canvas.offsetTop;
+    reach = width < 768 ? 170 : DOTS.reach; waveReach = width < 768 ? 420 : DOTS.waveReach;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     size = Math.max(1.5, DOTS.size * scale);
     cell = Math.max(8, Math.round((parseFloat(css.getPropertyValue('--canvas-tile-size')) || 18) * scale * dpr) / dpr);   // whole device pixels, so the pattern never drifts
+    host.style.setProperty('--cell', cell + 'px');   // the tile image behind Safari's bars lines up with these dots (mobile.css)
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     cols = Math.ceil(width / cell); rows = Math.ceil(height / cell); count = cols * rows;
     ox = new Float32Array(count); oy = new Float32Array(count); vx = new Float32Array(count); vy = new Float32Array(count);
@@ -68,15 +77,15 @@
   }
 
   function step(dt) {
-    var speed = Math.hypot(pointer.vx, pointer.vy), pull = pointer.on && speed > 1 ? DOTS.drag * Math.tanh(speed / 900) : 0;
+    var speed = Math.hypot(pointer.vx, pointer.vy), pull = pointer.on && speed > 1 ? DOTS.drag * feel.pull * Math.tanh(speed / 900) : 0;
     var parts = Math.max(1, Math.ceil(dt * 120)), h = dt / parts;
     for (var i = 0; i < count; i++) {
       var ax = 0, ay = 0;
       if (pull) {
         var dx = (i % cols + .5) * cell + ox[i] - pointer.x, dy = (Math.floor(i / cols) + .5) * cell + oy[i] - pointer.y;
         var d = Math.hypot(dx, dy) || 1;
-        if (d < DOTS.reach) {   // along the pointer's motion, plus a little away from it
-          var w = ease(1 - d / DOTS.reach) * pull;
+        if (d < reach + pointer.inner) {   // along the pointer's motion, plus a little away from it
+          var w = ease(1 - (d - pointer.inner) / reach) * pull;
           ax = w * (pointer.vx / speed + dx / d * .6);
           ay = w * (pointer.vy / speed + dy / d * .6);
         }
@@ -93,7 +102,7 @@
     }
     var fade = Math.exp(-dt / .08), goal = pointer.on ? 1 : 0;
     pointer.vx *= fade; pointer.vy *= fade;
-    pointer.presence += (goal - pointer.presence) * (1 - Math.exp(-dt / .2));
+    pointer.presence += (goal - pointer.presence) * (1 - Math.exp(-dt / (pointer.on && feel === TOUCH ? .08 : feel.fade)));
     if (Math.abs(goal - pointer.presence) < .005) pointer.presence = goal;
   }
 
@@ -104,10 +113,10 @@
     var far = Math.hypot(width, height) / 2, band = cell * DOTS.waveBand;
     var introFront = intro === 'done' ? Infinity : intro === 'waiting' ? 0 : (now - intro) / 1000 * far * 1.25;
     if (introFront > far + cell * 5) intro = 'done';
-    waves = waves.filter(function (w) { return (now - w.start) / 1000 * DOTS.waveSpeed <= DOTS.waveReach + band * 3; });
+    waves = waves.filter(function (w) { return (now - w.start) / 1000 * DOTS.waveSpeed <= waveReach + band * 3; });
     var fronts = waves.map(function (w) {
       var front = (now - w.start) / 1000 * DOTS.waveSpeed;
-      return { x: w.x, y: w.y, front: front, push: ease(1 - front / DOTS.waveReach) * DOTS.wavePush * cell };
+      return { x: w.x, y: w.y, front: front, push: ease(1 - front / waveReach) * DOTS.wavePush * cell };
     });
     for (var row = 0; row < rows; row++) {
       var restY = (row + .5) * cell, run = -1;
@@ -130,7 +139,7 @@
           var speed = Math.hypot(mx, my);
           moved = Math.hypot(x - restX, y - restY);
           glow = Math.max(glow, Math.min(1, speed / 380 * .85 + moved / (cell * 2.2) * .35));
-          if (pointer.presence) glow = Math.max(glow, ease(1 - Math.hypot(x - pointer.x, y - pointer.y) / DOTS.reach) * .4 * pointer.presence);
+          if (pointer.presence) glow = Math.max(glow, ease(1 - (Math.hypot(x - pointer.x, y - pointer.y) - pointer.inner) / reach) * feel.light * pointer.presence);
           rest = glow < .01 && scale === 1 && moved < .05;
         }
         if (rest) { if (run < 0) run = col; continue; }
@@ -154,7 +163,7 @@
   }
   function frame(now) {
     raf = 0;
-    if (!host.clientWidth) return;   // hidden (phone width): the resize observer wakes it again
+    if (!canvas.clientWidth) return;   // hidden: the resize observer wakes it again
     if (Math.min(window.devicePixelRatio || 1, 2) !== dpr) measure();   // other monitor, browser zoom
     if (intro === 'waiting') intro = now;
     step(Math.min(.05, Math.max(0, now - last) / 1000));
@@ -188,33 +197,122 @@
     pointer.on = false; pointer.vx = pointer.vy = 0;
     wake();
   }
-  // host is fixed at 0,0: client coordinates = grid coordinates
-  window.addEventListener('pointermove', function (e) {
-    if (!onCanvas(e)) return leave();
+  // the grid stands still on screen, starting `above` px over its top: client coordinates -> grid coordinates
+  function moveTo(x, y, time) {
+    y += above;
     if (pointer.on) {
-      var s = Math.max(4, e.timeStamp - pointer.time) / 1000;
-      pointer.vx += ((e.clientX - pointer.x) / s - pointer.vx) * .6;
-      pointer.vy += ((e.clientY - pointer.y) / s - pointer.vy) * .6;
+      var s = Math.max(4, time - pointer.time) / 1000;
+      pointer.vx += ((x - pointer.x) / s - pointer.vx) * .6;
+      pointer.vy += ((y - pointer.y) / s - pointer.vy) * .6;
     }
-    pointer.x = e.clientX; pointer.y = e.clientY; pointer.time = e.timeStamp; pointer.on = true;
+    pointer.x = x; pointer.y = y; pointer.time = time; pointer.on = true;
     wake();
-  }, { passive: true });
-  window.addEventListener('pointerdown', function (e) {
-    if (!onCanvas(e)) return;
-    waves.push({ x: e.clientX, y: e.clientY, start: performance.now() });
+  }
+  function ring(x, y) {
+    waves.push({ x: x, y: y + above, start: performance.now() });
     if (waves.length > 6) waves.shift();
     wake();
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    pointer.inner = 0; feel = MOUSE;
+    if (onCanvas(e)) moveTo(e.clientX, e.clientY, e.timeStamp); else leave();
   }, { passive: true });
-  window.addEventListener('pointerout', function (e) { if (!e.relatedTarget) leave(); }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch' && onCanvas(e)) ring(e.clientX, e.clientY); }, { passive: true });
+  /* touch events, not pointer events: those stop (pointercancel) as soon as the browser starts scrolling. A swipe counts wherever it starts,
+     a tap has to land on empty canvas. Passive: never holds the scroll back.
+     The finger is on a card: the dots under it are hidden, so the lit area grows until it comes out at the card's nearest edge (pointer.inner) */
+  var tap = null, card = null;
+  function outerCard(el) {   // the outermost thing painted over the dots, up to the section
+    var found = null;
+    for (; el && el !== document.body && el !== root && !/^(MAIN|SECTION)$/.test(el.tagName); el = el.parentElement) {
+      var css = getComputedStyle(el);
+      if (el.matches('img, video, iframe') || css.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(css.backgroundColor)) found = el;
+    }
+    return found;
+  }
+  function pictureAt(el, x, y) {   // cards that let touches through (hero, Experience photos): found by position, the largest one under the finger
+    var sec = el.closest('section'), best = null, area = 3600;
+    if (sec) [].forEach.call(sec.querySelectorAll('img, video'), function (m) {
+      var r = m.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom || r.width * r.height <= area) return;
+      if (m.checkVisibility && !m.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
+      best = m; area = r.width * r.height;
+    });
+    return best;
+  }
+  function toEdge(x, y) {
+    if (!card) return 0;
+    var r = card.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, room = 20, d = Infinity;   // only edges with some canvas on screen behind them
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return 0;
+    if (r.left > room) d = Math.min(d, x - r.left);
+    if (r.right < w - room) d = Math.min(d, r.right - x);
+    if (r.top > room) d = Math.min(d, y - r.top);
+    if (r.bottom < h - room) d = Math.min(d, r.bottom - y);
+    return d === Infinity ? 0 : Math.min(d, 260);
+  }
+  /* The rest of a touch goes to the element it started on, even after that element is gone from the page, and then it no longer reaches window
+     (the Experience quote is rewritten while you swipe over it): so listen on that element.
+     While the page scrolls from a swipe the light stays at the finger's last spot and the scroll itself drags the dots. That covers the glide after
+     the finger is gone, and swipes iOS turns into scrolling without telling the page where the finger is. */
+  var held = null, lastTouch = 0, lastScroll = 0, lastY = window.scrollY, idle = 0;
+  function blocked() { return !!document.querySelector('body.is-spotlight, dialog[open]'); }
+  function touchAt(t, time) {
+    feel = TOUCH;
+    pointer.inner = toEdge(t.clientX, t.clientY);
+    moveTo(t.clientX, t.clientY, time);
+    lastTouch = performance.now();
+  }
+  function onMove(e) {
+    var t = e.touches[0];
+    if (tap && Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > 10) tap = null;
+    if (e.touches.length > 1 || blocked()) return leave();
+    touchAt(t, e.timeStamp);
+  }
+  function onEnd(e) {
+    if (e.touches.length) return;
+    if (e.type === 'touchend' && tap && e.timeStamp - tap.time < 400) ring(tap.x, tap.y);
+    tap = null; release();
+    lastTouch = performance.now();
+    if (lastTouch - lastScroll > 100) leave();   // still gliding: the scroll handler turns the light off
+  }
+  function release() {
+    if (!held) return;
+    held.removeEventListener('touchmove', onMove); held.removeEventListener('touchend', onEnd); held.removeEventListener('touchcancel', onEnd);
+    held = null;
+  }
+  window.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    if (e.touches.length > 1 || !(e.target instanceof Element)) { tap = null; return; }
+    release();
+    held = e.target;
+    held.addEventListener('touchmove', onMove, { passive: true }); held.addEventListener('touchend', onEnd, { passive: true }); held.addEventListener('touchcancel', onEnd, { passive: true });
+    card = outerCard(held) || pictureAt(held, t.clientX, t.clientY);
+    tap = onCanvas(e) ? { x: t.clientX, y: t.clientY, time: e.timeStamp } : null;
+    pointer.on = false; pointer.vx = pointer.vy = 0;   // a new spot, not a jump from the last one
+    if (!blocked()) touchAt(t, e.timeStamp);
+  }, { passive: true, capture: true });
+  window.addEventListener('scroll', function () {
+    var now = performance.now(), y = window.scrollY, dy = lastY - y, s = Math.max(8, now - lastScroll) / 1000, fresh = now - lastScroll > 200;
+    lastY = y; lastScroll = now;
+    if (feel !== TOUCH || !lastTouch || (!held && now - lastTouch > 3000) || blocked()) return;   // only scrolling that came from a finger
+    if (!held) lastTouch = now;
+    if (!pointer.on) { pointer.on = true; pointer.time = now; }
+    if (!fresh && now - pointer.time > 40) pointer.vy += (Math.max(-2500, Math.min(2500, dy / s)) - pointer.vy) * .5;   // no touchmove lately: the scroll speed stands in
+    wake();
+    clearTimeout(idle);
+    idle = setTimeout(function () { if (!held) leave(); }, 120);
+  }, { passive: true });
+  window.addEventListener('pointerout', function (e) { if (!e.relatedTarget && e.pointerType !== 'touch') leave(); }, { passive: true });
   window.addEventListener('blur', leave);
 
   measure();
   new ResizeObserver(function () {
-    if (!host.clientWidth || (host.clientWidth === width && host.clientHeight === height)) return;
+    if (!canvas.clientWidth || (canvas.clientWidth === width && canvas.clientHeight === height)) return;
     measure();
     draw(performance.now());   // resizing clears the canvas: repaint before this frame is shown
     wake();
-  }).observe(host);
+  }).observe(canvas);
   new MutationObserver(function () { readColors(); wake(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   wake();
 })();

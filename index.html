@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://vietanh2996.github.io/assets/shared/og-image.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/shared/favicon.png">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")</script>
-<script>if(matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("dots-on")</script>
+<script>if(matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("dots-on")</script>
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <script>(function(){var l;try{l=localStorage.getItem("lang")}catch(e){}document.documentElement.lang=l==="vi"?"vi":"en"})()</script>
 <link rel="preload" as="image" href="assets/home/avatar/avatar-cutout.webp">
@@ -26,25 +26,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cal+Sans&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base/tokens.css?v=1">
+<link rel="stylesheet" href="css/base/tokens.css?v=1227">
 <link rel="stylesheet" href="css/base/type.css?v=lh24">
 <link rel="stylesheet" href="css/pages/spotlight.css">
-<link rel="stylesheet" href="css/pages/thumb.css?v=15">
-<link rel="stylesheet" href="css/base/pill-menu.css?v=1">
+<link rel="stylesheet" href="css/pages/thumb.css?v=1227j">
+<link rel="stylesheet" href="css/base/pill-menu.css?v=1227">
 <link rel="stylesheet" href="css/pages/about.css?v=3">
 <link rel="stylesheet" href="css/pages/work.css?v=10">
-<link rel="stylesheet" href="css/pages/engineer.css?v=sb1">
+<link rel="stylesheet" href="css/pages/engineer.css?v=1227">
 <link rel="stylesheet" href="css/base/scroll-inset.css?v=1">
 <link rel="stylesheet" href="css/pages/marquee.css">
-<link rel="stylesheet" href="css/pages/experience.css?v=5">
-<link rel="stylesheet" href="css/pages/playground.css?v=9">
-<link rel="stylesheet" href="css/pages/testimonial.css?v=37">
+<link rel="stylesheet" href="css/pages/experience.css?v=1227i">
+<link rel="stylesheet" href="css/pages/playground.css?v=1227">
+<link rel="stylesheet" href="css/pages/testimonial.css?v=1227">
 <link rel="stylesheet" href="css/base/theme.css?v=5">
-<link rel="stylesheet" href="css/base/pref-combo.css?v=2">
-<link rel="stylesheet" href="css/base/mobile.css?v=42">
+<link rel="stylesheet" href="css/base/pref-combo.css?v=1227">
+<link rel="stylesheet" href="css/base/mobile.css?v=1227j">
+<link rel="stylesheet" href="css/base/nav-fold.css?v=1227">
 </head>
 <body>
-<div class="dot-grid" aria-hidden="true"><canvas></canvas></div>
+<div class="dot-grid" aria-hidden="true"><div class="dot-pin"><canvas></canvas></div></div>
 <div class="dim-overlay" aria-hidden="true"></div>
 <section class="thumb" data-stage-w="1920" data-stage-h="1080" data-fit="contain" data-mobile-w="700" data-section-name="Hero">
   <div class="thumb-stage">
@@ -209,7 +210,7 @@
 </section>
 
 <section class="stage-section experience" data-section-name="Experience">
-  <div class="exp-fit" data-stage-w="2752" data-mobile-w="860">
+  <div class="exp-pin"><div class="exp-fit" data-stage-w="2752" data-mobile-w="860">
     <div class="exp-canvas" id="exp-canvas">
       <p class="exp-quote" aria-live="polite"><span class="exp-quote-t"></span></p>
       <div class="exp-photos" aria-hidden="true">
@@ -237,7 +238,7 @@
       </div>
     </div>
     <canvas class="exp-ticks" aria-hidden="true"></canvas>
-  </div>
+  </div></div>
 </section>
 
 <section class="stage-section marquee" data-section-name="Design" aria-label="Think first, design after">
@@ -554,27 +555,28 @@
   <div class="cursor cursor--yellow"><img class="cursor-arrow" src="assets/home/thumb/cursor-claude.svg" alt=""><span class="cursor-clawd"></span></div>
 </div>
 <script src="js/pages/lang.js?v=34"></script>
-<script src="js/base/chrome-scale.js?v=1"></script>
+<script src="js/base/chrome-scale.js?v=1227"></script>
 <script src="js/pages/fit-stage.js?v=7"></script>
-<script src="js/pages/dot-grid.js?v=3"></script>
+<script src="js/pages/dot-grid.js?v=1227k"></script>
 <script src="js/pages/thumb.js?v=2"></script>
 <script src="js/pages/img-enter.js?v=3"></script>
 <script src="js/pages/intro.js?v=2"></script>
 <script src="js/pages/spotlight.js?v=2"></script>
-<script src="js/pages/about.js?v=6"></script>
+<script src="js/pages/about.js?v=1227"></script>
 <script src="js/pages/work.js?v=11"></script>
 <script src="js/pages/engineer.js?v=15"></script>
 <script src="js/pages/marquee.js"></script>
-<script src="js/pages/experience.js?v=8"></script>
+<script src="js/pages/experience.js?v=1227i"></script>
 <script src="js/pages/playground.js"></script>
 <script src="js/pages/testimonial.js?v=16"></script>
 <script src="js/pages/visitor-chat.js?v=7"></script>
-<script src="js/pages/share.js?v=1"></script>
+<script src="js/pages/share.js?v=1227"></script>
 <script src="js/pages/scroll-fx.js"></script>
 <script src="js/pages/home-reveal.js?v=1"></script>
 <script src="js/base/pill-menu.js?v=1"></script>
-<script src="js/pages/section-indicator.js?v=5"></script>
+<script src="js/pages/section-indicator.js?v=1227"></script>
 <script src="js/pages/theme.js"></script>
+<script src="js/base/nav-fold.js?v=1227b"></script>
 <script src="js/pages/cursor-guide.js?v=3"></script>
 <script src="js/pages/cursor-clawd.js?v=2"></script>
 </body>

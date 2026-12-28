@@ -2,11 +2,11 @@
    Rim, streaks and halo come from one distance field in one shader, so there is no seam between border and blur (dithered: no banding).
    After SpecularButton (React Bits): the walk along the rim, the streak window and the steering towards the pointer are its idea.
    PillLight.attach(el, { busy: fn, paused: fn }): busy() = faster and brighter, paused() = stop drawing. Adds a <canvas class="pill-light"> to el;
-   el.classList gets .has-light once it draws (without WebGL the CSS edge stays). Reduced motion: one still frame. */
+   Returns { wake, move(otherEl, spread) }. el.classList gets .has-light once it draws (without WebGL the CSS edge stays). Reduced motion: one still frame. */
 (function () {
   'use strict';
   var PAD = 48, PROX = 220;
-  var FRAG = 'precision highp float;uniform vec2 H;uniform float R,X,A,B,T;' +
+  var FRAG = 'precision highp float;uniform vec2 H;uniform float R,X,A,B,T,G;' +
     'float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}' +
     'float loop(vec2 p,vec2 b,float r){vec2 n=b-r;float c=1.5707963*r,k=n.x+n.y+c;vec2 a=abs(p),q=a-n;' +
     'float s=q.x>0.&&q.y>0.?n.y+atan(q.y,q.x)*r:(q.x>q.y?min(a.y,n.y):n.y+c+n.x-min(a.x,n.x));' +
@@ -19,7 +19,7 @@
     'float w=1.05,rim=smoothstep(-w-aa,-w+aa,d)*(1.-smoothstep(-aa,aa,d));' +
     'float out_=smoothstep(-aa,aa,d);' +
     'vec2 o=p+vec2(0.,5.);float e=max(0.,box(o,H,R));' +
-    'float halo=out_*(.42*exp(-e*e/420.)+.34*exp(-e*e/70.))*(.38+.62*min(l,1.));' +
+    'float halo=out_*(.42*exp(-e*e/G)+.34*exp(-e*e/70.))*(.38+.62*min(l,1.));' +
     'float inner=(1.-out_)*.16*l*exp(d/5.);' +
     'float a=clamp(rim*(.5+.5*min(l,1.))+(halo+inner)*(1.+.45*B),0.,1.);' +
     'float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;a=clamp(a+n*step(.002,a)/170.,0.,1.);' +
@@ -45,14 +45,14 @@
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['H', 'R', 'X', 'A', 'B', 'T'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}, soft = 420; ['H', 'R', 'X', 'A', 'B', 'T', 'G'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     cv.className = 'pill-light'; cv.setAttribute('aria-hidden', 'true'); cv.style.inset = -PAD + 'px';
     el.appendChild(cv); el.classList.add('has-light');
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)'), w = 1, h = 1, r = 1, x = 1, spot = .4, turn = 0, speed = .1, busy = 0, raf = 0, last = 0, mouse = null;
     function draw() {
       gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform2f(U.H, w / 2, h / 2); gl.uniform1f(U.R, r); gl.uniform1f(U.X, x); gl.uniform1f(U.A, spot); gl.uniform1f(U.B, busy); gl.uniform1f(U.T, turn);
+      gl.uniform2f(U.H, w / 2, h / 2); gl.uniform1f(U.R, r); gl.uniform1f(U.X, x); gl.uniform1f(U.A, spot); gl.uniform1f(U.B, busy); gl.uniform1f(U.T, turn); gl.uniform1f(U.G, soft);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function measure() {
@@ -84,10 +84,16 @@
       draw(); raf = requestAnimationFrame(frame);
     }
     function wake() { if (!raf && !calm.matches) { last = 0; raf = requestAnimationFrame(frame); } }
-    new ResizeObserver(measure).observe(el); measure(); wake();
+    var ro = new ResizeObserver(measure); ro.observe(el); measure(); wake();
     addEventListener('pointermove', function (e) { mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; }, { passive: true });
     document.documentElement.addEventListener('pointerleave', function () { mouse = null; });
-    return { wake: wake };
+    function move(to, spread) {   // same light, other box; spread = how far the halo reaches (420 = ~40px, 200 = ~28px)
+      soft = spread || 420;
+      if (to === el) return draw();
+      ro.unobserve(el); el.classList.remove('has-light');
+      el = to; el.appendChild(cv); el.classList.add('has-light'); ro.observe(el); measure();
+    }
+    return { wake: wake, move: move };
   }
   window.PillLight = { attach: attach };
 })();

@@ -44,8 +44,9 @@ body::before {
   /* same recipe as Figma: one image with a single dot in the middle, tiled (light / dark swap --canvas-tile, see css/base/theme.css) */
   background: var(--canvas) var(--canvas-tile) var(--o) / var(--g) var(--g) repeat;
 }
-/* mouse + >= 768px + motion allowed: the same dots, live, drawn by js/pages/dot-grid.js (html.dots-on = <head> script); the layer above keeps only the colour */
+/* motion allowed: the same dots, live (phones: css/base/mobile.css), drawn by js/pages/dot-grid.js (html.dots-on = <head> script); the layer above keeps only the colour */
 .dot-grid { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.dot-pin { display: contents; }   /* phones: css/base/mobile.css */
 .dot-grid canvas { display: block; width: 100%; height: 100%; }
 @media (min-width: 768px) {
   html.dots-on .dot-grid { display: block; }
@@ -169,7 +170,10 @@ body.is-spotlight :is(.pill-left, .sidebar-right, .zoom-help, .toolbar) {
   display: flex; flex-direction: column; gap: 8px; pointer-events: auto;
   background: var(--bg-white); border-radius: 13px; box-shadow: 0 0 0 1px var(--border-default);
 }
-.share-pop[hidden] { display: none; }
+.share-pop { transform-origin: 100% 0; transition: opacity .18s ease, filter .22s ease, transform .18s ease, display .18s allow-discrete; }
+.share-pop[hidden] { display: none; opacity: 0; filter: blur(var(--blur-panel)); transform: translateY(-4px) scale(.98); pointer-events: none; }
+@starting-style { .share-pop:not([hidden]) { opacity: 0; filter: blur(var(--blur-panel)); transform: translateY(-4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .share-pop { transition: none; } }
 .shp-title { margin: 0; font: var(--type-figma-strong-font); letter-spacing: var(--type-figma-strong-ls); color: var(--text-strong); }
 .shp-row { display: flex; gap: 8px; }
 .shp-url {
@@ -382,8 +386,8 @@ html.intro-on .cursor--pink:not(.he-fly):not(.he-free), html.intro-on .cursor--y
 /* visitor chat (js/pages/visitor-chat.js, data-chat): the visitor's own green cursor gets a chat chip. Same box, scale (--k from .cursor)
    and chip as the pink / Claude cursors; only the colour (the green arrow, cursor-green-native.svg) and wrapping of longer notes differ. */
 .cursor--you { --chip: #14AE5C; --chip-border: #0E8A48; --chip-ink: #fff;
-  scale: var(--k); transform-origin: 5.7px 5.8px; opacity: 0; transition: opacity .2s ease-out; }
-.cursor--you.is-on { opacity: 1; }
+  scale: var(--k); transform-origin: 5.7px 5.8px; opacity: 0; filter: blur(var(--blur-swap)); transition: opacity .2s ease-out, filter .25s ease-out; }
+.cursor--you.is-on { opacity: 1; filter: none; }
 .cursor--you .cursor-chip { justify-content: flex-start; width: max-content; max-width: 520px; white-space: normal; }
 
 /* ---------- blocks waiting for their entrance (js/pages/home-reveal.js) ---------- */

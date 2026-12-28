@@ -20,14 +20,14 @@
 .theme-toggle, .lang-toggle { transition: background-color .15s ease; }
 .theme-toggle:hover, .theme-toggle.is-guided, .lang-toggle:hover, .lang-toggle.is-guided { background: var(--bg-layer-2); }   /* .is-guided = a guide cursor is "hovering" it (js/pages/cursor-guide.js) */
 .theme-toggle:focus-visible, .lang-toggle:focus-visible { outline: 2px solid var(--border-selected); outline-offset: 2px; }
-.theme-toggle svg { grid-area: 1 / 1; width: 22px; height: 22px; transition: opacity .2s ease, rotate .35s cubic-bezier(.2, .8, .2, 1), scale .35s cubic-bezier(.2, .8, .2, 1); }
-.theme-toggle .tt-moon { opacity: 0; rotate: -90deg; scale: .5; }
-html[data-theme="dark"] .theme-toggle .tt-sun { opacity: 0; rotate: 90deg; scale: .5; }
-html[data-theme="dark"] .theme-toggle .tt-moon { opacity: 1; rotate: 0deg; scale: 1; }
+.theme-toggle svg { grid-area: 1 / 1; width: 22px; height: 22px; transition: opacity .2s ease, filter .3s ease, rotate .35s cubic-bezier(.2, .8, .2, 1), scale .35s cubic-bezier(.2, .8, .2, 1); }
+.theme-toggle .tt-moon { opacity: 0; filter: blur(var(--blur-swap)); rotate: -90deg; scale: .5; }
+html[data-theme="dark"] .theme-toggle .tt-sun { opacity: 0; filter: blur(var(--blur-swap)); rotate: 90deg; scale: .5; }
+html[data-theme="dark"] .theme-toggle .tt-moon { opacity: 1; filter: none; rotate: 0deg; scale: 1; }
 /* language: both codes stack in one cell, the current one shows; switching slides the old one up and the new one in from below */
 .lang-toggle { overflow: hidden; }
-.lt-code { grid-area: 1 / 1; transition: opacity .2s ease, translate .35s cubic-bezier(.2, .8, .2, 1); }
-.lt-vi { opacity: 0; translate: 0 14px; }
-html[lang="vi"] .lt-en { opacity: 0; translate: 0 -14px; }
-html[lang="vi"] .lt-vi { opacity: 1; translate: 0 0; }
+.lt-code { grid-area: 1 / 1; transition: opacity .2s ease, filter .3s ease, translate .35s cubic-bezier(.2, .8, .2, 1); }
+.lt-vi { opacity: 0; filter: blur(var(--blur-swap)); translate: 0 14px; }
+html[lang="vi"] .lt-en { opacity: 0; filter: blur(var(--blur-swap)); translate: 0 -14px; }
+html[lang="vi"] .lt-vi { opacity: 1; filter: none; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .theme-toggle svg, .lt-code { transition: none; } }
