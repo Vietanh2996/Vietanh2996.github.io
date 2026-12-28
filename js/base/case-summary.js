@@ -7,14 +7,14 @@
      data-quiet: its button works, but the cursor doesn't pick it
      <… data-pick-el="css selector">                                      a whole element (the result numbers)
    Inside the card, a <button class="sum-jump"> goes to the pick of the closest [data-pick] / [data-pick-el].
-   The show plays once per tab session (sessionStorage), then the pill opens the card at once; .sum-replay plays it again.
+   The show plays on every press; .sum-replay in the card plays it again too.
    Click the pill or press Esc to skip. Reduced motion: straight to the card. */
 (function () {
   'use strict';
   var pill = document.querySelector('.sum-pill'), scrim = document.querySelector('.sum-scrim');
   if (!pill || !scrim || /[?&]zoom=/.test(location.search)) return;
   var root = document.documentElement, nav = document.querySelector('.case-nav'), main = document.querySelector('.case-main');
-  var card = scrim.querySelector('.sum-card'), label = pill.querySelector('.sum-pill__label'), KEY = 'sum:' + location.pathname;
+  var card = scrim.querySelector('.sum-card'), label = pill.querySelector('.sum-pill__label');
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var OUT = 'cubic-bezier(.22, 1, .36, 1)', INOUT = 'cubic-bezier(.65, 0, .35, 1)', SOFT = 'cubic-bezier(.3, 0, .2, 1)';
   var SWEEP = 440, HOLD = 160, FLY = 860;
@@ -229,7 +229,6 @@
   function open(grand) {
     if (state === 'run') { setTimeout(end, grand ? 260 : 0); }
     state = 'open';
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     scrim.hidden = false; card.scrollTop = 0; root.classList.add('sum-open');
     setTimeout(function () { if (state === 'open') { nav.inert = true; main.inert = true; } }, 300);
     card.focus({ preventScroll: true });
@@ -271,11 +270,10 @@
   }
 
   /* ---------- input ---------- */
-  function seen() { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } }
   function press() {
     if (state === 'run') return open(false);
     if (state === 'open') return;
-    if (calm.matches || seen() || !Element.prototype.animate) { return open(false); }
+    if (calm.matches || !Element.prototype.animate) { return open(false); }
     play();
   }
   pill.addEventListener('click', press);

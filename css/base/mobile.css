@@ -73,6 +73,10 @@
     --k: tan(atan2(100vw - 32px, 860px));   /* = the bar block's scale (data-mobile-w 860) */
     display: block; height: calc(6500px * var(--k));   /* scrub length in width units, not vh: no viewport-height maths at all (6500 ≈ 320svh on a 390x844 phone) */
     padding: calc(640px * var(--k)) 0 calc(720px * var(--k));   /* bottom: the photos under the bar reach ~960 */
+    /* its own layer, always. iOS 26 WebKit clips a sticky box to the safe area (below the clock) when no composited layer sits between it
+       and the page root (RenderLayerCompositor::viewportConstrainedSublayers), which cut the photos in a straight line under the status bar.
+       Without this the section only became a layer by overlap, so the cut came and went (seen when scrolling back up into the section). */
+    will-change: transform;
   }
   /* photos: the canvas pans with the scroll, so experience.js shifts .exp-photos back (x 0 = left gutter on screen) and they stay put.
      Phone layout in the ~860 stage px that show: 4 above the quote, 4 under the bar, clear of the quote / title / bar and of zone 4's
