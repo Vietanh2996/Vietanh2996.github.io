@@ -165,9 +165,9 @@
 .t-body-xs { font: var(--type-body-xs-font); letter-spacing: var(--type-body-xs-ls); }
 
 /* ===== TEST (2026-11-28): every BDO Grotesk use -> Uxum. Revert = delete this whole block (BEGIN..END). ===== BEGIN */
-@font-face { font-family: "Uxum"; font-weight: 300; font-style: normal; font-display: swap; src: url("../../assets/shared/fonts/VFK-Uxum-Light.woff2?v=1b") format("woff2"); }
-@font-face { font-family: "Uxum"; font-weight: 400; font-style: normal; font-display: swap; src: url("../../assets/shared/fonts/VFK-Uxum-Regular.woff2?v=1b") format("woff2"); }
-@font-face { font-family: "Uxum"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../assets/shared/fonts/VFK-Uxum-Bold.woff2?v=1b") format("woff2"); }
+@font-face { font-family: "Uxum"; font-weight: 300; font-style: normal; font-display: swap; src: url("../../assets/shared/fonts/VFK-Uxum-Light.woff2?v=1c") format("woff2"); }
+@font-face { font-family: "Uxum"; font-weight: 400; font-style: normal; font-display: swap; src: url("../../assets/shared/fonts/VFK-Uxum-Regular.woff2?v=1c") format("woff2"); }
+@font-face { font-family: "Uxum"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../assets/shared/fonts/VFK-Uxum-Bold.woff2?v=1c") format("woff2"); }
 /* Body text (body-* tokens, case body, plain font-family uses) stays BDO; only headings / label / marquee go Uxum. */
 :root {
   --type-family-uxum-test: "Uxum", "BDO Grotesk", "Inter", system-ui, sans-serif;
